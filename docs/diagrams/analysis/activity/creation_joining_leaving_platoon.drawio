@@ -1,0 +1,387 @@
+<mxfile host="Electron" agent="ChatGPT" pages="5">
+  <diagram id="activity-vijay" name="03 - Activity - Manage Platoon Membership">
+    <mxGraphModel dx="1577" dy="1373" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1330" pageHeight="1380" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="frame" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=#000000;strokeWidth=1.5;" value="" vertex="1">
+          <mxGeometry height="1340" width="1275" x="25" y="20" as="geometry" />
+        </mxCell>
+        <mxCell id="frame-hdr" parent="1" style="shape=card;whiteSpace=wrap;html=1;size=14;flipH=1;flipV=1;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1.5;align=left;spacingLeft=10;fontSize=13;" value="&lt;b&gt;act&lt;/b&gt; Create, Join, and Leave Platoon" vertex="1">
+          <mxGeometry height="30" width="270" x="25" y="20" as="geometry" />
+        </mxCell>
+        <mxCell id="s" parent="1" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;fillColor=#000000;strokeColor=#000000;" value="" vertex="1">
+          <mxGeometry height="24" width="24" x="588" y="55" as="geometry" />
+        </mxCell>
+        <mxCell id="d-entry" parent="1" style="rhombus;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;" value="" vertex="1">
+          <mxGeometry height="36" width="36" x="582" y="100" as="geometry" />
+        </mxCell>
+        <mxCell id="e-s-entry" edge="1" parent="1" source="s" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=open;endFill=0;endSize=8;strokeColor=#000000;" target="d-entry" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c-init" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=24;fillColor=#ffffff;strokeColor=#000000;fontSize=12;" value="Initiate platoon creation" vertex="1">
+          <mxGeometry height="40" width="190" x="230" y="155" as="geometry" />
+        </mxCell>
+        <mxCell id="c-d1" parent="1" style="rhombus;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;" value="" vertex="1">
+          <mxGeometry height="36" width="36" x="307" y="218" as="geometry" />
+        </mxCell>
+        <mxCell id="c-rej" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=24;fillColor=#ffffff;strokeColor=#000000;fontSize=12;" value="Reject creation request" vertex="1">
+          <mxGeometry height="40" width="160" x="45" y="216" as="geometry" />
+        </mxCell>
+        <mxCell id="c-f1" connectable="0" parent="1" style="group" value="" vertex="1">
+          <mxGeometry height="28" width="28" x="111" y="282" as="geometry" />
+        </mxCell>
+        <mxCell id="c-f1-circle" parent="c-f1" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1.5;" value="" vertex="1">
+          <mxGeometry height="28" width="28" as="geometry" />
+        </mxCell>
+        <mxCell id="c-f1-x1" edge="1" parent="c-f1" style="endArrow=none;html=1;strokeColor=#000000;strokeWidth=1.5;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="4" y="4" as="sourcePoint" />
+            <mxPoint x="24" y="24" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c-f1-x2" edge="1" parent="c-f1" style="endArrow=none;html=1;strokeColor=#000000;strokeWidth=1.5;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="24" y="4" as="sourcePoint" />
+            <mxPoint x="4" y="24" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c-setup" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=24;fillColor=#ffffff;strokeColor=#000000;fontSize=12;" value="Initialize platoon &amp; assign leader" vertex="1">
+          <mxGeometry height="40" width="200" x="225" y="285" as="geometry" />
+        </mxCell>
+        <mxCell id="c-reg" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=24;fillColor=#ffffff;strokeColor=#000000;fontSize=12;" value="Register platoon" vertex="1">
+          <mxGeometry height="40" width="190" x="230" y="350" as="geometry" />
+        </mxCell>
+        <mxCell id="c-bcast" parent="1" style="shape=mxgraph.sysml.sendSigAct;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontSize=12;spacingRight=12;" value="Broadcast availability" vertex="1">
+          <mxGeometry height="42" width="190" x="230" y="415" as="geometry" />
+        </mxCell>
+        <mxCell id="c-confirm" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=24;fillColor=#ffffff;strokeColor=#000000;fontSize=12;" value="Confirm creation to driver" vertex="1">
+          <mxGeometry height="40" width="190" x="230" y="485" as="geometry" />
+        </mxCell>
+        <mxCell id="e-entry-create" edge="1" parent="1" source="d-entry" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=open;endFill=0;endSize=8;strokeColor=#000000;fontSize=11;verticalAlign=bottom;labelBackgroundColor=none;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="c-init" value="[create platoon]">
+          <mxGeometry relative="1" x="-0.25" as="geometry">
+            <Array as="points">
+              <mxPoint x="325" y="118" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c-e2" edge="1" parent="1" source="c-init" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=open;endFill=0;endSize=8;strokeColor=#000000;" target="c-d1" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c-e3" edge="1" parent="1" source="c-d1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=open;endFill=0;endSize=8;strokeColor=#000000;fontSize=11;verticalAlign=bottom;labelBackgroundColor=none;" target="c-rej" value="[not eligible]">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c-e4" edge="1" parent="1" source="c-rej" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=open;endFill=0;endSize=8;strokeColor=#000000;" target="c-f1" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c-e5" edge="1" parent="1" source="c-d1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=open;endFill=0;endSize=8;strokeColor=#000000;fontSize=11;align=left;spacingLeft=6;labelBackgroundColor=none;" target="c-setup" value="[eligible]">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c-e6" edge="1" parent="1" source="c-setup" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=open;endFill=0;endSize=8;strokeColor=#000000;" target="c-reg" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c-e7" edge="1" parent="1" source="c-reg" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=open;endFill=0;endSize=8;strokeColor=#000000;" target="c-bcast" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c-e8" edge="1" parent="1" source="c-bcast" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=open;endFill=0;endSize=8;strokeColor=#000000;" target="c-confirm" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="j-m1" parent="1" style="rhombus;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;" value="" vertex="1">
+          <mxGeometry height="36" width="36" x="802" y="155" as="geometry" />
+        </mxCell>
+        <mxCell id="j-a" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=24;fillColor=#ffffff;strokeColor=#000000;fontSize=12;" value="Search for available platoons" vertex="1">
+          <mxGeometry height="40" width="190" x="725" y="215" as="geometry" />
+        </mxCell>
+        <mxCell id="j-d1" parent="1" style="rhombus;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;" value="" vertex="1">
+          <mxGeometry height="36" width="36" x="802" y="278" as="geometry" />
+        </mxCell>
+        <mxCell id="j-d-retry" parent="1" style="rhombus;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;" value="" vertex="1">
+          <mxGeometry height="36" width="36" x="945" y="278" as="geometry" />
+        </mxCell>
+        <mxCell id="j-cancel" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=24;fillColor=#ffffff;strokeColor=#000000;fontSize=12;" value="Cancel joining" vertex="1">
+          <mxGeometry height="40" width="135" x="1120" y="276" as="geometry" />
+        </mxCell>
+        <mxCell id="j-f0" connectable="0" parent="1" style="group" value="" vertex="1">
+          <mxGeometry height="28" width="28" x="1174" y="340" as="geometry" />
+        </mxCell>
+        <mxCell id="j-f0-circle" parent="j-f0" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1.5;" value="" vertex="1">
+          <mxGeometry height="28" width="28" as="geometry" />
+        </mxCell>
+        <mxCell id="j-f0-x1" edge="1" parent="j-f0" style="endArrow=none;html=1;strokeColor=#000000;strokeWidth=1.5;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="4" y="4" as="sourcePoint" />
+            <mxPoint x="24" y="24" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="j-f0-x2" edge="1" parent="j-f0" style="endArrow=none;html=1;strokeColor=#000000;strokeWidth=1.5;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="24" y="4" as="sourcePoint" />
+            <mxPoint x="4" y="24" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="j-req" parent="1" style="shape=mxgraph.sysml.sendSigAct;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontSize=12;spacingRight=12;" value="Send join request to leader" vertex="1">
+          <mxGeometry height="42" width="200" x="720" y="345" as="geometry" />
+        </mxCell>
+        <mxCell id="j-d3" parent="1" style="rhombus;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;" value="" vertex="1">
+          <mxGeometry height="36" width="36" x="802" y="410" as="geometry" />
+        </mxCell>
+        <mxCell id="j-rej" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=24;fillColor=#ffffff;strokeColor=#000000;fontSize=12;" value="Reject join request" vertex="1">
+          <mxGeometry height="40" width="150" x="970" y="408" as="geometry" />
+        </mxCell>
+        <mxCell id="j-f1" connectable="0" parent="1" style="group" value="" vertex="1">
+          <mxGeometry height="28" width="28" x="1031" y="472" as="geometry" />
+        </mxCell>
+        <mxCell id="j-f1-circle" parent="j-f1" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1.5;" value="" vertex="1">
+          <mxGeometry height="28" width="28" as="geometry" />
+        </mxCell>
+        <mxCell id="j-f1-x1" edge="1" parent="j-f1" style="endArrow=none;html=1;strokeColor=#000000;strokeWidth=1.5;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="4" y="4" as="sourcePoint" />
+            <mxPoint x="24" y="24" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="j-f1-x2" edge="1" parent="j-f1" style="endArrow=none;html=1;strokeColor=#000000;strokeWidth=1.5;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="24" y="4" as="sourcePoint" />
+            <mxPoint x="4" y="24" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="j-sync" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=24;fillColor=#ffffff;strokeColor=#000000;fontSize=12;" value="Synchronize with platoon" vertex="1">
+          <mxGeometry height="40" width="190" x="725" y="475" as="geometry" />
+        </mxCell>
+        <mxCell id="j-d4" parent="1" style="rhombus;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;" value="" vertex="1">
+          <mxGeometry height="36" width="36" x="802" y="535" as="geometry" />
+        </mxCell>
+        <mxCell id="j-fail" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=24;fillColor=#ffffff;strokeColor=#000000;fontSize=12;" value="Abort joining" vertex="1">
+          <mxGeometry height="40" width="150" x="970" y="533" as="geometry" />
+        </mxCell>
+        <mxCell id="j-f2" connectable="0" parent="1" style="group" value="" vertex="1">
+          <mxGeometry height="28" width="28" x="1031" y="598" as="geometry" />
+        </mxCell>
+        <mxCell id="j-f2-circle" parent="j-f2" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1.5;" value="" vertex="1">
+          <mxGeometry height="28" width="28" as="geometry" />
+        </mxCell>
+        <mxCell id="j-f2-x1" edge="1" parent="j-f2" style="endArrow=none;html=1;strokeColor=#000000;strokeWidth=1.5;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="4" y="4" as="sourcePoint" />
+            <mxPoint x="24" y="24" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="j-f2-x2" edge="1" parent="j-f2" style="endArrow=none;html=1;strokeColor=#000000;strokeWidth=1.5;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="24" y="4" as="sourcePoint" />
+            <mxPoint x="4" y="24" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="j-done" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=24;fillColor=#ffffff;strokeColor=#000000;fontSize=12;" value="Register truck &amp; enter following mode" vertex="1">
+          <mxGeometry height="42" width="210" x="495" y="533" as="geometry" />
+        </mxCell>
+        <mxCell id="e-entry-join" edge="1" parent="1" source="d-entry" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=open;endFill=0;endSize=8;strokeColor=#000000;fontSize=11;verticalAlign=bottom;labelBackgroundColor=none;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="j-m1" value="[join platoon]">
+          <mxGeometry relative="1" x="-0.2" as="geometry">
+            <Array as="points">
+              <mxPoint x="820" y="118" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="j-e1b" edge="1" parent="1" source="j-m1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=open;endFill=0;endSize=8;strokeColor=#000000;" target="j-a" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="j-e2" edge="1" parent="1" source="j-a" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=open;endFill=0;endSize=8;strokeColor=#000000;" target="j-d1" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="j-e3" edge="1" parent="1" source="j-d1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=open;endFill=0;endSize=8;strokeColor=#000000;fontSize=11;verticalAlign=bottom;labelBackgroundColor=none;" target="j-d-retry" value="[not found]">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="j-e3-retry" edge="1" parent="1" source="j-d-retry" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=open;endFill=0;endSize=8;strokeColor=#000000;fontSize=11;verticalAlign=bottom;labelBackgroundColor=none;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" target="j-m1" value="[retries remaining]">
+          <mxGeometry relative="1" x="0.4" as="geometry">
+            <Array as="points">
+              <mxPoint x="963" y="173" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="j-e3-cancel" edge="1" parent="1" source="j-d-retry" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=open;endFill=0;endSize=8;strokeColor=#000000;fontSize=11;verticalAlign=bottom;labelBackgroundColor=none;" target="j-cancel" value="[timeout / cancelled]">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="j-e3-f0" edge="1" parent="1" source="j-cancel" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=open;endFill=0;endSize=8;strokeColor=#000000;" target="j-f0" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="j-e5" edge="1" parent="1" source="j-d1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=open;endFill=0;endSize=8;strokeColor=#000000;fontSize=11;align=left;spacingLeft=6;labelBackgroundColor=none;" target="j-req" value="[found]">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="j-e6" edge="1" parent="1" source="j-req" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=open;endFill=0;endSize=8;strokeColor=#000000;" target="j-d3" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="j-e8" edge="1" parent="1" source="j-d3" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=open;endFill=0;endSize=8;strokeColor=#000000;fontSize=11;verticalAlign=bottom;labelBackgroundColor=none;" target="j-rej" value="[rejected]">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="j-e9" edge="1" parent="1" source="j-rej" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=open;endFill=0;endSize=8;strokeColor=#000000;" target="j-f1" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="j-e10" edge="1" parent="1" source="j-d3" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=open;endFill=0;endSize=8;strokeColor=#000000;fontSize=11;align=left;spacingLeft=6;labelBackgroundColor=none;" target="j-sync" value="[accepted]">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="j-e11" edge="1" parent="1" source="j-sync" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=open;endFill=0;endSize=8;strokeColor=#000000;" target="j-d4" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="j-e12" edge="1" parent="1" source="j-d4" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=open;endFill=0;endSize=8;strokeColor=#000000;fontSize=11;verticalAlign=bottom;labelBackgroundColor=none;" target="j-fail" value="[sync failed]">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="j-e13" edge="1" parent="1" source="j-fail" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=open;endFill=0;endSize=8;strokeColor=#000000;" target="j-f2" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="j-e14" edge="1" parent="1" source="j-d4" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=open;endFill=0;endSize=8;strokeColor=#000000;fontSize=11;verticalAlign=bottom;labelBackgroundColor=none;" target="j-done" value="[sync ok]">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="j-confirm" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=24;fillColor=#ffffff;strokeColor=#000000;fontSize=12;" value="Confirm successful joining" vertex="1">
+          <mxGeometry height="40" width="210" x="495" y="600" as="geometry" />
+        </mxCell>
+        <mxCell id="j-e15" edge="1" parent="1" source="j-done" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=open;endFill=0;endSize=8;strokeColor=#000000;" target="j-confirm" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="m-in" parent="1" style="rhombus;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;" value="" vertex="1">
+          <mxGeometry height="36" width="36" x="582" y="670" as="geometry" />
+        </mxCell>
+        <mxCell id="op-platoon" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=24;fillColor=#ffffff;strokeColor=#000000;fontSize=12;" value="Operate in platoon" vertex="1">
+          <mxGeometry height="40" width="190" x="505" y="730" as="geometry" />
+        </mxCell>
+        <mxCell id="e-c-in" edge="1" parent="1" source="c-confirm" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=open;endFill=0;endSize=8;strokeColor=#000000;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="m-in" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="325" y="688" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e-j-in" edge="1" parent="1" source="j-confirm" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=open;endFill=0;endSize=8;strokeColor=#000000;" target="m-in" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-in-op" edge="1" parent="1" source="m-in" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=open;endFill=0;endSize=8;strokeColor=#000000;" target="op-platoon" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="l-val" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=24;fillColor=#ffffff;strokeColor=#000000;fontSize=12;" value="Request leave &amp; validate membership" vertex="1">
+          <mxGeometry height="40" width="210" x="495" y="795" as="geometry" />
+        </mxCell>
+        <mxCell id="l-d1" parent="1" style="rhombus;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;" value="" vertex="1">
+          <mxGeometry height="36" width="36" x="582" y="857" as="geometry" />
+        </mxCell>
+        <mxCell id="l-rej" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=24;fillColor=#ffffff;strokeColor=#000000;fontSize=12;" value="Reject leave request" vertex="1">
+          <mxGeometry height="40" width="160" x="745" y="855" as="geometry" />
+        </mxCell>
+        <mxCell id="l-f1" connectable="0" parent="1" style="group" value="" vertex="1">
+          <mxGeometry height="28" width="28" x="811" y="920" as="geometry" />
+        </mxCell>
+        <mxCell id="l-f1-circle" parent="l-f1" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1.5;" value="" vertex="1">
+          <mxGeometry height="28" width="28" as="geometry" />
+        </mxCell>
+        <mxCell id="l-f1-x1" edge="1" parent="l-f1" style="endArrow=none;html=1;strokeColor=#000000;strokeWidth=1.5;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="4" y="4" as="sourcePoint" />
+            <mxPoint x="24" y="24" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="l-f1-x2" edge="1" parent="l-f1" style="endArrow=none;html=1;strokeColor=#000000;strokeWidth=1.5;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="24" y="4" as="sourcePoint" />
+            <mxPoint x="4" y="24" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="l-d2" parent="1" style="rhombus;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;" value="" vertex="1">
+          <mxGeometry height="36" width="36" x="582" y="923" as="geometry" />
+        </mxCell>
+        <mxCell id="l-d3" parent="1" style="rhombus;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;" value="" vertex="1">
+          <mxGeometry height="36" width="36" x="582" y="993" as="geometry" />
+        </mxCell>
+        <mxCell id="l-transfer" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=24;fillColor=#ffffff;strokeColor=#000000;fontSize=12;" value="Transfer leadership to successor" vertex="1">
+          <mxGeometry height="40" width="175" x="215" y="991" as="geometry" />
+        </mxCell>
+        <mxCell id="l-dissolve" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=24;fillColor=#ffffff;strokeColor=#000000;fontSize=12;" value="Dissolve platoon" vertex="1">
+          <mxGeometry height="40" width="160" x="780" y="991" as="geometry" />
+        </mxCell>
+        <mxCell id="l-notifyd" parent="1" style="shape=mxgraph.sysml.sendSigAct;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontSize=12;spacingRight=12;" value="Notify all members" vertex="1">
+          <mxGeometry height="42" width="170" x="775" y="1057" as="geometry" />
+        </mxCell>
+        <mxCell id="l-m1" parent="1" style="rhombus;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;" value="" vertex="1">
+          <mxGeometry height="36" width="36" x="582" y="1065" as="geometry" />
+        </mxCell>
+        <mxCell id="l-safe" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=24;fillColor=#ffffff;strokeColor=#000000;fontSize=12;" value="Coordinate safe separation" vertex="1">
+          <mxGeometry height="40" width="190" x="505" y="1123" as="geometry" />
+        </mxCell>
+        <mxCell id="l-exit" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=24;fillColor=#ffffff;strokeColor=#000000;fontSize=12;" value="Remove truck &amp; switch to independent mode" vertex="1">
+          <mxGeometry height="42" width="210" x="495" y="1185" as="geometry" />
+        </mxCell>
+        <mxCell id="m-end" parent="1" style="rhombus;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;" value="" vertex="1">
+          <mxGeometry height="36" width="36" x="582" y="1250" as="geometry" />
+        </mxCell>
+        <mxCell id="f-final" connectable="0" parent="1" style="group" value="" vertex="1">
+          <mxGeometry height="28" width="28" x="586" y="1310" as="geometry" />
+        </mxCell>
+        <mxCell id="f-final-outer" parent="f-final" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1.5;" value="" vertex="1">
+          <mxGeometry height="28" width="28" as="geometry" />
+        </mxCell>
+        <mxCell id="f-final-inner" parent="f-final" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;fillColor=#000000;strokeColor=#000000;" value="" vertex="1">
+          <mxGeometry height="16" width="16" x="6" y="6" as="geometry" />
+        </mxCell>
+        <mxCell id="e-op-leave" edge="1" parent="1" source="op-platoon" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=open;endFill=0;endSize=8;strokeColor=#000000;" target="l-val" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="l-e3" edge="1" parent="1" source="l-val" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=open;endFill=0;endSize=8;strokeColor=#000000;" target="l-d1" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="l-e4" edge="1" parent="1" source="l-d1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=open;endFill=0;endSize=8;strokeColor=#000000;fontSize=11;verticalAlign=bottom;labelBackgroundColor=none;" target="l-rej" value="[invalid member]">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="l-e5" edge="1" parent="1" source="l-rej" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=open;endFill=0;endSize=8;strokeColor=#000000;" target="l-f1" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="l-e6" edge="1" parent="1" source="l-d1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=open;endFill=0;endSize=8;strokeColor=#000000;fontSize=11;align=left;spacingLeft=6;labelBackgroundColor=none;" target="l-d2" value="[valid member]">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="l-e7" edge="1" parent="1" source="l-d2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=open;endFill=0;endSize=8;strokeColor=#000000;fontSize=11;verticalAlign=bottom;labelBackgroundColor=none;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" target="l-m1" value="[not leader]">
+          <mxGeometry relative="1" x="-0.5" as="geometry">
+            <Array as="points">
+              <mxPoint x="710" y="941" />
+              <mxPoint x="710" y="1083" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="l-e8" edge="1" parent="1" source="l-d2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=open;endFill=0;endSize=8;strokeColor=#000000;fontSize=11;align=left;spacingLeft=6;labelBackgroundColor=none;" target="l-d3" value="[is leader]">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="l-e10" edge="1" parent="1" source="l-d3" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=open;endFill=0;endSize=8;strokeColor=#000000;fontSize=11;verticalAlign=bottom;labelBackgroundColor=none;" target="l-transfer" value="[eligible successor available]">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="l-e11" edge="1" parent="1" source="l-transfer" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=open;endFill=0;endSize=8;strokeColor=#000000;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="l-m1" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="303" y="1083" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="l-e12" edge="1" parent="1" source="l-d3" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=open;endFill=0;endSize=8;strokeColor=#000000;fontSize=11;verticalAlign=bottom;labelBackgroundColor=none;" target="l-dissolve" value="[no eligible successor]">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="l-e13" edge="1" parent="1" source="l-dissolve" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=open;endFill=0;endSize=8;strokeColor=#000000;" target="l-notifyd" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="l-e14b" edge="1" parent="1" source="l-m1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=open;endFill=0;endSize=8;strokeColor=#000000;" target="l-safe" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="l-e15" edge="1" parent="1" source="l-safe" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=open;endFill=0;endSize=8;strokeColor=#000000;" target="l-exit" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="l-e16" edge="1" parent="1" source="l-exit" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=open;endFill=0;endSize=8;strokeColor=#000000;" target="m-end" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="l-e17" edge="1" parent="1" source="l-notifyd" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=open;endFill=0;endSize=8;strokeColor=#000000;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" target="m-end" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="860" y="1268" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e-end-final" edge="1" parent="1" source="m-end" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=open;endFill=0;endSize=8;strokeColor=#000000;" target="f-final" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  </mxfile>
