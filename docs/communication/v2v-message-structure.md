@@ -44,7 +44,30 @@ The message consists of a message header and a vehicle status payload.
 
 The values are illustrative examples.
 
-## 5. Message Transmission
+## 5. Communication Categories
+
+The platoon uses a hybrid communication architecture with two communication responsibilities:
+
+### 5.1 Driving Coordination
+
+Vehicle-status messages are exchanged between a truck and its immediate follower.
+
+- The lead sends its vehicle status to the first follower.
+- Each follower sends its own vehicle status to the next follower.
+- Followers use the received status of their immediate predecessor for speed coordination.
+- Local sensors are used to measure the distance to the vehicle ahead.
+
+### 5.2 Membership Management
+
+Membership operations such as platoon creation, joining and leaving are coordinated by the lead truck.
+
+- The lead coordinates membership changes.
+- Affected trucks must receive the relevant membership updates.
+- The exact distribution mechanism and membership-update message structure will be specified separately.
+
+The current `VEHICLE_STATUS` message format is intended for driving coordination. It does not define membership-update messages.
+
+## 6. Message Transmission
 
 - The lead truck sends its status to its immediate follower.
 - Each follower sends its own status to the next follower.
@@ -54,7 +77,7 @@ The values are illustrative examples.
 
 These transmission intervals are initial simulation assumptions, not real-world safety standards.
 
-## 6. Design Considerations
+## 7. Design Considerations
 
 The message structure supports:
 
@@ -64,14 +87,14 @@ The message structure supports:
 - Message freshness checks using timestamps.
 - Future validation and communication failure handling.
 
-## 7. Open Design Decisions
+## 8. Open Design Decisions
 
 - Whether additional message types are required.
 - How sequence numbers are reset when a truck joins or leaves a platoon.
 - How invalid, duplicated and out-of-order messages are handled.
 - How message timestamps are checked for freshness.
 
-## 8. Acceptance Criteria
+## 9. Acceptance Criteria
 
 - All message fields and their meanings are documented.
 - Data types and units are specified.
