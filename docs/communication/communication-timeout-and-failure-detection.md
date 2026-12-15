@@ -80,6 +80,7 @@ The following values are initial simulation assumptions. They are not real-world
 | Normal message transmission interval | 10 ms |
 | Comparison transmission interval | 100 ms |
 | Maximum accepted message age | 30 ms |
+| Communication delay threshold | 30 ms |
 | Communication failure timeout | 50 ms |
 | Valid messages required for recovery | 3 consecutive messages |
 
@@ -90,16 +91,19 @@ The timeout is measured from the reception time of the last valid message, not f
 | State | Description |
 |---|---|
 | `NORMAL_FOLLOWING` | Follower receives and validates predecessor status messages. |
+| `COMMUNICATION_DELAYED` | No valid message has been received for 30 ms. The delay is flagged, but failure is not yet declared. |
 | `COMMUNICATION_FAILURE` | Communication Monitor has detected that the timeout threshold has been reached. This is the detected failure condition. |
 | `LOCAL_FALLBACK` | Follower uses local sensor information and conservative control. |
 | `RECOVERY_CHECK` | Incoming messages are validated and consecutive valid messages are counted. |
 
 The expected transitions are:
 
-- `NORMAL_FOLLOWING` → `COMMUNICATION_FAILURE`: 50 ms elapsed without a valid message.
+- `NORMAL_FOLLOWING` → `COMMUNICATION_DELAYED`: 30 ms elapsed without a valid message.
+- `COMMUNICATION_DELAYED` → `NORMAL_FOLLOWING`: a valid message is received before 50 ms.
+- `COMMUNICATION_DELAYED` → `COMMUNICATION_FAILURE`: 50 ms elapsed without a valid message.
 - `COMMUNICATION_FAILURE` → `LOCAL_FALLBACK`: failure response is activated.
 - `LOCAL_FALLBACK` → `RECOVERY_CHECK`: incoming messages resume.
-- `RECOVERY_CHECK` → `LOCAL_FALLBACK`: an invalid message is received before three consecutive valid messages.
+- `RECOVERY_CHECK` → `LOCAL_FALLBACK`: an invalid message is received before three consecutive valid messages, or 50 ms elapse without a valid message.
 - `RECOVERY_CHECK` → `NORMAL_FOLLOWING`: three consecutive valid messages are received and local safety conditions permit resumption.
 
 ## 8. Open Design Points
