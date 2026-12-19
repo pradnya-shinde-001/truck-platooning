@@ -1,17 +1,17 @@
 <mxfile host="app.diagrams.net">
   <diagram name="act MaintainSafeDistance (follower truck)" id="d1">
-    <mxGraphModel dx="1648" dy="965" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="850" pageHeight="1040" math="0" shadow="0">
+    <mxGraphModel dx="2086" dy="1220" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="850" pageHeight="1110" math="0" shadow="0">
       <root>
         <mxCell id="c0" />
         <mxCell id="c1" parent="c0" />
         <mxCell id="c2" parent="c1" style="rounded=0;fillColor=none;strokeColor=#000000;html=1;" value="" vertex="1">
-          <mxGeometry height="1000" width="1030" x="5" y="5" as="geometry" />
+          <mxGeometry height="1070" width="1030" x="5" y="5" as="geometry" />
         </mxCell>
         <mxCell id="c3" parent="c1" style="shape=card;size=0;align=left;spacingLeft=8;fontStyle=1;fontSize=13;strokeColor=#000000;fillColor=#ffffff;html=1;whiteSpace=wrap;" value="act MaintainSafeDistance" vertex="1">
           <mxGeometry height="34" width="410" x="10" y="10" as="geometry" />
         </mxCell>
         <mxCell id="c48" parent="c1" style="rounded=1;arcSize=3;dashed=1;fillColor=none;strokeColor=#000000;html=1;" value="" vertex="1">
-          <mxGeometry height="770" width="1005" x="25" y="150" as="geometry" />
+          <mxGeometry height="840" width="1005" x="25" y="150" as="geometry" />
         </mxCell>
         <mxCell id="c4" parent="c1" style="ellipse;fillColor=#000000;strokeColor=#000000;html=1;" value="" vertex="1">
           <mxGeometry height="18" width="18" x="321" y="61" as="geometry" />
@@ -26,55 +26,55 @@
           <mxGeometry height="40" width="400" x="130" y="210" as="geometry" />
         </mxCell>
         <mxCell id="c7" parent="c1" style="rounded=1;arcSize=35;fontSize=12;strokeColor=#000000;fillColor=#ffffff;html=1;whiteSpace=wrap;" value="currentSpeed = readWheelSpeed()&lt;br&gt;Read currentSpeed from speed sensor" vertex="1">
-          <mxGeometry height="40" width="380" x="140" y="270" as="geometry" />
+          <mxGeometry height="40" width="380" x="140" y="340" as="geometry" />
         </mxCell>
         <mxCell id="c8" parent="c1" style="rounded=1;arcSize=35;fontSize=12;strokeColor=#000000;fillColor=#ffffff;html=1;whiteSpace=wrap;" value="safeDistance = minDistance + timeGap × currentSpeed" vertex="1">
-          <mxGeometry height="40" width="470" x="95" y="330" as="geometry" />
+          <mxGeometry height="40" width="470" x="95" y="400" as="geometry" />
         </mxCell>
-        <mxCell id="c9" parent="c1" style="rounded=1;arcSize=35;fontSize=12;strokeColor=#000000;fillColor=#ffffff;html=1;whiteSpace=wrap;" value="acceleration = kp × (currentDistance − safeDistance)" vertex="1">
-          <mxGeometry height="40" width="470" x="95" y="390" as="geometry" />
+        <mxCell id="c9" parent="c1" style="rounded=1;arcSize=35;fontSize=12;strokeColor=#000000;fillColor=#ffffff;html=1;whiteSpace=wrap;" value="acceleration = kp × (currentDistance − safeDistance)&lt;br&gt;+ kd × distanceRate" vertex="1">
+          <mxGeometry height="50" width="470" x="95" y="460" as="geometry" />
         </mxCell>
         <mxCell id="c10" parent="c1" style="rhombus;fontSize=11;strokeColor=#000000;fillColor=#ffffff;html=1;whiteSpace=wrap;" value="acceleration &amp;gt; maxAcceleration ?" vertex="1">
-          <mxGeometry height="50" width="340" x="160" y="465" as="geometry" />
+          <mxGeometry height="50" width="340" x="160" y="535" as="geometry" />
         </mxCell>
         <mxCell id="c11" parent="c1" style="rounded=1;arcSize=35;fontSize=12;strokeColor=#000000;fillColor=#ffffff;html=1;whiteSpace=wrap;" value="acceleration = maxAcceleration" vertex="1">
-          <mxGeometry height="40" width="240" x="560" y="470" as="geometry" />
+          <mxGeometry height="40" width="240" x="560" y="540" as="geometry" />
         </mxCell>
         <mxCell id="c12" parent="c1" style="rhombus;strokeColor=#000000;fillColor=#ffffff;html=1;whiteSpace=wrap;" value="" vertex="1">
-          <mxGeometry height="24" width="32" x="314" y="548" as="geometry" />
+          <mxGeometry height="24" width="32" x="314" y="618" as="geometry" />
         </mxCell>
         <mxCell id="c13" parent="c1" style="rhombus;fontSize=11;strokeColor=#000000;fillColor=#ffffff;html=1;whiteSpace=wrap;" value="acceleration &amp;lt; minAcceleration ?" vertex="1">
-          <mxGeometry height="50" width="340" x="160" y="605" as="geometry" />
+          <mxGeometry height="50" width="340" x="160" y="675" as="geometry" />
         </mxCell>
         <mxCell id="c14" parent="c1" style="rounded=1;arcSize=35;fontSize=12;strokeColor=#000000;fillColor=#ffffff;html=1;whiteSpace=wrap;" value="acceleration = minAcceleration" vertex="1">
-          <mxGeometry height="40" width="240" x="560" y="610" as="geometry" />
+          <mxGeometry height="40" width="240" x="560" y="680" as="geometry" />
         </mxCell>
         <mxCell id="c15" parent="c1" style="rhombus;strokeColor=#000000;fillColor=#ffffff;html=1;whiteSpace=wrap;" value="" vertex="1">
-          <mxGeometry height="24" width="32" x="314" y="688" as="geometry" />
+          <mxGeometry height="24" width="32" x="314" y="758" as="geometry" />
         </mxCell>
         <mxCell id="c16" parent="c1" style="shape=mxgraph.sysml.sendSigAct;fontSize=12;strokeColor=#000000;fillColor=#ffffff;html=1;whiteSpace=wrap;" value="setAcceleration(acceleration)&lt;br&gt;Send acceleration to truck" vertex="1">
-          <mxGeometry height="40" width="340" x="160" y="740" as="geometry" />
+          <mxGeometry height="40" width="340" x="160" y="810" as="geometry" />
         </mxCell>
         <mxCell id="c17" parent="c1" style="shape=mxgraph.sysml.sendSigAct;fontSize=12;strokeColor=#000000;fillColor=#ffffff;html=1;whiteSpace=wrap;" value="Send DISTANCE to lead truck" vertex="1">
-          <mxGeometry height="40" width="340" x="160" y="800" as="geometry" />
+          <mxGeometry height="40" width="340" x="160" y="870" as="geometry" />
         </mxCell>
         <mxCell id="c18" parent="c1" style="shape=note;size=14;fontSize=11;strokeColor=#000000;fillColor=#ffffff;html=1;whiteSpace=wrap;" value="minDistance = 5 m&lt;br&gt;timeGap = 2 s" vertex="1">
-          <mxGeometry height="50" width="180" x="640" y="325" as="geometry" />
+          <mxGeometry height="50" width="180" x="640" y="395" as="geometry" />
         </mxCell>
-        <mxCell id="c19" parent="c1" style="shape=note;size=14;fontSize=11;strokeColor=#000000;fillColor=#ffffff;html=1;whiteSpace=wrap;" value="kp = controller gain" vertex="1">
-          <mxGeometry height="36" width="180" x="640" y="392" as="geometry" />
+        <mxCell id="c19" parent="c1" style="shape=note;size=14;fontSize=11;strokeColor=#000000;fillColor=#ffffff;html=1;whiteSpace=wrap;" value="kp = proportional gain&lt;br&gt;kd = derivative gain" vertex="1">
+          <mxGeometry height="50" width="200" x="640" y="460" as="geometry" />
         </mxCell>
         <mxCell id="c20" parent="c1" style="shape=note;size=14;fontSize=11;strokeColor=#000000;fillColor=#ffffff;html=1;whiteSpace=wrap;" value="maxAcceleration = 1 m/s²" vertex="1">
-          <mxGeometry height="36" width="190" x="830" y="472" as="geometry" />
+          <mxGeometry height="36" width="190" x="830" y="542" as="geometry" />
         </mxCell>
         <mxCell id="c21" parent="c1" style="shape=note;size=14;fontSize=11;strokeColor=#000000;fillColor=#ffffff;html=1;whiteSpace=wrap;" value="minAcceleration = −3 m/s²" vertex="1">
-          <mxGeometry height="36" width="190" x="830" y="612" as="geometry" />
+          <mxGeometry height="36" width="190" x="830" y="682" as="geometry" />
         </mxCell>
         <mxCell id="c22" parent="c1" style="shape=note;size=14;fontSize=11;strokeColor=#000000;fillColor=#ffffff;html=1;whiteSpace=wrap;" value="cycle time = 100ms" vertex="1">
-          <mxGeometry height="36" width="180" x="560" y="742" as="geometry" />
+          <mxGeometry height="36" width="180" x="560" y="812" as="geometry" />
         </mxCell>
         <mxCell id="c23" parent="c1" style="shape=note;size=14;fontSize=11;strokeColor=#000000;fillColor=#ffffff;html=1;whiteSpace=wrap;" value="DISTANCE = truck_id,&lt;br&gt;currentDistance, safeDistance" vertex="1">
-          <mxGeometry height="50" width="280" x="560" y="795" as="geometry" />
+          <mxGeometry height="50" width="280" x="560" y="865" as="geometry" />
         </mxCell>
         <mxCell id="c24" edge="1" parent="c1" source="c4" style="endArrow=open;endSize=10;html=1;rounded=0;strokeColor=#000000;strokeWidth=1.3;fontSize=11;labelBackgroundColor=#ffffff;" target="c46" value="">
           <mxGeometry relative="1" as="geometry" />
@@ -82,7 +82,7 @@
         <mxCell id="c25" edge="1" parent="c1" source="c5" style="endArrow=open;endSize=10;html=1;rounded=0;strokeColor=#000000;strokeWidth=1.3;fontSize=11;labelBackgroundColor=#ffffff;" target="c6" value="">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="c26" edge="1" parent="c1" source="c6" style="endArrow=open;endSize=10;html=1;rounded=0;strokeColor=#000000;strokeWidth=1.3;fontSize=11;labelBackgroundColor=#ffffff;" target="c7" value="">
+        <mxCell id="c26" edge="1" parent="c1" source="c6" style="endArrow=open;endSize=10;html=1;rounded=0;strokeColor=#000000;strokeWidth=1.3;fontSize=11;labelBackgroundColor=#ffffff;" target="c62" value="">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
         <mxCell id="c27" edge="1" parent="c1" source="c7" style="endArrow=open;endSize=10;html=1;rounded=0;strokeColor=#000000;strokeWidth=1.3;fontSize=11;labelBackgroundColor=#ffffff;" target="c8" value="">
@@ -100,7 +100,7 @@
         <mxCell id="c31" edge="1" parent="c1" source="c11" style="endArrow=open;endSize=10;html=1;rounded=0;strokeColor=#000000;strokeWidth=1.3;fontSize=11;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" target="c12" value="">
           <mxGeometry relative="1" as="geometry">
             <Array as="points">
-              <mxPoint x="680" y="560" />
+              <mxPoint x="680" y="630" />
             </Array>
           </mxGeometry>
         </mxCell>
@@ -118,7 +118,7 @@
         <mxCell id="c35" edge="1" parent="c1" source="c14" style="endArrow=open;endSize=10;html=1;rounded=0;strokeColor=#000000;strokeWidth=1.3;fontSize=11;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" target="c15" value="">
           <mxGeometry relative="1" as="geometry">
             <Array as="points">
-              <mxPoint x="680" y="700" />
+              <mxPoint x="680" y="770" />
             </Array>
           </mxGeometry>
         </mxCell>
@@ -136,8 +136,8 @@
         <mxCell id="c39" edge="1" parent="c1" source="c17" style="endArrow=open;endSize=10;html=1;rounded=0;strokeColor=#000000;strokeWidth=1.3;fontSize=11;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="c5" value="">
           <mxGeometry relative="1" as="geometry">
             <Array as="points">
-              <mxPoint x="330" y="865" />
-              <mxPoint x="40" y="865" />
+              <mxPoint x="330" y="935" />
+              <mxPoint x="40" y="935" />
               <mxPoint x="40" y="175" />
             </Array>
           </mxGeometry>
@@ -164,18 +164,18 @@
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
         <mxCell id="c49" parent="c1" style="shape=mxgraph.sysml.accEvent;fontSize=12;strokeColor=#000000;fillColor=#ffffff;html=1;whiteSpace=wrap;" value="Receive LEAVE_ACCEPT" vertex="1">
-          <mxGeometry height="44" width="240" x="540" y="862" as="geometry" />
+          <mxGeometry height="44" width="240" x="550" y="930" as="geometry" />
         </mxCell>
         <mxCell id="c50" parent="c1" style="shape=endState;fillColor=#000000;strokeColor=#000000;html=1;" value="" vertex="1">
-          <mxGeometry height="22" width="22" x="649" y="962" as="geometry" />
+          <mxGeometry height="22" width="22" x="659" y="1030" as="geometry" />
         </mxCell>
         <mxCell id="c51" edge="1" parent="c1" source="c49" style="endArrow=open;endSize=10;html=1;rounded=0;strokeColor=#000000;strokeWidth=1.3;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="c50" value="">
           <mxGeometry relative="1" as="geometry">
             <Array as="points">
-              <mxPoint x="660" y="914" />
-              <mxPoint x="674" y="926" />
-              <mxPoint x="646" y="936" />
-              <mxPoint x="660" y="948" />
+              <mxPoint x="670" y="982" />
+              <mxPoint x="684" y="994" />
+              <mxPoint x="656" y="1004" />
+              <mxPoint x="670" y="1016" />
             </Array>
           </mxGeometry>
         </mxCell>
@@ -186,9 +186,15 @@
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
         <mxCell id="c54" parent="c1" style="shape=note;size=14;fontSize=11;strokeColor=#000000;fillColor=#ffffff;html=1;whiteSpace=wrap;" value="LEAVE_ACCEPT = truck_id" vertex="1">
-          <mxGeometry height="40" width="168" x="800" y="864" as="geometry" />
+          <mxGeometry height="36" width="168" x="802" y="934" as="geometry" />
         </mxCell>
         <mxCell id="c55" edge="1" parent="c1" source="c49" style="endArrow=none;html=1;rounded=0;strokeColor=#000000;strokeWidth=1.3;dashed=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="c54" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c62" parent="c1" style="rounded=1;arcSize=35;fontSize=12;strokeColor=#000000;fillColor=#ffffff;html=1;whiteSpace=wrap;" value="distanceRate = readRadarRate()" vertex="1">
+          <mxGeometry height="40" width="340" x="160" y="275" as="geometry" />
+        </mxCell>
+        <mxCell id="c63" edge="1" parent="c1" source="c62" style="endArrow=open;endSize=10;html=1;rounded=0;strokeColor=#000000;strokeWidth=1.3;fontSize=11;labelBackgroundColor=#ffffff;" target="c7" value="">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
       </root>
