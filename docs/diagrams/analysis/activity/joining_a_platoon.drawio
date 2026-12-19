@@ -1,0 +1,246 @@
+<mxfile host="app.diagrams.net" modified="2026-12-19T16:00:00.000Z" agent="Antigravity" version="24.0.0" type="device">
+  <diagram name="act Joining a Platoon" id="tail-join-platoon-sysml">
+    <mxGraphModel dx="1606" dy="760" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1280" pageHeight="1110" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <!-- SysML Diagram Frame -->
+        <mxCell id="frame" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=#000000;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="20" y="15" width="1240" height="1080" as="geometry" />
+        </mxCell>
+        <mxCell id="frame_header" value="&lt;b&gt;act&lt;/b&gt; Joining a Platoon" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;align=left;spacingLeft=10;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="20" y="15" width="170" height="30" as="geometry" />
+        </mxCell>
+
+        <!-- Partition 1: Joining Driverless Truck (T_n+1) -->
+        <mxCell id="lane1" parent="1" style="swimlane;startSize=34;fillColor=#ffffff;strokeColor=#000000;fontStyle=1;fontSize=12;" value="Joining Driverless Truck (T_n+1)" vertex="1">
+          <mxGeometry height="1005" width="460" x="40" y="70" as="geometry" />
+        </mxCell>
+        <mxCell id="start" parent="lane1" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;fillColor=#000000;strokeColor=#000000;" value="" vertex="1">
+          <mxGeometry height="24" width="24" x="208" y="95" as="geometry" />
+        </mxCell>
+        <mxCell id="j_req" parent="lane1" style="shape=mxgraph.sysml.sendSigAct;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;align=center;spacingRight=12;" value="Send JOIN_REQUEST" vertex="1">
+          <mxGeometry height="42" width="220" x="110" y="162" as="geometry" />
+        </mxCell>
+        <!-- AcceptEventAction: Receive JOIN_REJECT (notch on right facing V2V) -->
+        <mxCell id="j_recv_deny" parent="lane1" style="shape=mxgraph.sysml.accEvent;flipH=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;align=center;spacingRight=14;" value="Receive JOIN_REJECT" vertex="1">
+          <mxGeometry height="42" width="220" x="110" y="233" as="geometry" />
+        </mxCell>
+        <mxCell id="j_deny" parent="lane1" style="rounded=1;arcSize=30;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;" value="Log Rejection &amp;&#xa;Remain Uncoupled" vertex="1">
+          <mxGeometry height="46" width="220" x="110" y="296" as="geometry" />
+        </mxCell>
+        <mxCell id="end_deny" parent="lane1" style="shape=sumEllipse;perimeter=ellipsePerimeter;whiteSpace=wrap;html=1;aspect=fixed;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1.5;" value="" vertex="1">
+          <mxGeometry height="26" width="26" x="207" y="360" as="geometry" />
+        </mxCell>
+        <!-- AcceptEventAction: Receive JOIN_ACCEPT (notch on right facing V2V) -->
+        <mxCell id="j_recv_acc" parent="lane1" style="shape=mxgraph.sysml.accEvent;flipH=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;align=center;spacingRight=14;" value="Receive JOIN_ACCEPT" vertex="1">
+          <mxGeometry height="42" width="220" x="110" y="436" as="geometry" />
+        </mxCell>
+        <!-- MergeNode -->
+        <mxCell id="j_merge" parent="lane1" style="rhombus;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;" value="" vertex="1">
+          <mxGeometry height="28" width="28" x="206" y="498" as="geometry" />
+        </mxCell>
+        <mxCell id="j_align" parent="lane1" style="rounded=1;arcSize=30;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;" value="Match Speed &amp; Align&#xa;to Rear Position (T_n)" vertex="1">
+          <mxGeometry height="46" width="220" x="110" y="546" as="geometry" />
+        </mxCell>
+        <mxCell id="fork" parent="lane1" style="rounded=0;fillColor=#000000;strokeColor=#000000;" value="" vertex="1">
+          <mxGeometry height="8" width="390" x="25" y="614" as="geometry" />
+        </mxCell>
+        <mxCell id="j_det" parent="lane1" style="rounded=1;arcSize=30;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;" value="Vehicle&#xa;Detection" vertex="1">
+          <mxGeometry height="46" width="120" x="20" y="644" as="geometry" />
+        </mxCell>
+        <mxCell id="j_col" parent="lane1" style="rounded=1;arcSize=30;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;" value="Maintain Safe&#xa;Distance" vertex="1">
+          <mxGeometry height="46" width="120" x="160" y="644" as="geometry" />
+        </mxCell>
+        <mxCell id="j_lat" parent="lane1" style="rounded=1;arcSize=30;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;" value="Lateral Control&#xa;(Lane Keeping)" vertex="1">
+          <mxGeometry height="46" width="120" x="300" y="644" as="geometry" />
+        </mxCell>
+        <mxCell id="join" parent="lane1" style="rounded=0;fillColor=#000000;strokeColor=#000000;" value="" vertex="1">
+          <mxGeometry height="8" width="390" x="25" y="712" as="geometry" />
+        </mxCell>
+        <mxCell id="j_sync" parent="lane1" style="rhombus;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;" value="Safe Gap &amp; Sync&#xa;Achieved?" vertex="1">
+          <mxGeometry height="74" width="170" x="135" y="740" as="geometry" />
+        </mxCell>
+        <mxCell id="j_abort" parent="lane1" style="rounded=1;arcSize=30;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;" value="Abort Join &amp;&#xa;Restore Safe Gap" vertex="1">
+          <mxGeometry height="46" width="165" x="25" y="834" as="geometry" />
+        </mxCell>
+        <mxCell id="end_abort" parent="lane1" style="shape=sumEllipse;perimeter=ellipsePerimeter;whiteSpace=wrap;html=1;aspect=fixed;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1.5;" value="" vertex="1">
+          <mxGeometry height="26" width="26" x="94" y="898" as="geometry" />
+        </mxCell>
+        <mxCell id="j_couple" parent="lane1" style="rounded=1;arcSize=30;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;" value="Couple at Rear Position (T_n+1) &amp;&#xa;Engage CACC" vertex="1">
+          <mxGeometry height="46" width="190" x="225" y="834" as="geometry" />
+        </mxCell>
+        <mxCell id="j_comp" parent="lane1" style="shape=mxgraph.sysml.sendSigAct;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;align=center;spacingRight=12;" value="Send JOIN_COMPLETE" vertex="1">
+          <mxGeometry height="40" width="190" x="225" y="896" as="geometry" />
+        </mxCell>
+
+        <!-- Control Flows in Partition 1 -->
+        <mxCell id="e1" edge="1" parent="lane1" source="start" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=open;endFill=0;strokeColor=#000000;" target="j_req">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e2b" edge="1" parent="lane1" source="j_recv_deny" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=open;endFill=0;strokeColor=#000000;" target="j_deny">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e3" edge="1" parent="lane1" source="j_deny" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=open;endFill=0;strokeColor=#000000;" target="end_deny">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e3a" edge="1" parent="lane1" source="j_recv_acc" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=open;endFill=0;strokeColor=#000000;" target="j_merge">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e3b" edge="1" parent="lane1" source="j_merge" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=open;endFill=0;strokeColor=#000000;" target="j_align">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e4" edge="1" parent="lane1" source="j_align" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=open;endFill=0;strokeColor=#000000;" target="fork">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e5" edge="1" parent="lane1" source="fork" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=open;endFill=0;strokeColor=#000000;exitX=0.14;exitY=1;entryX=0.5;entryY=0;" target="j_det">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e6" edge="1" parent="lane1" source="fork" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=open;endFill=0;strokeColor=#000000;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="j_col">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e7" edge="1" parent="lane1" source="fork" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=open;endFill=0;strokeColor=#000000;exitX=0.86;exitY=1;entryX=0.5;entryY=0;" target="j_lat">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e8" edge="1" parent="lane1" source="j_det" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=open;endFill=0;strokeColor=#000000;exitX=0.5;exitY=1;entryX=0.14;entryY=0;" target="join">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e9" edge="1" parent="lane1" source="j_col" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=open;endFill=0;strokeColor=#000000;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="join">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e10" edge="1" parent="lane1" source="j_lat" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=open;endFill=0;strokeColor=#000000;exitX=0.5;exitY=1;entryX=0.86;entryY=0;" target="join">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e11" edge="1" parent="lane1" source="join" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=open;endFill=0;strokeColor=#000000;" target="j_sync">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e12" edge="1" parent="lane1" source="j_sync" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=open;endFill=0;strokeColor=#000000;exitX=0;exitY=0.5;entryX=0.5;entryY=0;fontSize=10;" target="j_abort" value="[Timeout / Cut-in]">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e13" edge="1" parent="lane1" source="j_abort" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=open;endFill=0;strokeColor=#000000;" target="end_abort">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e14" edge="1" parent="lane1" source="j_sync" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=open;endFill=0;strokeColor=#000000;exitX=0.5;exitY=1;entryX=0.5;entryY=0;fontSize=10;" target="j_couple" value="[Yes]">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e14b" edge="1" parent="lane1" source="j_couple" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=open;endFill=0;strokeColor=#000000;" target="j_comp">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e15" edge="1" parent="lane1" source="j_sync" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=open;endFill=0;strokeColor=#000000;exitX=1;exitY=0.5;entryX=1;entryY=0.5;fontSize=10;" target="j_merge" value="[No]">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="438" y="777" />
+              <mxPoint x="438" y="512" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <!-- Partition 2: V2V Wireless Network (ObjectNodes) -->
+        <mxCell id="lane2" parent="1" style="swimlane;startSize=34;fillColor=#ffffff;strokeColor=#000000;fontStyle=1;fontSize=12;" value="V2V Wireless Network" vertex="1">
+          <mxGeometry height="1005" width="260" x="500" y="70" as="geometry" />
+        </mxCell>
+        <mxCell id="v_req" parent="lane2" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;" value="JOIN_REQUEST&#xa;«discrete»" vertex="1">
+          <mxGeometry height="44" width="190" x="35" y="161" as="geometry" />
+        </mxCell>
+        <mxCell id="v_deny" parent="lane2" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;" value="JOIN_REJECT&#xa;«discrete»" vertex="1">
+          <mxGeometry height="44" width="190" x="35" y="232" as="geometry" />
+        </mxCell>
+        <mxCell id="v_acc" parent="lane2" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;" value="JOIN_ACCEPT&#xa;«discrete»" vertex="1">
+          <mxGeometry height="44" width="190" x="35" y="435" as="geometry" />
+        </mxCell>
+        <mxCell id="v_comp" parent="lane2" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;" value="JOIN_COMPLETE&#xa;«discrete»" vertex="1">
+          <mxGeometry height="44" width="190" x="35" y="894" as="geometry" />
+        </mxCell>
+
+        <!-- Partition 3: Lead Truck (Human Driver, T_0) -->
+        <mxCell id="lane3" parent="1" style="swimlane;startSize=34;fillColor=#ffffff;strokeColor=#000000;fontStyle=1;fontSize=12;" value="Lead Truck (Human Driver, T_0)" vertex="1">
+          <mxGeometry height="1005" width="480" x="760" y="70" as="geometry" />
+        </mxCell>
+        <!-- AcceptEventAction: Receive JOIN_REQUEST (notch on left facing V2V) -->
+        <mxCell id="l_recv_req" parent="lane3" style="shape=mxgraph.sysml.accEvent;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;align=center;spacingLeft=14;" value="Receive JOIN_REQUEST" vertex="1">
+          <mxGeometry height="42" width="160" x="15" y="162" as="geometry" />
+        </mxCell>
+        <mxCell id="l_check" parent="lane3" style="rounded=1;arcSize=30;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;" value="Check Constraints (n &lt; n_max)&#xa;&amp; Notify Driver" vertex="1">
+          <mxGeometry height="46" width="250" x="200" y="160" as="geometry" />
+        </mxCell>
+        <mxCell id="l_dec" parent="lane3" style="rhombus;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;" value="Driver&#xa;Approves Join?" vertex="1">
+          <mxGeometry height="68" width="150" x="250" y="220" as="geometry" />
+        </mxCell>
+        <!-- Send JOIN_REJECT pointing left -->
+        <mxCell id="l_deny" parent="lane3" style="shape=mxgraph.sysml.sendSigAct;flipH=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;align=center;spacingLeft=12;" value="Send JOIN_REJECT" vertex="1">
+          <mxGeometry height="42" width="160" x="15" y="233" as="geometry" />
+        </mxCell>
+        <mxCell id="l_assign" parent="lane3" style="rounded=1;arcSize=30;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;" value="Assign Rear Position (T_n+1),&#xa;Target Gap &amp; Speed" vertex="1">
+          <mxGeometry height="46" width="240" x="205" y="322" as="geometry" />
+        </mxCell>
+        <!-- Send JOIN_ACCEPT pointing left -->
+        <mxCell id="l_send_acc" parent="lane3" style="shape=mxgraph.sysml.sendSigAct;flipH=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;align=center;spacingLeft=14;" value="Send JOIN_ACCEPT" vertex="1">
+          <mxGeometry height="42" width="240" x="205" y="436" as="geometry" />
+        </mxCell>
+        <!-- AcceptEventAction: Receive JOIN_COMPLETE (notch on left facing V2V) -->
+        <mxCell id="l_recv_comp" parent="lane3" style="shape=mxgraph.sysml.accEvent;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;align=center;spacingLeft=14;" value="Receive&#xa;JOIN_COMPLETE" vertex="1">
+          <mxGeometry height="44" width="155" x="15" y="894" as="geometry" />
+        </mxCell>
+        <mxCell id="l_commit" parent="lane3" style="rounded=1;arcSize=30;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;" value="Add T_n+1 to Platoon&#xa;&amp; Update Size (n -&gt; n+1)" vertex="1">
+          <mxGeometry height="46" width="240" x="205" y="893" as="geometry" />
+        </mxCell>
+        <mxCell id="end_l" parent="lane3" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1.5;" value="" vertex="1">
+          <mxGeometry height="28" width="28" x="311" y="956" as="geometry" />
+        </mxCell>
+        <mxCell id="end_l_inner" parent="end_l" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;fillColor=#000000;strokeColor=#000000;" value="" vertex="1" connectable="0">
+          <mxGeometry height="16" width="16" x="6" y="6" as="geometry" />
+        </mxCell>
+
+        <!-- Control Flows in Partition 3 -->
+        <mxCell id="e15b" edge="1" parent="lane3" source="l_recv_req" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=open;endFill=0;strokeColor=#000000;" target="l_check">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e16" edge="1" parent="lane3" source="l_check" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=open;endFill=0;strokeColor=#000000;" target="l_dec">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e17" edge="1" parent="lane3" source="l_dec" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=open;endFill=0;strokeColor=#000000;exitX=0;exitY=0.5;entryX=1;entryY=0.5;fontSize=10;" target="l_deny" value="[No]">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e18" edge="1" parent="lane3" source="l_dec" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=open;endFill=0;strokeColor=#000000;exitX=0.5;exitY=1;entryX=0.5;entryY=0;fontSize=10;" target="l_assign" value="[Yes]">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e18b" edge="1" parent="lane3" source="l_assign" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=open;endFill=0;strokeColor=#000000;" target="l_send_acc">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e18c" edge="1" parent="lane3" source="l_recv_comp" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=open;endFill=0;strokeColor=#000000;" target="l_commit">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e19" edge="1" parent="lane3" source="l_commit" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=open;endFill=0;strokeColor=#000000;" target="end_l">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- Cross-Partition Signal Flows (Straight horizontal lines) -->
+        <mxCell id="ec1" edge="1" parent="1" source="j_req" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=open;endFill=0;strokeColor=#000000;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" target="v_req">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ec2" edge="1" parent="1" source="v_req" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=open;endFill=0;strokeColor=#000000;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" target="l_recv_req">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ec3" edge="1" parent="1" source="l_deny" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=open;endFill=0;strokeColor=#000000;exitX=0;exitY=0.5;entryX=1;entryY=0.5;" target="v_deny">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ec4" edge="1" parent="1" source="v_deny" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=open;endFill=0;strokeColor=#000000;exitX=0;exitY=0.5;entryX=1;entryY=0.5;" target="j_recv_deny">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ec5" edge="1" parent="1" source="l_send_acc" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=open;endFill=0;strokeColor=#000000;exitX=0;exitY=0.5;entryX=1;entryY=0.5;" target="v_acc">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ec6" edge="1" parent="1" source="v_acc" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=open;endFill=0;strokeColor=#000000;exitX=0;exitY=0.5;entryX=1;entryY=0.5;" target="j_recv_acc">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ec7" edge="1" parent="1" source="j_comp" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=open;endFill=0;strokeColor=#000000;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" target="v_comp">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ec8" edge="1" parent="1" source="v_comp" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=open;endFill=0;strokeColor=#000000;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" target="l_recv_comp">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
