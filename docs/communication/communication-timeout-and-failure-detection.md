@@ -2,125 +2,90 @@
 
 ## 1. Objective
 
-This document specifies how each follower truck detects communication failure with its immediate predecessor, enters local fallback mode, and recovers normal communication.
+This document specifies the timing parameters, how missing and delayed messages are detected, and how communication recovers. Communication failure is a supporting exceptional behaviour of UC-03 Maintaining a Safe Distance, not a separate use case. The control reaction to it (local-sensor-only control, emergency braking, safe stop) belongs to DPS Task 2.
 
-The specification applies to the hybrid communication architecture:
-- Vehicle-status messages are exchanged between an immediate predecessor and its follower.
-- Each follower independently monitors its communication with its assigned predecessor.
-- Each follower uses local sensors to support safety decisions during communication failure.
+## 2. Timing parameters
 
-## 2. Communication Timer
+Every value is a configurable simulation parameter. None is a validated safety limit. Values marked "starting value" are the initial settings for the simulation.
 
-Each follower maintains its own communication timer.
+| Parameter | Meaning | Value | Status |
+|---|---|---:|---|
+| T_status_period | Send period of VEHICLE_STATUS | 10 ms | Starting value; 100 ms to be compared in tests |
+| T_status_max | Maximum accepted age of a VEHICLE_STATUS; also the "delayed" threshold | 30 ms | Starting value |
+| T_status_timeout | No valid VEHICLE_STATUS for this time → communication lost | 50 ms | Starting value |
+| N_recovery | Consecutive valid VEHICLE_STATUS needed for recovery | 3 | Starting value |
+| T_distance_period | Send period of DISTANCE | one control cycle (100 ms) | From activity Maintaining a Safe Distance |
+| T_distance_max | Maximum accepted age of a single DISTANCE report | open; must be < T_distance_timeout | To be set |
+| T_distance_timeout | Ttimeout of NFR-05: no valid DISTANCE from a follower for this time → report stream missing, follower flagged | open; must be > T_distance_period | Requirement NFR-05, value not set |
+| T_membership_msg_max | Maximum accepted age of membership messages and acknowledgements | open; must be > MAX_RETRIES × T_ack | To be set |
+| T_ack | Wait for MESSAGE_ACK / MEMBERSHIP_ACK before retransmitting | 100 ms (starting value) | To be validated |
+| MAX_RETRIES | Retransmissions before giving up | 3 (starting value) | To be validated |
+| T_join_manoeuvre | Time the lead waits for JOIN_COMPLETE after JOIN_ACCEPT | open | Activity Joining a Platoon ([Timeout / Cut-in]) |
+| T_update_wait | Time a physically joined truck waits for its first MEMBERSHIP_UPDATE after sending JOIN_COMPLETE | open; must be > (MAX_RETRIES + 1) × T_ack so the lead's retries can still arrive | To be set |
 
-The timer:
-- Tracks the simulation time at which the last valid `VEHICLE_STATUS` message was received.
-- Is reset only after a message passes all validation checks defined in the Message Validation and Ordering specification.
-- Is not reset by invalid, duplicate, out-of-order, stale, or incorrectly formatted messages.
+T_distance_max and T_distance_timeout answer two different questions. T_distance_max decides whether one report is still fresh enough to be used (check C8). T_distance_timeout decides when the stream of reports from a follower counts as missing. A report older than T_distance_max is discarded and does not reset the watchdog.
 
-### Initialisation
+VEHICLE_STATUS, DISTANCE and membership messages deliberately have separate freshness limits: the status link needs very fresh data, while a membership message may legitimately be retransmitted several times.
 
-When a follower enters `FOLLOWING` mode and its immediate predecessor assignment is confirmed:
-1. Initialise its communication timer.
-2. Start waiting for a valid `VEHICLE_STATUS` message.
-3. If no valid message is received within 50 ms, declare communication failure.
+## 3. Status watchdog (follower, VEHICLE_STATUS)
 
-## 3. Timeout and Failure Detection
+Each follower monitors the link from its immediate predecessor.
 
-The initial communication timeout is **50 ms**.
+- tSinceValid = now − local reception time of the last valid VEHICLE_STATUS.
+- Reset only by a message that passes all checks (message-validation-and-ordering.md).
+- Started when a MEMBERSHIP_UPDATE with a new predecessor_id has been applied.
 
-The Communication Monitor continuously checks the elapsed time since the last valid message.
+| Condition | State (stm FollowerDrivingCommunication) | Reaction |
+|---|---|---|
+| Valid status within T_status_max | NormalCommunication | Predecessor status is available to the controller |
+| tSinceValid ≥ T_status_max | StatusDelayed | Controller is told the status is delayed (last valid status may still be used) |
+| tSinceValid ≥ T_status_timeout | CommunicationLost | Controller is told communication is lost; it uses local sensors only (Task 2) |
+| First valid status after loss | Recovering, validCount := 1 | – |
+| validCount ≥ N_recovery | NormalCommunication | Controller is told communication is restored |
+| Invalid status or new timeout during recovery | CommunicationLost, validCount := 0 | – |
 
-Communication failure is declared when:
+The follower never keeps using the predecessor's last speed after T_status_timeout, because it is outdated.
 
-`current_simulation_time - last_valid_message_time >= 50 ms`
+## 4. Distance-report watchdog (lead, DISTANCE, NFR-05)
 
-On timeout:
-1. The Communication Monitor declares `COMMUNICATION_FAILURE`.
-2. The follower changes from `NORMAL_FOLLOWING` to `LOCAL_FALLBACK`.
-3. New predecessor status information is no longer available for normal driving coordination.
-4. The follower continues local safety monitoring.
+- The lead keeps tSinceValid(Ti) for every follower Ti.
+- Only a report that passes all checks, including age ≤ T_distance_max, resets tSinceValid(Ti).
+- tSinceValid(Ti) ≥ T_distance_timeout → Ti is flagged, the lead driver is alerted and region DistanceSupervision of stm LeadTruckMembershipCommunication enters DistanceReportMissing.
+- While a follower is flagged (guard reportMissing), new JOIN_REQUEST / LEAVE_REQUEST and requests still waiting for the driver's decision are answered with JOIN_REJECT / LEAVE_REJECT(COMMUNICATION_ERROR). A join that was already accepted continues. A running departure supervision is suspended (activity Leaving a Platoon: "Suspend departure; retain safety control") and resumed after recovery.
+- A flagged follower counts as recovered after N_recovery consecutive valid reports. When all flagged followers have recovered, the lead returns to DistanceReportsValid.
 
-Invalid messages do not prevent timeout detection.
+The lead never brakes the followers. Each follower handles its own safety locally.
 
-## 4. Local Fallback Behaviour
+## 5. Acknowledgement timeouts (membership)
 
-During `LOCAL_FALLBACK`, the follower uses locally available sensor information to assess its driving conditions.
+- No MESSAGE_ACK within T_ack → retransmit the same message, at most MAX_RETRIES times.
+- No MEMBERSHIP_ACK from an affected follower within T_ack → retransmit the same MEMBERSHIP_UPDATE to that follower only; after MAX_RETRIES the update is recorded NOT_CONFIRMED.
+- Details and duplicate handling: message-validation-and-ordering.md, sections 5 and 6.
 
-The follower shall:
-1. Monitor the distance to the vehicle ahead using local sensors.
-2. Assess local collision risk.
-3. Control speed conservatively using available local information.
-4. Initiate emergency braking if collision risk is detected.
-5. Perform a controlled safe stop if continued movement cannot be considered safe.
+## 6. Failure during a membership operation
 
-The follower shall not blindly maintain the last received speed because that information may become outdated.
-
-Local fallback is not equivalent to normal platooning operation. Local sensors support safety monitoring but do not replace all information normally received from the predecessor.
-
-## 5. Communication Recovery
-
-When incoming messages resume, the follower validates them using the rules defined in the Message Validation and Ordering specification.
-
-Recovery procedure:
-1. Start or continue the recovery counter when a valid message is received.
-2. Increment the counter for each consecutive valid message.
-3. Reset the counter to zero if an invalid message is received.
-4. Declare communication recovered after three consecutive valid messages.
-5. Return to `NORMAL_FOLLOWING` only when local safety conditions permit it.
-
-The follower must not resume normal following solely because packets have started arriving again.
-
-## 6. Timing Assumptions
-
-The following values are initial simulation assumptions. They are not real-world safety standards.
-
-| Parameter | Initial value |
-|---|---:|
-| Normal message transmission interval | 10 ms |
-| Comparison transmission interval | 100 ms |
-| Maximum accepted message age | 30 ms |
-| Communication failure timeout | 50 ms |
-| Valid messages required for recovery | 3 consecutive messages |
-
-The timeout is measured from the reception time of the last valid message, not from the arrival of an invalid packet.
-
-## 7. Main Behavioural States
-
-| State | Description |
+| Situation | Behaviour |
 |---|---|
-| `NORMAL_FOLLOWING` | Follower receives and validates predecessor status messages. |
-| `COMMUNICATION_FAILURE` | Communication Monitor has detected that the timeout threshold has been reached. This is the detected failure condition. |
-| `LOCAL_FALLBACK` | Follower uses local sensor information and conservative control. |
-| `RECOVERY_CHECK` | Incoming messages are validated and consecutive valid messages are counted. |
+| Join manoeuvre times out or a vehicle cuts in | Joining truck aborts, restores a safe gap and stays outside; the lead cancels the pending join after T_join_manoeuvre |
+| No MESSAGE_ACK for JOIN_COMPLETE after MAX_RETRIES, or no MEMBERSHIP_UPDATE within T_update_wait | The truck is physically joined but not confirmed. It goes to MembershipUnresolved, never back to Outside on its own: the driver is notified and the control behaviour keeps the safe gap with local sensors only. A late valid MEMBERSHIP_UPDATE still makes it a member; otherwise the driver commands a separation and the truck becomes Outside once it has physically separated |
+| DISTANCE missing before the lead's decision | Pending join or leave is rejected with reason COMMUNICATION_ERROR |
+| DISTANCE missing after JOIN_ACCEPT | The join continues (the joining truck already drives on local sensors); only new requests are blocked |
+| DISTANCE missing during a departure | Lead suspends the departure supervision and alerts the driver; supervision resumes when all flagged followers have recovered; the leaving truck keeps its local safety control |
+| No MESSAGE_ACK for LEAVE_COMPLETE after MAX_RETRIES | The truck has physically left: it goes to Outside and the driver is notified that the lead did not confirm. It never becomes a member again |
+| MEMBERSHIP_ACK missing | Update recorded NOT_CONFIRMED; the physical join or departure is not reversed |
 
-The expected transitions are:
+## 7. Time and clocks
 
-- `NORMAL_FOLLOWING` → `COMMUNICATION_FAILURE`: 50 ms elapsed without a valid message.
-- `COMMUNICATION_FAILURE` → `LOCAL_FALLBACK`: failure response is activated.
-- `LOCAL_FALLBACK` → `RECOVERY_CHECK`: incoming messages resume.
-- `RECOVERY_CHECK` → `LOCAL_FALLBACK`: an invalid message is received before three consecutive valid messages.
-- `RECOVERY_CHECK` → `NORMAL_FOLLOWING`: three consecutive valid messages are received and local safety conditions permit resumption.
+- Timeouts use the receiver's own clock. tSinceValid is measured from the local reception time with a monotonic clock, so clock offsets between trucks do not affect failure detection.
+- Message age uses the sender's timestamp. The age check compares timestamp_ms with the receiver's clock and therefore needs a common time base. In the simulation all trucks share one simulation clock. A real system would need synchronised clocks (e.g. GNSS time, Cristian or Berkeley synchronisation), and the remaining skew would reduce the usable age budget.
+- Ordering uses sequence numbers. Each link has one sender that numbers its own messages, so Lamport or vector clocks are not needed. Membership changes are ordered by the lead's membership_version.
+- Global view. The lead's view of the platoon is at least one DISTANCE period old and never exactly consistent. Therefore every safety decision is taken locally by the follower.
 
-## 8. Open Design Points
+## 8. Acceptance criteria
 
-The following details require further design or implementation decisions:
-- The exact criteria for determining whether continued movement is safe.
-- How the safe-stop manoeuvre is controlled and completed.
-- How a new predecessor assignment is confirmed after a membership change.
-- How the recovery counter and sequence-number tracking are initialised for a new communication session.
-- How the three recovery messages are spaced and timed.
-
-## 9. Acceptance Criteria
-
-The specification is considered ready for review when:
-- Each follower has an independent communication timer.
-- Only fully validated messages reset the timer.
-- A 50 ms timeout triggers communication failure.
-- Communication failure activates local fallback.
-- Local sensor information supports fallback safety decisions.
-- Collision risk can trigger emergency braking.
-- Unsafe continued movement can trigger a controlled safe stop.
-- Three consecutive valid messages are required for recovery.
-- Invalid messages reset the recovery counter.
-- All timing values are clearly identified as simulation assumptions.
+- Freshness limits are separate for status, distance and membership messages.
+- Only valid messages reset a watchdog.
+- Missing status leads to delayed and then lost communication; recovery needs N_recovery consecutive valid messages.
+- Missing distance reports are detected by the lead (NFR-05).
+- Missing acknowledgements lead to bounded retransmission and a recorded result.
+- All timing values are labelled as simulation parameters.

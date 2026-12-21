@@ -1,181 +1,221 @@
 # V2V Communication Architecture
 
-**Project:** Truck Platooning  
-**Work package:** DPS – Task 1  
-**Parent Issue:** #21 – Specify V2V Communication Protocol  
-**Sub-issue:** Define V2V Communication Architecture  
-**Status:** Initial design proposal – to be reviewed
+Project: Truck Platooning
+Work package: DPS – Task 1
+Parent Issue: #21 – Specify V2V Communication Protocol
 
 ## 1. Objective
 
-Define the communication architecture between the lead truck and follower trucks in the platoon.
+Define the communication architecture between the lead truck and the follower trucks so that it supports the three use cases of the system:
 
-The architecture must support:
-- Vehicle status exchange.
-- Speed synchronisation.
-- Safe-distance maintenance.
-- Platoon membership management.
-- Communication failure detection and recovery.
-- Safe fallback using local sensor information.
+| Use case | Communication needed | Requirements |
+|---|---|---|
+| UC-01 Joining a Platoon | Join request / response handshake between the joining truck and the lead truck | FR-01, FR-02, FR-03 |
+| UC-02 Leaving a Platoon | Leave request / response handshake, separation supervision, membership update of affected trucks | FR-04, FR-05, FR-06 |
+| UC-03 Maintaining a Safe Distance | Periodic vehicle status from the predecessor, periodic distance report to the lead truck, communication failure handling | FR-07 – FR-10, NFR-04, NFR-05 |
 
-## 2. System configuration
+Communication failure is not a use case of its own. It is an exceptional behaviour of UC-03: when V2V messages stop, the follower keeps the safe distance with local sensors and brakes if there is a collision risk (control reaction specified in DPS Task 2).
 
-The platoon consists of:
-- Exactly one manually driven lead truck.
-- N autonomously controlled follower trucks, where N ≥ 1.
+## 2. Scope and system assumptions
 
-The number of follower trucks is variable.
+The platoon already exists when the system starts. Platoon creation, leader departure and leader election are out of scope.
 
-For illustration, the communication architecture can be represented as:
+| # | Assumption | Status |
+|---|---|---|
+| A1 | Exactly one lead truck T0, driven manually by a human driver | Agreed |
+| A2 | N autonomous follower trucks T1 … TN, N ≥ 1; total trucks = 1 + N | Agreed |
+| A3 | The lead truck is permanent | Agreed |
+| A4 | A new follower always joins at the rear; joining in the middle is not supported | Agreed |
+| A5 | Any follower can request to leave; the lead accepts or rejects the request | Agreed |
+| A6 | The lead coordinates all membership changes | Agreed |
+| A7 | Each truck sends its own driving status to its immediate follower | Agreed |
+| A8 | Each follower measures the distance to the vehicle ahead with its own sensors | Agreed |
+| A9 | Local safety monitoring does not depend entirely on V2V communication | Agreed |
+| A10 | The lead may refuse a join while n ≥ n_max | Agreed (activity diagram Joining a Platoon) |
 
-`Lead → Follower 1 → Follower 2 → ... → Follower N`
+Example, T4 joins at the rear:
 
-Each follower communicates with the truck immediately ahead of it for normal driving coordination.
+Before: T0 (Lead) -> T1 -> T2 -> T3  
+After:  T0 (Lead) -> T1 -> T2 -> T3 -> T4  
 
 ## 3. Communication architecture
 
-We propose a hybrid functional architecture with three responsibilities.
+The architecture separates two logical communication responsibilities and keeps local sensing apart from communication.
 
-### 3.1 Driving coordination
+### 3.1 Membership communication (event-driven, lead-coordinated)
 
-Predecessor-to-follower communication is used for normal driving coordination.
+Used for:
 
-Each follower receives vehicle status information from its immediate predecessor.
+- join requests and decisions,
+- leave requests and decisions,
+- physical join / leave completion notifications,
+- membership topology updates (predecessor / successor),
+- membership acknowledgements.
 
-For example:
-- Follower 1 receives status from the lead truck.
-- Follower 2 receives status from Follower 1.
-- Follower 3 receives status from Follower 2.
-
-This supports speed synchronisation and safe-distance control.
-
-### 3.2 Platoon membership management
-
-The lead truck coordinates platoon membership operations, including:
-- Creating a platoon.
-- Accepting or rejecting joining requests.
-- Managing trucks leaving the platoon.
-- Coordinating membership changes.
-
-When membership changes, affected followers must receive updated predecessor information.
-
-The exact method for distributing membership updates remains to be specified.
-
-### 3.3 Local safety monitoring
-
-Each follower uses its own local sensors to monitor its surroundings.
-
-Local information includes:
-- Distance to the vehicle ahead.
-- Relative speed, if available from the sensor or calculated locally.
-- Obstacle detection.
-- Own vehicle speed.
-
-Local sensor information is used together with received vehicle status information for driving and safety decisions.
-
-A follower must not depend exclusively on V2V communication for detecting nearby hazards.
-
-## 4. Vehicle status information
-
-For normal driving coordination, the preceding truck is expected to provide vehicle status information containing:
-
-| Field | Description |
+| Message | Sender → receiver |
 |---|---|
-| Truck ID | Identifies the sending truck |
-| Speed | Current vehicle speed |
-| Acceleration | Current vehicle acceleration |
-| Brake status | ON/OFF indication |
-| Timestamp | Time at which the status was generated |
-| Sequence number | Identifies message order |
+| JOIN_REQUEST | joining truck → lead |
+| JOIN_ACCEPT, JOIN_REJECT | lead → joining truck |
+| JOIN_COMPLETE | joining truck → lead |
+| LEAVE_REQUEST | follower → lead |
+| LEAVE_ACCEPT, LEAVE_REJECT | lead → leaving truck |
+| LEAVE_COMPLETE | leaving truck → lead |
+| MEMBERSHIP_UPDATE | lead → each affected follower |
+| MEMBERSHIP_ACK | affected follower → lead |
+| MESSAGE_ACK | receiver → sender of an event-driven message |
 
-Proposed units:
-- Speed: metres per second (m/s).
-- Acceleration: metres per second squared (m/s²).
-- Brake status: Boolean.
-- Timestamp: simulation time.
+MESSAGE_ACK confirms that a message was received. MEMBERSHIP_ACK confirms that a new membership configuration was applied (or rejected). Details: v2v-message-structure.md.
 
-The exact message encoding, data types, validation rules and examples will be specified in Sub-issue 2.
+### 3.2 Driving-status communication (periodic, chain-based)
 
-## 5. Communication timing assumptions
+T0 -> T1 -> T2 -> T3 -> ... -> TN  
 
-The following values are initial simulation assumptions:
+- Each truck sends its own VEHICLE_STATUS (speed, acceleration, brake status) to its immediate follower.
+- The last follower TN sends no VEHICLE_STATUS, because it has no follower.
+- VEHICLE_STATUS is not acknowledged individually. A lost message is replaced by the next one; longer gaps are handled by the timeout (communication-timeout-and-failure-detection.md).
 
-| Parameter | Proposed value |
-|---|---:|
-| Vehicle status transmission interval | 10 ms |
-| Delayed communication threshold | 30 ms |
-| Communication failure timeout | 50 ms |
-| Recovery validation | 3 consecutive valid messages |
+### 3.3 Distance reporting to the lead (periodic, follower → lead)
 
-The simulation will initially use a 10 ms transmission interval. Performance and robustness will also be evaluated using a 100 ms interval.
+Each follower sends a DISTANCE report (current distance, required safe distance) to the lead truck.
 
-These values are experimental settings and are not real-world safety-certified thresholds.
+This message is kept because it is required:
 
-## 6. Communication failure behaviour
+- FR-07 – "… report the measured distance and the required safe distance to the lead truck."
+- NFR-05 – "The lead truck shall detect the absence of valid distance reports from a follower within Ttimeout ms of the last valid message."
+- Activity Maintaining a Safe Distance – action "Send DISTANCE to lead truck".
+- Activity Leaving a Platoon – guard "DISTANCE received AND messageAge ≤ T_timeout" before a separation step.
 
-Each follower monitors communication with its immediate predecessor.
+DISTANCE is used only for monitoring by the lead and for supervising separation during a leave. It is never used for a follower's own distance control. No further monitoring messages are defined, because no requirement asks for them.
 
-The proposed behaviour is:
+### 3.4 Local sensing (no communication)
 
-1. If an expected message is missing, the follower waits for subsequent messages.
-2. If no valid message is received for 30 ms, communication is marked as delayed.
-3. If no valid message is received for 50 ms, communication failure is declared.
-4. The follower enters local fallback mode.
-5. It monitors local sensor information and maintains controlled speed temporarily only when local conditions permit.
-6. If a collision risk is detected, emergency braking is initiated.
-7. If continued movement cannot be considered safe, the follower initiates a controlled safe stop.
+Each follower measures with its own sensors:
 
-## 7. Communication recovery
+| Measurement | Sensor | Used for |
+|---|---|---|
+| Distance to the preceding vehicle | Radar / LiDAR | Safe-distance control, local safety monitoring |
+| Distance rate (relative speed) | Radar, where available | Damping of the distance control (FR-09) |
+| Own speed | Wheel speed sensor | Safe distance minDistance + timeGap × currentSpeed |
+| Obstacles / cut-in | Radar / camera, where supported | Local safety monitoring, abort join |
 
-After communication failure, the follower must not immediately return to normal following mode upon receiving a single message.
+Local measurement vs exchanged data:
 
-The proposed recovery procedure is:
+| | Local measurement | Exchanged data |
+|---|---|---|
+| Distance to vehicle ahead | Measured by the follower, used directly for control | Copied into DISTANCE only to inform the lead |
+| Predecessor speed, acceleration, brake status | Not measurable locally (speed only indirectly via distance rate) | Received in VEHICLE_STATUS |
 
-1. Detect that communication has resumed.
-2. Validate the received messages.
-3. Require three consecutive valid messages.
-4. Resume normal following only after successful validation.
+## 4. Timing parameters
 
-The detailed validation and recovery rules will be refined in Sub-issue 3.
+All timing values are configurable simulation parameters. None of them is a validated safety limit. The full parameter list with the meaning of each one is in communication-timeout-and-failure-detection.md, section 2.
 
-## 8. Initial design assumptions
+| Parameter | Meaning | Value | Origin |
+|---|---|---:|---|
+| T_status_period | VEHICLE_STATUS send period | 10 ms | Starting value |
+| T_status_max | Maximum accepted age of a VEHICLE_STATUS | 30 ms | Starting value |
+| T_status_timeout | No valid VEHICLE_STATUS → communication lost | 50 ms | Starting value |
+| N_recovery | Consecutive valid messages for recovery | 3 | Starting value |
+| T_distance_period | DISTANCE report period | one control cycle (100 ms) | Activity Maintaining a Safe Distance |
+| T_distance_max | Maximum accepted age of a single DISTANCE report | open, must be < T_distance_timeout | To be set |
+| T_distance_timeout | Ttimeout of NFR-05: no valid report for this time → report stream missing | open, must be > T_distance_period | Requirement NFR-05 (value not set) |
+| T_membership_msg_max | Maximum accepted age of a membership message | open | To be set |
+| T_ack | Wait for MESSAGE_ACK / MEMBERSHIP_ACK before a retransmission | 100 ms (starting value) | To be validated |
+| MAX_RETRIES | Retransmissions before giving up | 3 (starting value) | To be validated |
+| T_join_manoeuvre | Time allowed for the physical joining manoeuvre | open | Activity Joining a Platoon ([Timeout / Cut-in]) |
+| T_update_wait | Time a joined truck waits for its first MEMBERSHIP_UPDATE | open | To be set |
 
-1. The platoon has exactly one manually driven lead truck.
-2. There can be one or more autonomous follower trucks.
-3. Each follower has one immediate predecessor while it is following in the platoon.
-4. Driving coordination uses predecessor-to-follower communication.
-5. The lead truck coordinates membership management.
-6. Each follower has access to local sensor information.
-7. Local safety decisions must remain possible during V2V communication failure.
-8. The proposed timing values apply to the simulation and require evaluation.
+## 5. Protocol per use case
 
-## 9. Open design questions
+### 5.1 UC-01 Joining a Platoon
 
-The following details are not yet finalised:
+Example: T4 joins after T3. Before: T0 -> T1 -> T2 -> T3, membership version 1.
 
-- How are membership updates distributed to affected followers?
-- What happens if a follower leaves and its successor must change predecessor?
-- How are invalid, duplicate and out-of-order messages handled?
-- What exact sensor model and detection range will the simulation use?
-- How is controlled speed determined during communication failure?
-- What conditions determine that a safe stop is necessary?
+| Step | Sender → receiver | Message / action |
+|---:|---|---|
+| 1 | T4 → T0 | JOIN_REQUEST |
+| 2 | T0 → T4 | MESSAGE_ACK (for JOIN_REQUEST) |
+| 3 | T0 | Validates the request and checks the capacity condition n < n_max |
+| 4 | T0 | Lead driver approval is obtained |
+| 5 | T0 → T4 | JOIN_ACCEPT or JOIN_REJECT |
+| 6 | T4 → T0 | MESSAGE_ACK (for the decision) |
+| 7 | – | If rejected: T4 stays outside the platoon. End |
+| 8 | T4 | If accepted: T4 performs the physical joining manoeuvre behind T3 (local sensors only; no VEHICLE_STATUS link yet) |
+| 9 | T4 → T0 | JOIN_COMPLETE after successful physical joining |
+| 10 | T0 → T4 | MESSAGE_ACK (for JOIN_COMPLETE) |
+| 11 | T0 | Adds T4 to the authoritative membership list, n := n + 1, membership_version := 2 |
+| 12 | T0 → T3, T4 | MEMBERSHIP_UPDATE to both affected followers |
+| 13 | T3, T4 | Apply their configuration |
+| 14 | T3, T4 → T0 | MEMBERSHIP_ACK with APPLIED or REJECTED |
+| 15 | T0 | Marks version 2 as fully confirmed only after both acknowledgements |
 
-These questions will be addressed in the related communication, control and safety work packages.
+Configuration sent in step 12 (both with membership_version = 2):
 
-## 10. Expected deliverables
+| Receiver | predecessor_id | successor_id |
+|---|---|---|
+| T3 | T2 | T4 |
+| T4 | T3 | null |
 
-- V2V communication architecture diagram.
-- Description of lead and follower communication responsibilities.
-- Description of local sensor responsibilities.
-- Communication timing and failure assumptions.
-- Documented design decisions and open questions.
+Physical joining (step 9) and logical membership confirmation (step 15) are separate events. T4 is not a confirmed member directly after JOIN_COMPLETE. T3 starts sending VEHICLE_STATUS to T4 once it has applied successor_id = T4.
 
-## 11. Acceptance criteria
+If the manoeuvre fails (timeout or cut-in, activity Joining a Platoon), T4 aborts, restores a safe gap and stays outside. The lead cancels the pending join after T_join_manoeuvre.
 
-- The architecture supports one lead truck and N followers.
-- Predecessor-to-follower communication is clearly defined.
-- Lead-coordinated membership management is included.
-- Local sensor responsibilities are identified.
-- Communication failure and recovery behaviour are documented.
-- Timing assumptions are explicitly identified as simulation values.
-- The architecture is consistent with the project's use cases and analysis models.
+### 5.2 UC-02 Leaving a Platoon
+
+Example: T2 leaves. Before: T0 -> T1 -> T2 -> T3, version 2. After: T0 -> T1 -> T3, version 3.
+
+| Step | Sender → receiver | Message / action |
+|---:|---|---|
+| 1 | T2 → T0 | LEAVE_REQUEST |
+| 2 | T0 → T2 | MESSAGE_ACK |
+| 3 | T0 | Checks the departure conditions (T2 is a member, valid DISTANCE reports, no communication error) and obtains the lead driver's approval |
+| 4 | T0 → T2 | LEAVE_ACCEPT or LEAVE_REJECT |
+| 5 | T2 → T0 | MESSAGE_ACK (for the decision) |
+| 6 | – | If rejected: T2 stays in the platoon. End |
+| 7 | T2 | If accepted: T2 performs the safe departure manoeuvre. T0 supervises the separation with the DISTANCE reports (activity Leaving a Platoon) |
+| 8 | T2 → T0 | LEAVE_COMPLETE after successful physical departure |
+| 9 | T0 → T2 | MESSAGE_ACK (for LEAVE_COMPLETE) |
+| 10 | T0 | Removes T2 from the authoritative membership list, n := n − 1, membership_version := 3 |
+| 11 | T0 → T1, T3 | MEMBERSHIP_UPDATE to every remaining follower whose predecessor or successor changed |
+| 12 | T1, T3 | Apply the update |
+| 13 | T1, T3 → T0 | MEMBERSHIP_ACK |
+| 14 | T0 | Marks version 3 as confirmed only after all required acknowledgements |
+
+Recipients of MEMBERSHIP_UPDATE after a leave:
+
+| Who leaves | Recipients | New configuration |
+|---|---|---|
+| A middle follower (T2 of T1–T2–T3) | predecessor T1, successor T3 | T1: successor_id = T3; T3: predecessor_id = T1 |
+| The first follower T1 | its successor, if it exists | successor: predecessor_id = T0 |
+| The last follower TN | its predecessor, if it exists and is a follower | predecessor: successor_id = null |
+| The only follower | none | – (the lead updates its own topology only) |
+
+The lead truck T0 is never a recipient. It keeps the authoritative topology itself. If T1 leaves, T0 starts sending VEHICLE_STATUS to the new first follower from its own topology.
+
+### 5.3 UC-03 Maintaining a Safe Distance
+
+Normal flow (activity Maintaining a Safe Distance): each follower reads radar distance, distance rate and own speed, computes safeDistance = minDistance + timeGap × currentSpeed, computes and limits the acceleration and sends it to the truck. Once per control cycle it sends DISTANCE to the lead (FR-07). It receives VEHICLE_STATUS from its predecessor and sends its own VEHICLE_STATUS to its successor, if one exists. Distance control starts when the truck is accepted into the platoon and stops when it leaves (FR-10).
+
+Exception flow, communication failure (not a separate use case):
+
+1. No valid VEHICLE_STATUS for T_status_max → status delayed.
+2. No valid VEHICLE_STATUS for T_status_timeout → communication lost; the control behaviour is notified.
+3. The control behaviour switches to local-sensor-only operation and brakes on collision risk (DPS Task 2).
+4. N_recovery consecutive valid messages → normal communication again.
+
+On the lead side, a follower whose DISTANCE reports are missing for T_distance_timeout is flagged (NFR-05). While a follower is flagged, the lead rejects new join and leave requests and suspends a running departure supervision.
+
+## 6. Further design assumptions
+
+In addition to section 2:
+
+| # | Assumption | Status |
+|---|---|---|
+| D1 | Every follower has exactly one immediate predecessor | Agreed |
+| D2 | All trucks share a common simulation time reference | Agreed |
+| D3 | Local safety decisions are always possible without V2V communication | Agreed |
+| D4 | The lead holds the authoritative membership list and membership_version | Agreed |
+| D5 | During the joining manoeuvre the joining truck uses only local sensors; its VEHICLE_STATUS link starts after MEMBERSHIP_UPDATE | Follows from the join order |
+
+## 7. Open points
+
+See communication-state-machines.md, section 8, for the full list of open points and conflicts with other artifacts.
