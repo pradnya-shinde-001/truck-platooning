@@ -1,53 +1,199 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<mxfile host="Electron" pages="1">
-  <diagram id="stm-lead-membership" name="stm LeadTruckMembershipCommunication">
-    <mxGraphModel dx="1600" dy="1000" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="2690" pageHeight="1560" math="0" shadow="0">
+<mxfile host="Electron">
+  <diagram name="LeadTruckMembershipCommunication" id="stm-LeadTruckMembershipCommunication">
+    <mxGraphModel dx="1509" dy="1313" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1560" pageHeight="1100" math="0" shadow="0">
       <root>
-        <mxCell id="0"/>
-        <mxCell id="1" parent="0"/>
-        <mxCell id="frame" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=#000000;strokeWidth=1;" parent="1" vertex="1"><mxGeometry x="20" y="20" width="2650" height="1520" as="geometry"/></mxCell>
-        <mxCell id="frame-h" value="&lt;b&gt;stm&lt;/b&gt; LeadTruckMembershipCommunication" style="shape=card;whiteSpace=wrap;html=1;size=12;flipH=1;flipV=1;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1;align=left;spacingLeft=8;fontSize=12;" parent="1" vertex="1"><mxGeometry x="20" y="20" width="320" height="26" as="geometry"/></mxCell>
-        <mxCell id="i0" value="" style="ellipse;html=1;aspect=fixed;fillColor=#000000;strokeColor=#000000;" parent="1" vertex="1"><mxGeometry x="62" y="86" width="18" height="18" as="geometry"/></mxCell>
-        <mxCell id="F" value="" style="ellipse;html=1;shape=endState;aspect=fixed;fillColor=#000000;strokeColor=#000000;" parent="1" vertex="1"><mxGeometry x="2130" y="70" width="26" height="26" as="geometry"/></mxCell>
-        <mxCell id="OP" value="&lt;div style=&quot;width:2156px&quot;&gt;&lt;div style=&quot;text-align:center;font-weight:bold;font-size:12px&quot;&gt;Operational&lt;/div&gt;&lt;hr style=&quot;border:none;border-top:1px solid #000000;margin:3px -6px;&quot;&gt;do / sendVehicleStatus()&lt;br&gt;receiveMessage [invalid] / discard()&lt;br&gt;receiveRequest [duplicate] / send MESSAGE_ACK; resendLastResponse()&lt;br&gt;receiveRequest [operation open] / send MESSAGE_ACK; send reject(OPERATION_IN_PROGRESS)&lt;/div&gt;" style="container=1;collapsible=0;recursiveResize=0;rounded=1;arcSize=4;whiteSpace=wrap;html=1;fillColor=none;strokeColor=#000000;fontSize=11;align=left;verticalAlign=top;spacingLeft=8;spacingTop=2;" parent="1" vertex="1"><mxGeometry x="60" y="130" width="2170" height="1390" as="geometry"/></mxCell>
-        <mxCell id="R1" value="MembershipCoordination" style="container=1;collapsible=0;recursiveResize=0;rounded=0;html=1;fillColor=none;strokeColor=none;align=left;verticalAlign=top;fontSize=11;fontStyle=2;spacingLeft=10;spacingTop=4;" parent="OP" vertex="1"><mxGeometry x="2" y="85" width="2166" height="985" as="geometry"/></mxCell>
-        <mxCell id="i1" value="" style="ellipse;html=1;aspect=fixed;fillColor=#000000;strokeColor=#000000;" parent="R1" vertex="1"><mxGeometry x="88" y="135" width="18" height="18" as="geometry"/></mxCell>
-        <mxCell id="I" value="&lt;div style=&quot;width:366px&quot;&gt;&lt;div style=&quot;text-align:center;font-weight:bold;font-size:12px&quot;&gt;Idle&lt;/div&gt;&lt;hr style=&quot;border:none;border-top:1px solid #000000;margin:3px -6px;&quot;&gt;receiveMessageAck / stopRetransmission()&lt;br&gt;after(T_ack) [no ack and retries &amp;lt; MAX_RETRIES] / resend reject&lt;br&gt;after(T_ack) [no ack and retries = MAX_RETRIES] / notifyDriver()&lt;/div&gt;" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontSize=11;align=left;verticalAlign=top;spacingLeft=6;spacingRight=6;spacingTop=2;" parent="R1" vertex="1"><mxGeometry x="168" y="175" width="380" height="110" as="geometry"/></mxCell>
-        <mxCell id="JP" value="&lt;div style=&quot;width:1136px&quot;&gt;&lt;div style=&quot;text-align:center;font-weight:bold;font-size:12px&quot;&gt;JoinProcessing&lt;/div&gt;&lt;/div&gt;" style="container=1;collapsible=0;recursiveResize=0;rounded=1;arcSize=4;whiteSpace=wrap;html=1;fillColor=none;strokeColor=#000000;fontSize=11;align=left;verticalAlign=top;spacingLeft=8;spacingTop=2;" parent="R1" vertex="1"><mxGeometry x="758" y="75" width="1150" height="270" as="geometry"/></mxCell>
-        <mxCell id="EJ" value="&lt;div style=&quot;width:326px&quot;&gt;&lt;div style=&quot;text-align:center;font-weight:bold;font-size:12px&quot;&gt;EvaluatingJoin&lt;/div&gt;&lt;hr style=&quot;border:none;border-top:1px solid #000000;margin:3px -6px;&quot;&gt;entry / requestDriverApproval()&lt;/div&gt;" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontSize=11;align=left;verticalAlign=top;spacingLeft=6;spacingRight=6;spacingTop=2;" parent="JP" vertex="1"><mxGeometry x="50" y="70" width="340" height="120" as="geometry"/></mxCell>
-        <mxCell id="AJ" value="&lt;div style=&quot;width:426px&quot;&gt;&lt;div style=&quot;text-align:center;font-weight:bold;font-size:12px&quot;&gt;AwaitingJoinComplete&lt;/div&gt;&lt;hr style=&quot;border:none;border-top:1px solid #000000;margin:3px -6px;&quot;&gt;entry / startTimer(T_join_manoeuvre)&lt;br&gt;exit / stopTimer(T_join_manoeuvre)&lt;br&gt;receiveMessageAck / stopRetransmission()&lt;br&gt;after(T_ack) [no ack and retries &amp;lt; MAX_RETRIES] /&lt;br&gt;&amp;nbsp;&amp;nbsp;resend JOIN_ACCEPT&lt;/div&gt;" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontSize=11;align=left;verticalAlign=top;spacingLeft=6;spacingRight=6;spacingTop=2;" parent="JP" vertex="1"><mxGeometry x="670" y="50" width="440" height="160" as="geometry"/></mxCell>
-        <mxCell id="LP" value="&lt;div style=&quot;width:1136px&quot;&gt;&lt;div style=&quot;text-align:center;font-weight:bold;font-size:12px&quot;&gt;LeaveProcessing&lt;/div&gt;&lt;/div&gt;" style="container=1;collapsible=0;recursiveResize=0;rounded=1;arcSize=4;whiteSpace=wrap;html=1;fillColor=none;strokeColor=#000000;fontSize=11;align=left;verticalAlign=top;spacingLeft=8;spacingTop=2;" parent="R1" vertex="1"><mxGeometry x="758" y="425" width="1150" height="270" as="geometry"/></mxCell>
-        <mxCell id="EL" value="&lt;div style=&quot;width:326px&quot;&gt;&lt;div style=&quot;text-align:center;font-weight:bold;font-size:12px&quot;&gt;EvaluatingLeave&lt;/div&gt;&lt;hr style=&quot;border:none;border-top:1px solid #000000;margin:3px -6px;&quot;&gt;entry / requestDriverApproval()&lt;/div&gt;" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontSize=11;align=left;verticalAlign=top;spacingLeft=6;spacingRight=6;spacingTop=2;" parent="LP" vertex="1"><mxGeometry x="50" y="70" width="340" height="120" as="geometry"/></mxCell>
-        <mxCell id="SD" value="&lt;div style=&quot;width:426px&quot;&gt;&lt;div style=&quot;text-align:center;font-weight:bold;font-size:12px&quot;&gt;SupervisingDeparture&lt;/div&gt;&lt;hr style=&quot;border:none;border-top:1px solid #000000;margin:3px -6px;&quot;&gt;do / superviseSeparation()&lt;br&gt;when (reportMissing) / suspendDeparture()&lt;br&gt;when (not reportMissing) / resumeDeparture()&lt;br&gt;receiveMessageAck / stopRetransmission()&lt;br&gt;after(T_ack) [no ack and retries &amp;lt; MAX_RETRIES] /&lt;br&gt;&amp;nbsp;&amp;nbsp;resend LEAVE_ACCEPT&lt;/div&gt;" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontSize=11;align=left;verticalAlign=top;spacingLeft=6;spacingRight=6;spacingTop=2;" parent="LP" vertex="1"><mxGeometry x="670" y="40" width="440" height="175" as="geometry"/></mxCell>
-        <mxCell id="W" value="&lt;div style=&quot;width:626px&quot;&gt;&lt;div style=&quot;text-align:center;font-weight:bold;font-size:12px&quot;&gt;WaitingForMembershipConfirmation&lt;/div&gt;&lt;hr style=&quot;border:none;border-top:1px solid #000000;margin:3px -6px;&quot;&gt;entry / startTimer(T_ack)&lt;br&gt;exit / stopTimer(T_ack)&lt;br&gt;receiveMembershipAck [APPLIED] / recordAck()&lt;br&gt;receiveMembershipAck [REJECTED] / recordReject()&lt;br&gt;after(T_ack) [acks missing and retries &amp;lt; MAX_RETRIES] /&lt;br&gt;&amp;nbsp;&amp;nbsp;resend MEMBERSHIP_UPDATE to missing followers&lt;/div&gt;" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontSize=11;align=left;verticalAlign=top;spacingLeft=6;spacingRight=6;spacingTop=2;" parent="R1" vertex="1"><mxGeometry x="1228" y="765" width="640" height="180" as="geometry"/></mxCell>
-        <mxCell id="sep" value="" style="endArrow=none;html=1;dashed=1;strokeColor=#000000;" parent="1" edge="1"><mxGeometry relative="1" as="geometry"><mxPoint x="60" y="1205" as="sourcePoint"/><mxPoint x="2230" y="1205" as="targetPoint"/></mxGeometry></mxCell>
-        <mxCell id="R2" value="DistanceSupervision" style="container=1;collapsible=0;recursiveResize=0;rounded=0;html=1;fillColor=none;strokeColor=none;align=left;verticalAlign=top;fontSize=11;fontStyle=2;spacingLeft=10;spacingTop=4;" parent="OP" vertex="1"><mxGeometry x="2" y="1077" width="2166" height="300" as="geometry"/></mxCell>
-        <mxCell id="i2" value="" style="ellipse;html=1;aspect=fixed;fillColor=#000000;strokeColor=#000000;" parent="R2" vertex="1"><mxGeometry x="88" y="124" width="18" height="18" as="geometry"/></mxCell>
-        <mxCell id="DV" value="&lt;div style=&quot;width:366px&quot;&gt;&lt;div style=&quot;text-align:center;font-weight:bold;font-size:12px&quot;&gt;DistanceReportsValid&lt;/div&gt;&lt;hr style=&quot;border:none;border-top:1px solid #000000;margin:3px -6px;&quot;&gt;do / superviseDistanceReports()&lt;br&gt;receiveDistance [valid] / storeReport()&lt;/div&gt;" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontSize=11;align=left;verticalAlign=top;spacingLeft=6;spacingRight=6;spacingTop=2;" parent="R2" vertex="1"><mxGeometry x="168" y="83" width="380" height="100" as="geometry"/></mxCell>
-        <mxCell id="DM" value="&lt;div style=&quot;width:366px&quot;&gt;&lt;div style=&quot;text-align:center;font-weight:bold;font-size:12px&quot;&gt;DistanceReportMissing&lt;/div&gt;&lt;hr style=&quot;border:none;border-top:1px solid #000000;margin:3px -6px;&quot;&gt;entry / alertDriver()&lt;br&gt;exit / clearFlags()&lt;/div&gt;" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontSize=11;align=left;verticalAlign=top;spacingLeft=6;spacingRight=6;spacingTop=2;" parent="R2" vertex="1"><mxGeometry x="1038" y="83" width="380" height="100" as="geometry"/></mxCell>
-        <mxCell id="n1" value="reportMissing: DistanceSupervision is in DistanceReportMissing&lt;br&gt;operation open: lead is not in Idle (one change at a time)&lt;br&gt;affected: followers whose predecessor or successor changes&lt;br&gt;(none if the only follower leaves, then W is left at once)&lt;br&gt;reportMissing after JOIN_ACCEPT: the join continues" style="shape=note;whiteSpace=wrap;html=1;size=14;fillColor=#ffffff;strokeColor=#000000;fontSize=11;align=left;spacingLeft=6;spacingRight=4;" parent="1" vertex="1"><mxGeometry x="2265" y="140" width="370" height="104" as="geometry"/></mxCell>
-        <mxCell id="i0-OP-1" value="" style="html=1;rounded=1;edgeStyle=none;strokeColor=#000000;fontSize=11;labelBackgroundColor=#ffffff;endArrow=open;endSize=10;endFill=0;entryX=0.03;entryY=0;entryDx=0;entryDy=0;" parent="1" source="i0" target="OP" edge="1"><mxGeometry x="0" relative="1" as="geometry"></mxGeometry></mxCell>
-        <mxCell id="OP-F-2" value="shutdown /" style="html=1;rounded=1;edgeStyle=none;strokeColor=#000000;fontSize=11;labelBackgroundColor=#ffffff;endArrow=open;endSize=10;endFill=0;exitX=0.97;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" parent="1" source="OP" target="F" edge="1"><mxGeometry x="0" relative="1" as="geometry"></mxGeometry></mxCell>
-        <mxCell id="i1-I-3" value="" style="html=1;rounded=1;edgeStyle=none;strokeColor=#000000;fontSize=11;labelBackgroundColor=#ffffff;endArrow=open;endSize=10;endFill=0;entryX=0;entryY=0.15;entryDx=0;entryDy=0;" parent="1" source="i1" target="I" edge="1"><mxGeometry x="0" relative="1" as="geometry"></mxGeometry></mxCell>
-        <mxCell id="I-I-4" value="receiveJoinRequest [n &amp;gt;= n_max or reportMissing] /&lt;br&gt;send MESSAGE_ACK; send JOIN_REJECT" style="html=1;rounded=1;edgeStyle=none;strokeColor=#000000;fontSize=11;labelBackgroundColor=#ffffff;endArrow=open;endSize=10;endFill=0;exitX=0.1;exitY=0;exitDx=0;exitDy=0;entryX=0.25;entryY=0;entryDx=0;entryDy=0;" parent="1" source="I" target="I" edge="1"><mxGeometry x="0" relative="1" as="geometry"><Array as="points"><mxPoint x="268" y="355"/><mxPoint x="325" y="355"/></Array><mxPoint x="-10" y="-28" as="offset"/></mxGeometry></mxCell>
-        <mxCell id="I-I-5" value="receiveLeaveRequest [not member or reportMissing] /&lt;br&gt;send MESSAGE_ACK; send LEAVE_REJECT" style="html=1;rounded=1;edgeStyle=none;strokeColor=#000000;fontSize=11;labelBackgroundColor=#ffffff;endArrow=open;endSize=10;endFill=0;exitX=0.7;exitY=0;exitDx=0;exitDy=0;entryX=0.85;entryY=0;entryDx=0;entryDy=0;" parent="1" source="I" target="I" edge="1"><mxGeometry x="0" relative="1" as="geometry"><Array as="points"><mxPoint x="496" y="355"/><mxPoint x="553" y="355"/></Array><mxPoint x="130" y="-62" as="offset"/></mxGeometry></mxCell>
-        <mxCell id="I-EJ-6" value="receiveJoinRequest&lt;br&gt;[n &amp;lt; n_max and not reportMissing] /&lt;br&gt;send MESSAGE_ACK" style="html=1;rounded=1;edgeStyle=none;strokeColor=#000000;fontSize=11;labelBackgroundColor=#ffffff;endArrow=open;endSize=10;endFill=0;exitX=1;exitY=0.25;exitDx=0;exitDy=0;entryX=0;entryY=0.3;entryDx=0;entryDy=0;" parent="1" source="I" target="EJ" edge="1"><mxGeometry x="-0.3" relative="1" as="geometry"><Array as="points"><mxPoint x="720" y="417"/><mxPoint x="720" y="396"/></Array><mxPoint x="0" y="-34" as="offset"/></mxGeometry></mxCell>
-        <mxCell id="EJ-I-7" value="joinDecision [rejected] /&lt;br&gt;send JOIN_REJECT" style="html=1;rounded=1;edgeStyle=none;strokeColor=#000000;fontSize=11;labelBackgroundColor=#ffffff;endArrow=open;endSize=10;endFill=0;exitX=0;exitY=0.8;exitDx=0;exitDy=0;entryX=1;entryY=0.75;entryDx=0;entryDy=0;" parent="1" source="EJ" target="I" edge="1"><mxGeometry x="0" relative="1" as="geometry"><mxPoint x="0" y="22" as="offset"/></mxGeometry></mxCell>
-        <mxCell id="EJ-AJ-8" value="joinDecision [approved] /&lt;br&gt;send JOIN_ACCEPT" style="html=1;rounded=1;edgeStyle=none;strokeColor=#000000;fontSize=11;labelBackgroundColor=#ffffff;endArrow=open;endSize=10;endFill=0;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" parent="1" source="EJ" target="AJ" edge="1"><mxGeometry x="0" relative="1" as="geometry"></mxGeometry></mxCell>
-        <mxCell id="AJ-I-9" value="after(T_join_manoeuvre) / closeJoin(); notifyDriver()" style="html=1;rounded=1;edgeStyle=none;strokeColor=#000000;fontSize=11;labelBackgroundColor=#ffffff;endArrow=open;endSize=10;endFill=0;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" parent="1" source="AJ" target="I" edge="1"><mxGeometry x="-0.3" relative="1" as="geometry"><Array as="points"><mxPoint x="1710" y="262"/><mxPoint x="420" y="262"/></Array></mxGeometry></mxCell>
-        <mxCell id="I-EL-10" value="receiveLeaveRequest [member and not reportMissing] /&lt;br&gt;send MESSAGE_ACK" style="html=1;rounded=1;edgeStyle=none;strokeColor=#000000;fontSize=11;labelBackgroundColor=#ffffff;endArrow=open;endSize=10;endFill=0;exitX=0.7;exitY=1;exitDx=0;exitDy=0;entryX=0;entryY=0.33;entryDx=0;entryDy=0;" parent="1" source="I" target="EL" edge="1"><mxGeometry x="0.5" relative="1" as="geometry"><Array as="points"><mxPoint x="496" y="750"/></Array><mxPoint x="0" y="-22" as="offset"/></mxGeometry></mxCell>
-        <mxCell id="EL-I-11" value="leaveDecision [rejected] /&lt;br&gt;send LEAVE_REJECT" style="html=1;rounded=1;edgeStyle=none;strokeColor=#000000;fontSize=11;labelBackgroundColor=#ffffff;endArrow=open;endSize=10;endFill=0;exitX=0;exitY=0.8;exitDx=0;exitDy=0;entryX=0.4;entryY=1;entryDx=0;entryDy=0;" parent="1" source="EL" target="I" edge="1"><mxGeometry x="0.0" relative="1" as="geometry"><Array as="points"><mxPoint x="382" y="806"/></Array><mxPoint x="60" y="24" as="offset"/></mxGeometry></mxCell>
-        <mxCell id="EJ-I-12" value="when (reportMissing) / send JOIN_REJECT(COMMUNICATION_ERROR)" style="html=1;rounded=1;edgeStyle=none;strokeColor=#000000;fontSize=11;labelBackgroundColor=#ffffff;endArrow=open;endSize=10;endFill=0;exitX=0.1;exitY=1;exitDx=0;exitDy=0;entryX=0.85;entryY=1;entryDx=0;entryDy=0;" parent="1" source="EJ" target="I" edge="1"><mxGeometry x="0.0" relative="1" as="geometry"><Array as="points"><mxPoint x="904" y="545"/><mxPoint x="553" y="545"/></Array></mxGeometry></mxCell>
-        <mxCell id="EL-I-13" value="when (reportMissing) / send LEAVE_REJECT(COMMUNICATION_ERROR)" style="html=1;rounded=1;edgeStyle=none;strokeColor=#000000;fontSize=11;labelBackgroundColor=#ffffff;endArrow=open;endSize=10;endFill=0;exitX=0.1;exitY=1;exitDx=0;exitDy=0;entryX=0.26;entryY=1;entryDx=0;entryDy=0;" parent="1" source="EL" target="I" edge="1"><mxGeometry x="-0.3" relative="1" as="geometry"><Array as="points"><mxPoint x="904" y="875"/><mxPoint x="329" y="875"/></Array></mxGeometry></mxCell>
-        <mxCell id="EL-SD-14" value="leaveDecision [approved] /&lt;br&gt;send LEAVE_ACCEPT" style="html=1;rounded=1;edgeStyle=none;strokeColor=#000000;fontSize=11;labelBackgroundColor=#ffffff;endArrow=open;endSize=10;endFill=0;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" parent="1" source="EL" target="SD" edge="1"><mxGeometry x="0" relative="1" as="geometry"></mxGeometry></mxCell>
-        <mxCell id="AJ-W-15" value="receiveJoinComplete /&lt;br&gt;send MESSAGE_ACK; addMember();&lt;br&gt;version++;&lt;br&gt;send MEMBERSHIP_UPDATE" style="html=1;rounded=1;edgeStyle=none;strokeColor=#000000;fontSize=11;labelBackgroundColor=#ffffff;endArrow=open;endSize=10;endFill=0;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.2;entryDx=0;entryDy=0;" parent="1" source="AJ" target="W" edge="1"><mxGeometry x="-0.4" relative="1" as="geometry"><Array as="points"><mxPoint x="2110" y="420"/><mxPoint x="2110" y="1016"/></Array></mxGeometry></mxCell>
-        <mxCell id="SD-W-16" value="receiveLeaveComplete /&lt;br&gt;send MESSAGE_ACK; removeMember();&lt;br&gt;version++; send MEMBERSHIP_UPDATE" style="html=1;rounded=1;edgeStyle=none;strokeColor=#000000;fontSize=11;labelBackgroundColor=#ffffff;endArrow=open;endSize=10;endFill=0;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.656;entryY=0;entryDx=0;entryDy=0;" parent="1" source="SD" target="W" edge="1"><mxGeometry x="0.1" relative="1" as="geometry"><mxPoint x="-130" y="0" as="offset"/></mxGeometry></mxCell>
-        <mxCell id="W-I-17" value="when (all affected followers answered) /&lt;br&gt;recordResult(CONFIRMED or REJECTED)" style="html=1;rounded=1;edgeStyle=none;strokeColor=#000000;fontSize=11;labelBackgroundColor=#ffffff;endArrow=open;endSize=10;endFill=0;exitX=0;exitY=0.3;exitDx=0;exitDy=0;entryX=0.2;entryY=1;entryDx=0;entryDy=0;" parent="1" source="W" target="I" edge="1"><mxGeometry x="0.0" relative="1" as="geometry"><Array as="points"><mxPoint x="306" y="1034"/></Array></mxGeometry></mxCell>
-        <mxCell id="W-I-18" value="after(T_ack) [acks missing and retries = MAX_RETRIES] /&lt;br&gt;recordResult(NOT_CONFIRMED); notifyDriver()" style="html=1;rounded=1;edgeStyle=none;strokeColor=#000000;fontSize=11;labelBackgroundColor=#ffffff;endArrow=open;endSize=10;endFill=0;exitX=0;exitY=0.75;exitDx=0;exitDy=0;entryX=0.06;entryY=1;entryDx=0;entryDy=0;" parent="1" source="W" target="I" edge="1"><mxGeometry x="0.0" relative="1" as="geometry"><Array as="points"><mxPoint x="253" y="1115"/></Array></mxGeometry></mxCell>
-        <mxCell id="i2-DV-19" value="" style="html=1;rounded=1;edgeStyle=none;strokeColor=#000000;fontSize=11;labelBackgroundColor=#ffffff;endArrow=open;endSize=10;endFill=0;entryX=0;entryY=0.4;entryDx=0;entryDy=0;" parent="1" source="i2" target="DV" edge="1"><mxGeometry x="0" relative="1" as="geometry"></mxGeometry></mxCell>
-        <mxCell id="DV-DM-20" value="when (no valid report for T_distance_timeout) / flagFollower()" style="html=1;rounded=1;edgeStyle=none;strokeColor=#000000;fontSize=11;labelBackgroundColor=#ffffff;endArrow=open;endSize=10;endFill=0;exitX=1;exitY=0.3;exitDx=0;exitDy=0;entryX=0;entryY=0.3;entryDx=0;entryDy=0;" parent="1" source="DV" target="DM" edge="1"><mxGeometry x="0" relative="1" as="geometry"></mxGeometry></mxCell>
-        <mxCell id="DM-DV-21" value="when (all flagged followers recovered) /" style="html=1;rounded=1;edgeStyle=none;strokeColor=#000000;fontSize=11;labelBackgroundColor=#ffffff;endArrow=open;endSize=10;endFill=0;exitX=0;exitY=0.75;exitDx=0;exitDy=0;entryX=1;entryY=0.75;entryDx=0;entryDy=0;" parent="1" source="DM" target="DV" edge="1"><mxGeometry x="0" relative="1" as="geometry"></mxGeometry></mxCell>
-        <mxCell id="n1-OP-22" value="" style="html=1;rounded=1;edgeStyle=none;strokeColor=#000000;fontSize=11;labelBackgroundColor=#ffffff;endArrow=none;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.05;entryDx=0;entryDy=0;" parent="1" source="n1" target="OP" edge="1"><mxGeometry x="0" relative="1" as="geometry"></mxGeometry></mxCell>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" parent="1" style="text;html=1;align=center;verticalAlign=middle;fontSize=14;fontStyle=1;strokeColor=none;fillColor=none;" value="Lead truck membership communication - state machine" vertex="1">
+          <mxGeometry height="24" width="560" x="500" y="8" as="geometry" />
+        </mxCell>
+        <mxCell id="i0" parent="1" style="ellipse;html=1;fillColor=#000000;strokeColor=#000000;" value="" vertex="1">
+          <mxGeometry height="20" width="20" x="740" y="46" as="geometry" />
+        </mxCell>
+        <mxCell id="OP" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=3;fillColor=#FFFFFF;strokeColor=#555555;fontSize=12;verticalAlign=top;spacing=0;container=1;collapsible=0;" value="&lt;div style=&quot;width:1420px;padding:4px 0 3px 0;text-align:center&quot;&gt;Operational&lt;/div&gt;&lt;div style=&quot;width:1420px;box-sizing:border-box;border-top:1px solid #555555;padding:3px 8px;text-align:left&quot;&gt;do / send VEHICLE_STATUS to the first follower&lt;br&gt;request while busy / reject (OPERATION_IN_PROGRESS)&lt;/div&gt;" vertex="1">
+          <mxGeometry height="950" width="1420" x="40" y="90" as="geometry" />
+        </mxCell>
+        <mxCell id="r1" parent="OP" style="text;html=1;align=left;verticalAlign=middle;fontSize=12;fontStyle=1;strokeColor=none;fillColor=none;" value="MembershipCoordination" vertex="1">
+          <mxGeometry height="20" width="200" x="20" y="70" as="geometry" />
+        </mxCell>
+        <mxCell id="r2" parent="OP" style="text;html=1;align=left;verticalAlign=middle;fontSize=12;fontStyle=1;strokeColor=none;fillColor=none;" value="DistanceSupervision" vertex="1">
+          <mxGeometry height="20" width="200" x="1080" y="70" as="geometry" />
+        </mxCell>
+        <mxCell id="i1" parent="OP" style="ellipse;html=1;fillColor=#000000;strokeColor=#000000;" value="" vertex="1">
+          <mxGeometry height="20" width="20" x="520" y="110" as="geometry" />
+        </mxCell>
+        <mxCell id="I" parent="OP" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fontSize=12;verticalAlign=top;spacing=0;" value="&lt;div style=&quot;width:320px;padding:4px 0 3px 0;text-align:center&quot;&gt;Idle&lt;/div&gt;&lt;div style=&quot;width:320px;box-sizing:border-box;border-top:1px solid #555555;padding:3px 8px;text-align:left&quot;&gt;no join or leave open&lt;/div&gt;" vertex="1">
+          <mxGeometry height="48" width="320" x="370" y="150" as="geometry" />
+        </mxCell>
+        <mxCell id="EJ" parent="OP" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fontSize=12;verticalAlign=top;spacing=0;" value="&lt;div style=&quot;width:240px;padding:4px 0 3px 0;text-align:center&quot;&gt;EvaluatingJoin&lt;/div&gt;&lt;div style=&quot;width:240px;box-sizing:border-box;border-top:1px solid #555555;padding:3px 8px;text-align:left&quot;&gt;driver decides&lt;/div&gt;" vertex="1">
+          <mxGeometry height="48" width="240" x="70" y="340" as="geometry" />
+        </mxCell>
+        <mxCell id="AJ" parent="OP" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fontSize=12;verticalAlign=top;spacing=0;" value="&lt;div style=&quot;width:320px;padding:4px 0 3px 0;text-align:center&quot;&gt;AwaitingJoinComplete&lt;/div&gt;&lt;div style=&quot;width:320px;box-sizing:border-box;border-top:1px solid #555555;padding:3px 8px;text-align:left&quot;&gt;wait for JOIN_COMPLETE&lt;/div&gt;" vertex="1">
+          <mxGeometry height="48" width="320" x="40" y="550" as="geometry" />
+        </mxCell>
+        <mxCell id="EL" parent="OP" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fontSize=12;verticalAlign=top;spacing=0;" value="&lt;div style=&quot;width:240px;padding:4px 0 3px 0;text-align:center&quot;&gt;EvaluatingLeave&lt;/div&gt;&lt;div style=&quot;width:240px;box-sizing:border-box;border-top:1px solid #555555;padding:3px 8px;text-align:left&quot;&gt;driver decides&lt;/div&gt;" vertex="1">
+          <mxGeometry height="48" width="240" x="750" y="340" as="geometry" />
+        </mxCell>
+        <mxCell id="SD" parent="OP" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fontSize=12;verticalAlign=top;spacing=0;" value="&lt;div style=&quot;width:340px;padding:4px 0 3px 0;text-align:center&quot;&gt;SupervisingDeparture&lt;/div&gt;&lt;div style=&quot;width:340px;box-sizing:border-box;border-top:1px solid #555555;padding:3px 8px;text-align:left&quot;&gt;wait for LEAVE_COMPLETE&lt;/div&gt;" vertex="1">
+          <mxGeometry height="48" width="340" x="690" y="550" as="geometry" />
+        </mxCell>
+        <mxCell id="W" parent="OP" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fontSize=12;verticalAlign=top;spacing=0;" value="&lt;div style=&quot;width:380px;padding:4px 0 3px 0;text-align:center&quot;&gt;WaitingForPlatoonConfirmation&lt;/div&gt;&lt;div style=&quot;width:380px;box-sizing:border-box;border-top:1px solid #555555;padding:3px 8px;text-align:left&quot;&gt;collect PLATOON_ACK per follower&lt;/div&gt;" vertex="1">
+          <mxGeometry height="48" width="380" x="340" y="760" as="geometry" />
+        </mxCell>
+        <mxCell id="i2" parent="OP" style="ellipse;html=1;fillColor=#000000;strokeColor=#000000;" value="" vertex="1">
+          <mxGeometry height="20" width="20" x="1230" y="120" as="geometry" />
+        </mxCell>
+        <mxCell id="DV" parent="OP" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fontSize=12;verticalAlign=top;spacing=0;" value="&lt;div style=&quot;width:260px;padding:4px 0 3px 0;text-align:center&quot;&gt;DistanceReportsValid&lt;/div&gt;&lt;div style=&quot;width:260px;box-sizing:border-box;border-top:1px solid #555555;padding:3px 8px;text-align:left&quot;&gt;DISTANCE reports arrive&lt;/div&gt;" vertex="1">
+          <mxGeometry height="48" width="260" x="1110" y="170" as="geometry" />
+        </mxCell>
+        <mxCell id="DM" parent="OP" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fontSize=12;verticalAlign=top;spacing=0;" value="&lt;div style=&quot;width:260px;padding:4px 0 3px 0;text-align:center&quot;&gt;DistanceReportMissing&lt;/div&gt;&lt;div style=&quot;width:260px;box-sizing:border-box;border-top:1px solid #555555;padding:3px 8px;text-align:left&quot;&gt;entry / alert driver&lt;/div&gt;" vertex="1">
+          <mxGeometry height="48" width="260" x="1110" y="470" as="geometry" />
+        </mxCell>
+        <mxCell id="F" parent="1" style="ellipse;html=1;shape=endState;fillColor=#000000;strokeColor=#000000;" value="" vertex="1">
+          <mxGeometry height="24" width="24" x="1500" y="1000" as="geometry" />
+        </mxCell>
+        <mxCell id="sep" edge="1" parent="1" style="endArrow=none;dashed=1;html=1;strokeColor=#555555;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1100" y="150" as="sourcePoint" />
+            <mxPoint x="1100" y="1030" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e1" edge="1" parent="1" source="i0" style="html=1;curved=1;endArrow=open;endSize=9;strokeColor=#333333;fontSize=11;labelBackgroundColor=#ffffff;rounded=0;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="OP" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e2" edge="1" parent="1" source="OP" style="html=1;curved=1;endArrow=open;endSize=9;strokeColor=#333333;fontSize=11;labelBackgroundColor=#ffffff;rounded=0;exitX=1;exitY=0.958;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="F" value="shutdown">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint y="-10" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e3" edge="1" parent="1" source="i1" style="html=1;curved=1;endArrow=open;endSize=9;strokeColor=#333333;fontSize=11;labelBackgroundColor=#ffffff;rounded=0;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="I" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e4" edge="1" parent="1" source="I" style="html=1;curved=1;endArrow=open;endSize=9;strokeColor=#333333;fontSize=11;labelBackgroundColor=#ffffff;rounded=0;exitX=0.75;exitY=0;exitDx=0;exitDy=0;entryX=1;entryY=0.35;entryDx=0;entryDy=0;" target="I" value="request not allowed&lt;br&gt;/ reject">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="110" y="-34" as="offset" />
+            <Array as="points">
+              <mxPoint x="670" y="212" />
+              <mxPoint x="800" y="222" />
+              <mxPoint x="790" y="262" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e5" edge="1" parent="1" source="I" style="html=1;curved=1;endArrow=open;endSize=9;strokeColor=#333333;fontSize=11;labelBackgroundColor=#ffffff;rounded=0;exitX=0.05;exitY=1;exitDx=0;exitDy=0;entryX=0.55;entryY=0;entryDx=0;entryDy=0;" target="EJ" value="JOIN_REQUEST">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="-75" y="-20" as="offset" />
+            <Array as="points">
+              <mxPoint x="330" y="360" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e6" edge="1" parent="1" source="EJ" style="html=1;curved=1;endArrow=open;endSize=9;strokeColor=#333333;fontSize=11;labelBackgroundColor=#ffffff;rounded=0;exitX=0.9;exitY=0;exitDx=0;exitDy=0;entryX=0.25;entryY=1;entryDx=0;entryDy=0;" target="I" value="driver rejects&lt;br&gt;/ JOIN_REJECT">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="25" y="35" as="offset" />
+            <Array as="points">
+              <mxPoint x="450" y="390" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e7" edge="1" parent="1" source="EJ" style="html=1;curved=1;endArrow=open;endSize=9;strokeColor=#333333;fontSize=11;labelBackgroundColor=#ffffff;rounded=0;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="AJ" value="driver approves&lt;br&gt;/ JOIN_ACCEPT">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="55" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e8" edge="1" parent="1" source="AJ" style="html=1;curved=1;endArrow=open;endSize=9;strokeColor=#333333;fontSize=11;labelBackgroundColor=#ffffff;rounded=0;exitX=0;exitY=0.4;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="I" value="join timeout&lt;br&gt;/ notify driver">
+          <mxGeometry relative="1" x="-0.6" as="geometry">
+            <mxPoint x="70" as="offset" />
+            <Array as="points">
+              <mxPoint x="60" y="520" />
+              <mxPoint x="150" y="275" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e9" edge="1" parent="1" source="AJ" style="html=1;curved=1;endArrow=open;endSize=9;strokeColor=#333333;fontSize=11;labelBackgroundColor=#ffffff;rounded=0;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="W" value="JOIN_COMPLETE&lt;br&gt;/ PLATOON_UPDATE">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="-40" y="20" as="offset" />
+            <Array as="points">
+              <mxPoint x="260" y="860" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e10" edge="1" parent="1" source="I" style="html=1;curved=1;endArrow=open;endSize=9;strokeColor=#333333;fontSize=11;labelBackgroundColor=#ffffff;rounded=0;exitX=0.95;exitY=1;exitDx=0;exitDy=0;entryX=0.45;entryY=0;entryDx=0;entryDy=0;" target="EL" value="LEAVE_REQUEST">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="80" y="-20" as="offset" />
+            <Array as="points">
+              <mxPoint x="810" y="360" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e11" edge="1" parent="1" source="EL" style="html=1;curved=1;endArrow=open;endSize=9;strokeColor=#333333;fontSize=11;labelBackgroundColor=#ffffff;rounded=0;exitX=0.1;exitY=0;exitDx=0;exitDy=0;entryX=0.75;entryY=1;entryDx=0;entryDy=0;" target="I" value="driver rejects&lt;br&gt;/ LEAVE_REJECT">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="-25" y="35" as="offset" />
+            <Array as="points">
+              <mxPoint x="690" y="390" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e12" edge="1" parent="1" source="EL" style="html=1;curved=1;endArrow=open;endSize=9;strokeColor=#333333;fontSize=11;labelBackgroundColor=#ffffff;rounded=0;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="SD" value="driver approves&lt;br&gt;/ LEAVE_ACCEPT">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="55" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e13" edge="1" parent="1" source="SD" style="html=1;curved=1;endArrow=open;endSize=9;strokeColor=#333333;fontSize=11;labelBackgroundColor=#ffffff;rounded=0;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" target="W" value="LEAVE_COMPLETE&lt;br&gt;/ PLATOON_UPDATE">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="50" y="20" as="offset" />
+            <Array as="points">
+              <mxPoint x="890" y="860" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e14" edge="1" parent="1" source="W" style="html=1;curved=1;endArrow=open;endSize=9;strokeColor=#333333;fontSize=11;labelBackgroundColor=#ffffff;rounded=0;exitX=0.38;exitY=1;exitDx=0;exitDy=0;entryX=0.62;entryY=1;entryDx=0;entryDy=0;" target="W" value="ack missing&lt;br&gt;/ resend">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint y="22" as="offset" />
+            <Array as="points">
+              <mxPoint x="525" y="985" />
+              <mxPoint x="635" y="985" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e15" edge="1" parent="1" source="W" style="html=1;curved=1;endArrow=open;endSize=9;strokeColor=#333333;fontSize=11;labelBackgroundColor=#ffffff;rounded=0;exitX=0.4;exitY=0;exitDx=0;exitDy=0;entryX=0.4;entryY=1;entryDx=0;entryDy=0;" target="I" value="all APPLIED">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="-65" as="offset" />
+            <Array as="points">
+              <mxPoint x="520" y="560" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e16" edge="1" parent="1" source="W" style="html=1;curved=1;endArrow=open;endSize=9;strokeColor=#333333;fontSize=11;labelBackgroundColor=#ffffff;rounded=0;exitX=0.6;exitY=0;exitDx=0;exitDy=0;entryX=0.6;entryY=1;entryDx=0;entryDy=0;" target="I" value="one REJECTED&lt;br&gt;/ notify driver">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint y="30" as="offset" />
+            <Array as="points">
+              <mxPoint x="615" y="560" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e20" edge="1" parent="1" source="W" style="html=1;curved=1;endArrow=open;endSize=9;strokeColor=#333333;fontSize=11;labelBackgroundColor=#ffffff;rounded=0;exitX=0.85;exitY=0;exitDx=0;exitDy=0;entryX=0.85;entryY=1;entryDx=0;entryDy=0;" target="I" value="retries used up&lt;br&gt;/ notify driver">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="55" y="-40" as="offset" />
+            <Array as="points">
+              <mxPoint x="710" y="560" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e17" edge="1" parent="1" source="i2" style="html=1;curved=1;endArrow=open;endSize=9;strokeColor=#333333;fontSize=11;labelBackgroundColor=#ffffff;rounded=0;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="DV" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e18" edge="1" parent="1" source="DV" style="html=1;curved=1;endArrow=open;endSize=9;strokeColor=#333333;fontSize=11;labelBackgroundColor=#ffffff;rounded=0;exitX=0.35;exitY=1;exitDx=0;exitDy=0;entryX=0.35;entryY=0;entryDx=0;entryDy=0;" target="DM" value="DISTANCE missing&lt;br&gt;/ flag follower">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="-15" as="offset" />
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e19" edge="1" parent="1" source="DM" style="html=1;curved=1;endArrow=open;endSize=9;strokeColor=#333333;fontSize=11;labelBackgroundColor=#ffffff;rounded=0;exitX=0.65;exitY=0;exitDx=0;exitDy=0;entryX=0.65;entryY=1;entryDx=0;entryDy=0;" target="DV" value="reports&lt;br&gt;recovered">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="25" as="offset" />
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
       </root>
     </mxGraphModel>
   </diagram>
