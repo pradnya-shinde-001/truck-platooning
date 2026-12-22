@@ -232,3 +232,111 @@ DISTANCE report from T3 to the lead (periodic, not acknowledged).
   }
 }
 ```
+
+## 4. Join procedure
+
+1. The joining truck sends JOIN_REQUEST; the lead acknowledges receipt with MESSAGE_ACK.
+2. The lead checks the request (space in the platoon, valid DISTANCE reports, no other operation open) and obtains its driver's decision.
+3. The lead sends JOIN_ACCEPT or JOIN_REJECT; the joining truck acknowledges the decision with MESSAGE_ACK.
+4. If accepted, the truck performs the physical joining manoeuvre at the rear.
+5. After the manoeuvre it sends JOIN_COMPLETE; the lead acknowledges receipt.
+6. The lead adds the truck to its membership list and increments platoon_version.
+7. The lead sends PLATOON_UPDATE to the joining truck and to the previous last follower.
+8. Each recipient applies its new predecessor and successor and answers with PLATOON_ACK.
+9. The joining truck becomes an active member only after it has applied a valid PLATOON_UPDATE. Receiving JOIN_ACCEPT, or a MESSAGE_ACK for JOIN_COMPLETE, does not make it a member.
+
+If JOIN_COMPLETE is not acknowledged after MAX_RETRIES, or no valid PLATOON_UPDATE arrives within T_update_wait, the truck is physically joined but not confirmed (MembershipUnresolved). Its driver is notified and it keeps the gap with local sensors. A late valid PLATOON_UPDATE still makes it a member; otherwise the driver commands a separation. If no JOIN_COMPLETE arrives within T_join_manoeuvre, the lead closes the join and notifies its driver.
+
+## 5. Leave procedure
+
+1. A follower sends LEAVE_REQUEST; the lead acknowledges receipt with MESSAGE_ACK.
+2. The lead checks the departure conditions (sender is a member, valid DISTANCE reports, no other operation open) and obtains its driver's decision.
+3. The lead sends LEAVE_ACCEPT or LEAVE_REJECT; the follower acknowledges the decision with MESSAGE_ACK.
+4. If accepted, the follower performs the departure manoeuvre while the lead supervises it with the DISTANCE reports.
+5. After the departure the truck sends LEAVE_COMPLETE; the lead acknowledges receipt, removes the truck from its membership list and increments platoon_version.
+6. The lead sends PLATOON_UPDATE to every remaining follower whose predecessor or successor changed.
+7. Each affected follower applies its new configuration and answers with PLATOON_ACK.
+
+A physically departed truck stays outside even if the lead has not yet received all acknowledgements. It does not wait for any PLATOON_UPDATE.
+
+## 6. Periodic messages
+
+- A truck sends VEHICLE_STATUS to its immediate follower every T_status_period, if it has a follower behind it.
+- Each follower sends DISTANCE to the lead every T_distance_period.
+- Periodic messages are not acknowledged. The next message replaces a lost one, and longer gaps are detected by the timeouts.
+- Each follower controls its distance with its own sensor measurements; predecessor status supports earlier reaction but never replaces the local measurement.
+
+## 7. Acknowledgement rules
+
+- MESSAGE_ACK confirms receipt only. PLATOON_ACK confirms whether a follower applied the new platoon configuration (APPLIED) or not (REJECTED, with reason).
+- Every affected follower must acknowledge PLATOON_UPDATE. The lead tracks each follower separately and resends only to followers whose PLATOON_ACK is missing.
+- The result of an update is CONFIRMED (all APPLIED), REJECTED (at least one REJECTED, follower and reason recorded) or NOT_CONFIRMED (acknowledgements still missing after MAX_RETRIES). REJECTED and NOT_CONFIRMED are reported to the lead driver and never reverse a completed physical join or departure.
+- The lead waits for MESSAGE_ACK after every JOIN_* and LEAVE_* message it sends, including JOIN_REJECT and LEAVE_REJECT, and retransmits after T_ack, at most MAX_RETRIES times.
+- The lead handles one join or leave at a time. A request that arrives while another operation is open is acknowledged and rejected with OPERATION_IN_PROGRESS.
+- MESSAGE_ACK and PLATOON_ACK are not acknowledged themselves.
+
+Validation, duplicate, retransmission and version rules are in section 8; timeout values are in communication-timeout-and-failure-detection.md.
+
+## 8. Message validation
+
+### 8.1 Common checks
+
+Every receiver checks every incoming message before using it. A message is used only if all checks pass. A message that fails is discarded: no stored data changes, and no watchdog or recovery count is reset. There are two exceptions: a duplicate is acknowledged again but not processed a second time (section 8.4), and a PLATOON_UPDATE with an older or invalid version is answered with PLATOON_ACK(REJECTED) and a reason.
+
+| # | Check | Rule |
+|---|---|---|
+| C1 | Message type | message_type is one of the 13 messages in section 2 |
+| C2 | Envelope fields | All envelope fields are present with the correct data type (section 3.1) |
+| C3 | Sender | sender_id is allowed to send this message type (section 8.2) |
+| C4 | Receiver | receiver_id equals the receiving truck |
+| C5 | Platoon ID | platoon_id equals the receiver's platoon. For JOIN_REQUEST it is the platoon the lead manages; for JOIN_ACCEPT and JOIN_REJECT it is the platoon the joining truck asked to join |
+| C6 | Sequence number | Greater than the last accepted number from this sender on this channel. A retransmission (same message_id) is handled as a duplicate |
+| C7 | Timestamp | timestamp_ms is not in the future |
+| C8 | Message age | now − timestamp_ms ≤ T_status_max for VEHICLE_STATUS, T_distance_max for DISTANCE, T_membership_msg_max for membership messages and acknowledgements |
+| C9 | Payload | All payload fields required for this message type are present (section 3.2) |
+| C10 | Field values | Values are in range: speeds and distances ≥ 0, brake_status Boolean, known reason and status values, platoon_version ≥ 1 |
+| C11 | Correlation ID | For membership messages, correlation_id belongs to an operation the receiver knows and that is still open. A new JOIN_REQUEST or LEAVE_REQUEST opens a new operation |
+| C12 | Platoon version | PLATOON_UPDATE: only a valid newer platoon_version is applied (section 8.4) |
+
+Retransmissions keep their original timestamp_ms, so T_membership_msg_max must be longer than the time needed for all retransmissions, (1 + MAX_RETRIES) × T_ack.
+
+### 8.2 Allowed senders and type-specific checks
+
+| Message | Allowed sender → receiver | Additional check |
+|---|---|---|
+| JOIN_REQUEST | Truck that is not a member → lead | Sender is not already a member |
+| JOIN_ACCEPT, JOIN_REJECT | Lead → truck with an open join operation | correlation_id matches the open JOIN_REQUEST |
+| JOIN_COMPLETE | Accepted joining truck → lead | correlation_id matches the accepted join |
+| LEAVE_REQUEST | Member → lead | Membership is checked by the lead as a departure condition |
+| LEAVE_ACCEPT, LEAVE_REJECT | Lead → truck with an open leave operation | correlation_id matches the open LEAVE_REQUEST |
+| LEAVE_COMPLETE | Accepted leaving truck → lead | correlation_id matches the accepted leave |
+| PLATOON_UPDATE | Lead → follower | truck_id equals receiver_id; payload platoon_version equals the envelope platoon_version; predecessor_id and successor_id are not the receiver itself |
+| PLATOON_ACK | Affected follower → lead | Sender is one of the followers that received this version |
+| MESSAGE_ACK | Receiver of a membership message → its sender | acked_message_id and acked_message_type refer to a message the receiver has sent. A repeated MESSAGE_ACK changes nothing |
+| VEHICLE_STATUS | Current predecessor → follower | sender_id equals the receiver's predecessor_id. Messages from an old predecessor are discarded |
+| DISTANCE | Member → lead | Sender is in the lead's membership list |
+
+### 8.3 Fault cases
+
+| Fault | Detected by | Reaction |
+|---|---|---|
+| Delayed VEHICLE_STATUS or DISTANCE | C8 | Discarded; the watchdog keeps running |
+| Missing VEHICLE_STATUS | No valid status within T_status_max / T_status_timeout | StatusDelayed, then CommunicationLost (timeout document) |
+| Missing DISTANCE | No valid report within T_distance_timeout | Lead flags the follower and alerts its driver |
+| Missing membership message or acknowledgement | No MESSAGE_ACK or PLATOON_ACK within T_ack | Retransmission, at most MAX_RETRIES |
+| Duplicated message | Same message_id as an accepted message | Acknowledged again, never processed twice (section 8.4) |
+| Out-of-order or older message | C6 | Discarded; never replaces newer accepted data |
+| Future-dated message | C7 | Discarded |
+| Corrupted or incomplete message | C1, C2, C9, C10 | Discarded |
+| Wrong sender, receiver or platoon | C3, C4, C5 | Discarded |
+| Late answer to a closed operation | C11 | Discarded; never used as an answer to a new operation |
+| Older or invalid PLATOON_UPDATE | C10, C12 | Not applied; PLATOON_ACK(REJECTED, OLDER_VERSION or INVALID_CONFIGURATION) |
+
+### 8.4 Duplicates, retransmissions and versions
+
+- A retransmission reuses the same message_id, correlation_id, sequence_number, timestamp_ms, platoon_version and payload.
+- A receiver that gets a message it has already accepted sends the acknowledgement again (MESSAGE_ACK, or the previous PLATOON_ACK) and does not process it again. For a duplicate JOIN_REQUEST or LEAVE_REQUEST that is already decided, it resends its previous answer.
+- A periodic message with a sequence number equal to or lower than the last accepted one is discarded.
+- PLATOON_UPDATE: a valid newer version is applied (APPLIED); the same version is not applied again and the previous PLATOON_ACK is resent; an older version is rejected with OLDER_VERSION; invalid content is rejected with INVALID_CONFIGURATION.
+- A discarded VEHICLE_STATUS does not change the recovery count. Only a new timeout during recovery resets it.
+- After a new predecessor has been applied, sequence tracking for VEHICLE_STATUS restarts with the first valid message from the new predecessor.

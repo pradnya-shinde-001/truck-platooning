@@ -14,6 +14,7 @@ All values below are configurable simulation parameters. The initial values are 
 | T_distance_timeout | Time without a valid fresh distance report before the lead flags the follower | to be agreed |
 | T_ack | Wait time for an acknowledgement before retry | 500 ms |
 | MAX_RETRIES | Maximum number of retransmissions after the first transmission; a message is sent at most 1 + MAX_RETRIES times | 3 |
+| T_membership_msg_max | Maximum age of an accepted membership message or acknowledgement; longer than (1 + MAX_RETRIES) × T_ack | 3 s |
 | T_join_manoeuvre | Maximum time allowed for physical joining | to be agreed |
 | T_update_wait | Maximum time the joining truck waits for its first valid PLATOON_UPDATE | 5 s |
 | N_recovery | Consecutive valid messages needed to confirm recovery, for VEHICLE_STATUS and DISTANCE | 3 |
