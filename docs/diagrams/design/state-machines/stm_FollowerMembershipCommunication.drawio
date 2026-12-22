@@ -1,0 +1,150 @@
+<mxfile host="Electron">
+  <diagram name="FollowerMembershipCommunication" id="stm-FollowerMembershipCommunication">
+    <mxGraphModel dx="1388" dy="1208" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1200" pageHeight="1220" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" parent="1" style="text;html=1;align=center;verticalAlign=middle;fontSize=14;fontStyle=1;strokeColor=none;fillColor=none;" value="Follower membership communication - state machine" vertex="1">
+          <mxGeometry height="24" width="500" x="350" y="14" as="geometry" />
+        </mxCell>
+        <mxCell id="i0" parent="1" style="ellipse;html=1;fillColor=#000000;strokeColor=#000000;" value="" vertex="1">
+          <mxGeometry height="20" width="20" x="590" y="50" as="geometry" />
+        </mxCell>
+        <mxCell id="O" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fontSize=12;verticalAlign=top;spacing=0;" value="&lt;div style=&quot;width:240px;padding:4px 0 3px 0;text-align:center&quot;&gt;Outside&lt;/div&gt;&lt;div style=&quot;width:240px;box-sizing:border-box;border-top:1px solid #555555;padding:3px 8px;text-align:left&quot;&gt;driver drives alone&lt;/div&gt;" vertex="1">
+          <mxGeometry height="48" width="240" x="480" y="90" as="geometry" />
+        </mxCell>
+        <mxCell id="F" parent="1" style="ellipse;html=1;shape=endState;fillColor=#000000;strokeColor=#000000;" value="" vertex="1">
+          <mxGeometry height="24" width="24" x="840" y="102" as="geometry" />
+        </mxCell>
+        <mxCell id="RQ" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fontSize=12;verticalAlign=top;spacing=0;" value="&lt;div style=&quot;width:300px;padding:4px 0 3px 0;text-align:center&quot;&gt;Requesting&lt;/div&gt;&lt;div style=&quot;width:300px;box-sizing:border-box;border-top:1px solid #555555;padding:3px 8px;text-align:left&quot;&gt;waiting for decision&lt;/div&gt;" vertex="1">
+          <mxGeometry height="48" width="300" x="450" y="235" as="geometry" />
+        </mxCell>
+        <mxCell id="JM" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fontSize=12;verticalAlign=top;spacing=0;" value="&lt;div style=&quot;width:300px;padding:4px 0 3px 0;text-align:center&quot;&gt;JoinManoeuvre&lt;/div&gt;&lt;div style=&quot;width:300px;box-sizing:border-box;border-top:1px solid #555555;padding:3px 8px;text-align:left&quot;&gt;closing the gap&lt;/div&gt;" vertex="1">
+          <mxGeometry height="48" width="300" x="450" y="375" as="geometry" />
+        </mxCell>
+        <mxCell id="AM" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fontSize=12;verticalAlign=top;spacing=0;" value="&lt;div style=&quot;width:380px;padding:4px 0 3px 0;text-align:center&quot;&gt;AwaitingPlatoonUpdate&lt;/div&gt;&lt;div style=&quot;width:380px;box-sizing:border-box;border-top:1px solid #555555;padding:3px 8px;text-align:left&quot;&gt;waiting for PLATOON_UPDATE&lt;/div&gt;" vertex="1">
+          <mxGeometry height="48" width="380" x="410" y="500" as="geometry" />
+        </mxCell>
+        <mxCell id="MU" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fontSize=12;verticalAlign=top;spacing=0;" value="&lt;div style=&quot;width:365px;padding:4px 0 3px 0;text-align:center&quot;&gt;MembershipUnresolved&lt;/div&gt;&lt;div style=&quot;width:365px;box-sizing:border-box;border-top:1px solid #555555;padding:3px 8px;text-align:left&quot;&gt;joined, not confirmed&lt;/div&gt;" vertex="1">
+          <mxGeometry height="48" width="365" x="25" y="640" as="geometry" />
+        </mxCell>
+        <mxCell id="IP" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fontSize=12;verticalAlign=top;spacing=0;" value="&lt;div style=&quot;width:380px;padding:4px 0 3px 0;text-align:center&quot;&gt;InPlatoon&lt;/div&gt;&lt;div style=&quot;width:380px;box-sizing:border-box;border-top:1px solid #555555;padding:3px 8px;text-align:left&quot;&gt;member of the platoon&lt;/div&gt;" vertex="1">
+          <mxGeometry height="48" width="380" x="410" y="700" as="geometry" />
+        </mxCell>
+        <mxCell id="LR" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fontSize=12;verticalAlign=top;spacing=0;" value="&lt;div style=&quot;width:300px;padding:4px 0 3px 0;text-align:center&quot;&gt;LeaveRequested&lt;/div&gt;&lt;div style=&quot;width:300px;box-sizing:border-box;border-top:1px solid #555555;padding:3px 8px;text-align:left&quot;&gt;waiting for decision&lt;/div&gt;" vertex="1">
+          <mxGeometry height="48" width="300" x="450" y="850" as="geometry" />
+        </mxCell>
+        <mxCell id="LM" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fontSize=12;verticalAlign=top;spacing=0;" value="&lt;div style=&quot;width:300px;padding:4px 0 3px 0;text-align:center&quot;&gt;LeaveManoeuvre&lt;/div&gt;&lt;div style=&quot;width:300px;box-sizing:border-box;border-top:1px solid #555555;padding:3px 8px;text-align:left&quot;&gt;leaving the platoon&lt;/div&gt;" vertex="1">
+          <mxGeometry height="48" width="300" x="450" y="990" as="geometry" />
+        </mxCell>
+        <mxCell id="AL" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fontSize=12;verticalAlign=top;spacing=0;" value="&lt;div style=&quot;width:300px;padding:4px 0 3px 0;text-align:center&quot;&gt;AwaitingLeaveAck&lt;/div&gt;&lt;div style=&quot;width:300px;box-sizing:border-box;border-top:1px solid #555555;padding:3px 8px;text-align:left&quot;&gt;waiting for MESSAGE_ACK&lt;/div&gt;" vertex="1">
+          <mxGeometry height="48" width="300" x="450" y="1130" as="geometry" />
+        </mxCell>
+        <mxCell id="e1" edge="1" parent="1" source="i0" style="html=1;curved=1;endArrow=open;endSize=9;strokeColor=#333333;fontSize=11;labelBackgroundColor=#ffffff;rounded=0;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="O" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e2" edge="1" parent="1" source="O" style="html=1;curved=1;endArrow=open;endSize=9;strokeColor=#333333;fontSize=11;labelBackgroundColor=#ffffff;rounded=0;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="F" value="shutdown">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e3" edge="1" parent="1" source="O" style="html=1;curved=1;endArrow=open;endSize=9;strokeColor=#333333;fontSize=11;labelBackgroundColor=#ffffff;rounded=0;exitX=0.4;exitY=1;exitDx=0;exitDy=0;entryX=0.4;entryY=0;entryDx=0;entryDy=0;" target="RQ" value="join command&lt;br&gt;/ JOIN_REQUEST">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="-55" as="offset" />
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e4" edge="1" parent="1" source="RQ" style="html=1;curved=1;endArrow=open;endSize=9;strokeColor=#333333;fontSize=11;labelBackgroundColor=#ffffff;rounded=0;exitX=0.6;exitY=0;exitDx=0;exitDy=0;entryX=0.62;entryY=1;entryDx=0;entryDy=0;" target="O" value="JOIN_REJECT&lt;br&gt;or no answer">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="80" as="offset" />
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e5" edge="1" parent="1" source="RQ" style="html=1;curved=1;endArrow=open;endSize=9;strokeColor=#333333;fontSize=11;labelBackgroundColor=#ffffff;rounded=0;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="JM" value="JOIN_ACCEPT">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="60" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e6" edge="1" parent="1" source="JM" style="html=1;curved=1;endArrow=open;endSize=9;strokeColor=#333333;fontSize=11;labelBackgroundColor=#ffffff;rounded=0;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.75;entryDx=0;entryDy=0;" target="O" value="manoeuvre aborted">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="-10" as="offset" />
+            <Array as="points">
+              <mxPoint x="360" y="250" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e7" edge="1" parent="1" source="JM" style="html=1;curved=1;endArrow=open;endSize=9;strokeColor=#333333;fontSize=11;labelBackgroundColor=#ffffff;rounded=0;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="AM" value="manoeuvre done&lt;br&gt;/ JOIN_COMPLETE">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="70" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e8" edge="1" parent="1" source="AM" style="html=1;curved=1;endArrow=open;endSize=9;strokeColor=#333333;fontSize=11;labelBackgroundColor=#ffffff;rounded=0;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="IP" value="valid PLATOON_UPDATE&lt;br&gt;/ PLATOON_ACK">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="105" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e9" edge="1" parent="1" source="AM" style="html=1;curved=1;endArrow=open;endSize=9;strokeColor=#333333;fontSize=11;labelBackgroundColor=#ffffff;rounded=0;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=0.6;entryY=0;entryDx=0;entryDy=0;" target="MU" value="no update&lt;br&gt;(timeout)">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="10" y="-4" as="offset" />
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e10" edge="1" parent="1" source="MU" style="html=1;curved=1;endArrow=open;endSize=9;strokeColor=#333333;fontSize=11;labelBackgroundColor=#ffffff;rounded=0;exitX=0.6;exitY=1;exitDx=0;exitDy=0;entryX=0;entryY=0.6;entryDx=0;entryDy=0;" target="IP" value="valid PLATOON_UPDATE&lt;br&gt;/ PLATOON_ACK">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="-10" y="26" as="offset" />
+            <Array as="points">
+              <mxPoint x="250" y="760" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e11" edge="1" parent="1" source="MU" style="html=1;curved=1;endArrow=open;endSize=9;strokeColor=#333333;fontSize=11;labelBackgroundColor=#ffffff;rounded=0;exitX=0.2;exitY=0;exitDx=0;exitDy=0;entryX=0;entryY=0.3;entryDx=0;entryDy=0;" target="O" value="separated&lt;br&gt;/ notify driver">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="20" as="offset" />
+            <Array as="points">
+              <mxPoint x="110" y="170" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e12" edge="1" parent="1" source="IP" style="html=1;curved=1;endArrow=open;endSize=9;strokeColor=#333333;fontSize=11;labelBackgroundColor=#ffffff;rounded=0;exitX=1;exitY=0.3;exitDx=0;exitDy=0;entryX=1;entryY=0.8;entryDx=0;entryDy=0;" target="IP" value="PLATOON_UPDATE&lt;br&gt;/ PLATOON_ACK">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="70" as="offset" />
+            <Array as="points">
+              <mxPoint x="835" y="712" />
+              <mxPoint x="835" y="750" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e13" edge="1" parent="1" source="IP" style="html=1;curved=1;endArrow=open;endSize=9;strokeColor=#333333;fontSize=11;labelBackgroundColor=#ffffff;rounded=0;exitX=0.4;exitY=1;exitDx=0;exitDy=0;entryX=0.4;entryY=0;entryDx=0;entryDy=0;" target="LR" value="leave command&lt;br&gt;/ LEAVE_REQUEST">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="-60" as="offset" />
+            <Array as="points">
+              <mxPoint x="565" y="800" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e14" edge="1" parent="1" source="LR" style="html=1;curved=1;endArrow=open;endSize=9;strokeColor=#333333;fontSize=11;labelBackgroundColor=#ffffff;rounded=0;exitX=0.6;exitY=0;exitDx=0;exitDy=0;entryX=0.62;entryY=1;entryDx=0;entryDy=0;" target="IP" value="LEAVE_REJECT&lt;br&gt;or no answer">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="90" as="offset" />
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e15" edge="1" parent="1" source="LR" style="html=1;curved=1;endArrow=open;endSize=9;strokeColor=#333333;fontSize=11;labelBackgroundColor=#ffffff;rounded=0;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="LM" value="LEAVE_ACCEPT">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="60" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e16" edge="1" parent="1" source="LM" style="html=1;curved=1;endArrow=open;endSize=9;strokeColor=#333333;fontSize=11;labelBackgroundColor=#ffffff;rounded=0;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="AL" value="manoeuvre done&lt;br&gt;/ LEAVE_COMPLETE">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="70" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e17" edge="1" parent="1" source="AL" style="html=1;curved=1;endArrow=open;endSize=9;strokeColor=#333333;fontSize=11;labelBackgroundColor=#ffffff;rounded=0;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.6;entryDx=0;entryDy=0;" target="O" value="MESSAGE_ACK&lt;br&gt;or no answer">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="-10" as="offset" />
+            <Array as="points">
+              <mxPoint x="1140" y="640" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
