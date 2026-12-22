@@ -281,12 +281,12 @@ Validation, duplicate, retransmission and version rules are in section 8; timeou
 
 ### 8.1 Common checks
 
-Every receiver checks every incoming message before using it. A message is used only if all checks pass. A message that fails is discarded: no stored data changes, and no watchdog or recovery count is reset. There are two exceptions: a duplicate is acknowledged again but not processed a second time (section 8.4), and a PLATOON_UPDATE with an older or invalid version is answered with PLATOON_ACK(REJECTED) and a reason.
+Every receiver checks every incoming message before using it. A message is used only if all checks pass. A message that fails is discarded: no stored data changes, and no watchdog or recovery count is reset. There are two exceptions: a duplicate is acknowledged again but not processed a second time, and a PLATOON_UPDATE with an older or invalid version is answered with PLATOON_ACK(REJECTED) and a reason.
 
 | # | Check | Rule |
 |---|---|---|
 | C1 | Message type | message_type is one of the 13 messages in section 2 |
-| C2 | Envelope fields | All envelope fields are present with the correct data type (section 3.1) |
+| C2 | Envelope fields | All envelope fields are present with the correct data type |
 | C3 | Sender | sender_id is allowed to send this message type (section 8.2) |
 | C4 | Receiver | receiver_id equals the receiving truck |
 | C5 | Platoon ID | platoon_id equals the receiver's platoon. For JOIN_REQUEST it is the platoon the lead manages; for JOIN_ACCEPT and JOIN_REJECT it is the platoon the joining truck asked to join |
@@ -295,8 +295,8 @@ Every receiver checks every incoming message before using it. A message is used 
 | C8 | Message age | now − timestamp_ms ≤ T_status_max for VEHICLE_STATUS, T_distance_max for DISTANCE, T_membership_msg_max for membership messages and acknowledgements |
 | C9 | Payload | All payload fields required for this message type are present (section 3.2) |
 | C10 | Field values | Values are in range: speeds and distances ≥ 0, brake_status Boolean, known reason and status values, platoon_version ≥ 1 |
-| C11 | Correlation ID | For membership messages, correlation_id belongs to an operation the receiver knows and that is still open. A new JOIN_REQUEST or LEAVE_REQUEST opens a new operation |
-| C12 | Platoon version | PLATOON_UPDATE: only a valid newer platoon_version is applied (section 8.4) |
+| C11 | Correlation ID | For membership messages, correlation_id must identify an operation known to the receiver. For messages belonging to an active operation, the operation must still be open. A MESSAGE_ACK may refer to a recently closed operation if its acked_message_id and acked_message_type match a message previously sent in that operation. Closed operation records must be retained for the acknowledgement/retransmission window. Acknowledgements do not reopen closed operations. A new JOIN_REQUEST or LEAVE_REQUEST opens a new operation. |
+| C12 | Platoon version | PLATOON_UPDATE: only a valid newer platoon_version is applied |
 
 Retransmissions keep their original timestamp_ms, so T_membership_msg_max must be longer than the time needed for all retransmissions, (1 + MAX_RETRIES) × T_ack.
 
