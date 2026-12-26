@@ -1,0 +1,67 @@
+<mxfile host="app.diagrams.net">
+  <diagram id="truck-uc" name="Context and Use Cases">
+    <mxGraphModel dx="1826" dy="864" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1200" pageHeight="690" background="#ffffff" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="frame" parent="1" style="html=1;whiteSpace=wrap;fontFamily=Arial;fontSize=15;strokeColor=#26374a;fontColor=#172536;fillColor=none;strokeWidth=1.5;" value="" vertex="1">
+          <mxGeometry height="640" width="1160" x="20" y="20" as="geometry" />
+        </mxCell>
+        <mxCell id="header" parent="1" style="html=1;whiteSpace=wrap;fontFamily=Arial;fontSize=15;strokeColor=#26374a;fontColor=#172536;shape=hexagon;perimeter=none;size=0.04;fillColor=#ffffff;align=left;spacingLeft=12;fontSize=13;" value="&lt;b&gt;uc&lt;/b&gt; [package] TruckPlatooningSystem [Context &amp;amp; Use Cases]" vertex="1">
+          <mxGeometry height="36" width="530" x="20" y="20" as="geometry" />
+        </mxCell>
+        <mxCell id="system" parent="1" style="html=1;whiteSpace=wrap;fontFamily=Arial;fontSize=15;strokeColor=#26374a;fontColor=#172536;fillColor=#ffffff;verticalAlign=top;spacingTop=14;strokeWidth=2;" value="&lt;b&gt;«system» Truck Platooning System&lt;/b&gt;" vertex="1">
+          <mxGeometry height="525" width="620" x="270" y="90" as="geometry" />
+        </mxCell>
+        <mxCell id="join" parent="system" style="html=1;whiteSpace=wrap;fontFamily=Arial;fontSize=15;strokeColor=#26374a;fontColor=#172536;ellipse;fillColor=none;strokeWidth=1.6;align=center;verticalAlign=middle;" value="&lt;b&gt;UC-01 — Joining a Platoon&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#516175&quot; style=&quot;font-size:13px&quot;&gt;[FR-01, FR-02, FR-03]&lt;/font&gt;" vertex="1">
+          <mxGeometry height="86" width="380" x="120" y="85" as="geometry" />
+        </mxCell>
+        <mxCell id="leave" parent="system" style="html=1;whiteSpace=wrap;fontFamily=Arial;fontSize=15;strokeColor=#26374a;fontColor=#172536;ellipse;fillColor=none;strokeWidth=1.6;align=center;verticalAlign=middle;" value="&lt;b&gt;UC-02 — Leaving a Platoon&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#516175&quot; style=&quot;font-size:13px&quot;&gt;[FR-04, FR-05, FR-06]&lt;/font&gt;" vertex="1">
+          <mxGeometry height="86" width="380" x="120" y="220" as="geometry" />
+        </mxCell>
+        <mxCell id="distance" parent="system" style="html=1;whiteSpace=wrap;fontFamily=Arial;fontSize=15;strokeColor=#26374a;fontColor=#172536;ellipse;fillColor=none;strokeWidth=1.6;align=center;verticalAlign=middle;" value="&lt;b&gt;UC-03 — Maintaining a Safe Distance&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#516175&quot; style=&quot;font-size:13px&quot;&gt;[FR-07, FR-08, FR-09, FR-10]&lt;/font&gt;" vertex="1">
+          <mxGeometry height="86" width="380" x="120" y="355" as="geometry" />
+        </mxCell>
+        <mxCell id="ind" parent="1" style="html=1;whiteSpace=wrap;fontFamily=Arial;fontSize=15;strokeColor=#26374a;fontColor=#172536;shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;align=center;fillColor=#ffffff;strokeWidth=1.5;" value="Independent Truck" vertex="1">
+          <mxGeometry height="80" width="50" x="115" y="178" as="geometry" />
+        </mxCell>
+        <mxCell id="member" parent="1" style="html=1;whiteSpace=wrap;fontFamily=Arial;fontSize=15;strokeColor=#26374a;fontColor=#172536;shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;align=center;fillColor=#ffffff;strokeWidth=1.5;" value="Platoon Member Truck" vertex="1">
+          <mxGeometry height="80" width="50" x="115" y="310" as="geometry" />
+        </mxCell>
+        <mxCell id="lead" parent="1" style="html=1;whiteSpace=wrap;fontFamily=Arial;fontSize=15;strokeColor=#26374a;fontColor=#172536;shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;align=center;fillColor=#ffffff;strokeWidth=1.5;" value="Lead Truck Driver" vertex="1">
+          <mxGeometry height="80" width="50" x="115" y="480" as="geometry" />
+        </mxCell>
+        <mxCell id="v2x" parent="1" style="html=1;whiteSpace=wrap;fontFamily=Arial;fontSize=15;strokeColor=#26374a;fontColor=#172536;fillColor=#ffffff;strokeWidth=1.5;align=center;" value="«actor»&lt;br&gt;&lt;b&gt;V2X Network&lt;/b&gt;" vertex="1">
+          <mxGeometry height="66" width="180" x="965" y="335" as="geometry" />
+        </mxCell>
+        <mxCell id="sensor" parent="1" style="html=1;whiteSpace=wrap;fontFamily=Arial;fontSize=15;strokeColor=#26374a;fontColor=#172536;fillColor=#ffffff;strokeWidth=1.5;align=center;" value="«actor»&lt;br&gt;&lt;b&gt;Local Sensors&lt;/b&gt;&lt;br&gt;(Radar / LiDAR)" vertex="1">
+          <mxGeometry height="82" width="180" x="965" y="495" as="geometry" />
+        </mxCell>
+        <mxCell id="e1" edge="1" parent="1" source="ind" style="html=1;endArrow=none;startArrow=none;strokeColor=#45566b;strokeWidth=1.3;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" target="join">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e2" edge="1" parent="1" source="member" style="html=1;endArrow=none;startArrow=none;strokeColor=#45566b;strokeWidth=1.3;exitX=1;exitY=0.45;entryX=0;entryY=0.4;" target="leave">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e3" edge="1" parent="1" source="member" style="html=1;endArrow=none;startArrow=none;strokeColor=#45566b;strokeWidth=1.3;exitX=1;exitY=0.65;entryX=0;entryY=0.3;" target="distance">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e4" edge="1" parent="1" source="lead" style="html=1;endArrow=none;startArrow=none;strokeColor=#45566b;strokeWidth=1.3;exitX=1;exitY=0.4;entryX=0;entryY=0.65;" target="distance">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e5" edge="1" parent="1" source="v2x" style="html=1;endArrow=none;startArrow=none;strokeColor=#45566b;strokeWidth=1.3;exitX=0;exitY=0.2;entryX=1;entryY=0.35;" target="join">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e6" edge="1" parent="1" source="v2x" style="html=1;endArrow=none;startArrow=none;strokeColor=#45566b;strokeWidth=1.3;exitX=0;exitY=0.5;entryX=1;entryY=0.5;" target="leave">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e7" edge="1" parent="1" source="v2x" style="html=1;endArrow=none;startArrow=none;strokeColor=#45566b;strokeWidth=1.3;exitX=0;exitY=0.8;entryX=1;entryY=0.3;" target="distance">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e8" edge="1" parent="1" source="sensor" style="html=1;endArrow=none;startArrow=none;strokeColor=#45566b;strokeWidth=1.3;exitX=0;exitY=0.5;entryX=1;entryY=0.65;" target="distance">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
