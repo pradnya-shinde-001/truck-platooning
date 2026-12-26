@@ -19,8 +19,8 @@
         <mxCell id="fall" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fontSize=12;verticalAlign=top;spacing=0;" value="&lt;div style=&quot;width:340px;padding:4px 0 3px 0;text-align:center&quot;&gt;CommunicationFallback&lt;/div&gt;&lt;div style=&quot;width:340px;box-sizing:border-box;border-top:1px solid #555555;padding:3px 8px;text-align:left&quot;&gt;entry / timeGap = timeGapFallback&lt;br&gt;do / predecessorSpeed = currentSpeed + distanceRate,&lt;br&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;predecessorAcceleration = 0&lt;/div&gt;" vertex="1">
           <mxGeometry x="745" y="790" width="340" height="80" as="geometry" />
         </mxCell>
-        <mxCell id="eb" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fontSize=12;verticalAlign=top;spacing=0;" value="&lt;div style=&quot;width:240px;padding:4px 0 3px 0;text-align:center&quot;&gt;EmergencyBraking&lt;/div&gt;&lt;div style=&quot;width:240px;box-sizing:border-box;border-top:1px solid #555555;padding:3px 8px;text-align:left&quot;&gt;do / throttleDemand = 0,&lt;br&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;brakeDemand from brakeRequest&lt;/div&gt;" vertex="1">
-          <mxGeometry x="20" y="710" width="240" height="64" as="geometry" />
+        <mxCell id="eb" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fontSize=12;verticalAlign=top;spacing=0;" value="&lt;div style=&quot;width:240px;padding:4px 0 3px 0;text-align:center&quot;&gt;EmergencyBraking&lt;/div&gt;&lt;div style=&quot;width:240px;box-sizing:border-box;border-top:1px solid #555555;padding:3px 8px;text-align:left&quot;&gt;do / throttleDemand = 0,&lt;br&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;brakeDemand from brakeRequest&lt;br&gt;PLATOON_UPDATE received&lt;br&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;[predecessor changed]&lt;br&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;/ new predecessorID&lt;/div&gt;" vertex="1">
+          <mxGeometry x="20" y="710" width="240" height="108" as="geometry" />
         </mxCell>
         <mxCell id="wait" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fontSize=12;verticalAlign=top;spacing=0;" value="&lt;div style=&quot;width:240px;padding:4px 0 3px 0;text-align:center&quot;&gt;WaitingForPlatoonUpdate&lt;/div&gt;&lt;div style=&quot;width:240px;box-sizing:border-box;border-top:1px solid #555555;padding:3px 8px;text-align:left&quot;&gt;do / no distance control&lt;/div&gt;" vertex="1">
           <mxGeometry x="800" y="96" width="240" height="48" as="geometry" />
@@ -68,7 +68,7 @@
             </Array>
           </mxGeometry>
         </mxCell>
-        <mxCell id="t7" parent="1" style="html=1;curved=1;endArrow=open;endSize=9;strokeColor=#333333;fontSize=11;labelBackgroundColor=#ffffff;rounded=0;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.7;entryDx=0;entryDy=0;" value="brakeRequest released&lt;br&gt;/ validCount = 0" edge="1" source="eb" target="rec">
+        <mxCell id="t7" parent="1" style="html=1;curved=1;endArrow=open;endSize=9;strokeColor=#333333;fontSize=11;labelBackgroundColor=#ffffff;rounded=0;exitX=1;exitY=0.2962962962962963;exitDx=0;exitDy=0;entryX=0;entryY=0.7;entryDx=0;entryDy=0;" value="brakeRequest released&lt;br&gt;/ validCount = 0" edge="1" source="eb" target="rec">
           <mxGeometry relative="1" as="geometry">
             <mxPoint x="-30" y="22" as="offset" />
             <Array as="points">

@@ -25,6 +25,6 @@ The communication behaviour is represented by three state machines. A fourth one
 
 stm_FollowerLongitudinalController stays separate from communication monitoring. Distance control starts with a received PLATOON_UPDATE and ends when LEAVE_COMPLETE is sent. In every control cycle it checks the age (T_status_timeout) and the sender of the stored VEHICLE_STATUS, and it returns from Recovery to NormalFollowing after N_recovery consecutive valid messages. How invalid or unavailable sensor readings are handled while following is not specified in the requirements and remains an open design assumption.
 
-No extra message reports MembershipUnresolved to the lead: the lead already records NOT_CONFIRMED for missing PLATOON_ACK, and the joining truck notifies its own driver.
+No extra message reports MembershipUnresolved to the lead: the lead already records NOT_CONFIRMED for missing PLATOON_ACK. What the joining truck does if no valid PLATOON_UPDATE arrives is an open point of UC-01.
 
 The state machines refine the Join, Leave and Maintain Safe Distance interactions. The detailed message fields and timeout behaviour are specified in communication-protocol.md and communication-timeout-and-failure-detection.md.
