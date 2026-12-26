@@ -1,6 +1,6 @@
 <mxfile host="app.diagrams.net">
   <diagram name="FollowerLongitudinalController" id="stm-follower-longitudinal">
-    <mxGraphModel dx="1200" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1640" pageHeight="1010" math="0" shadow="0">
+    <mxGraphModel dx="1200" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1640" pageHeight="1120" math="0" shadow="0">
       <root>
         <mxCell id="0" />
         <mxCell id="1" parent="0" />
@@ -8,30 +8,36 @@
           <mxGeometry x="620" y="14" width="600" height="24" as="geometry" />
         </mxCell>
         <mxCell id="ctrl" parent="1" style="rounded=1;whiteSpace=wrap;html=1;absoluteArcSize=1;arcSize=24;fontSize=12;verticalAlign=top;spacing=0;fillColor=none;" value="&lt;div style=&quot;width:1120px;box-sizing:border-box;padding:4px 0 3px 24px;text-align:left&quot;&gt;DistanceControl&lt;/div&gt;&lt;div style=&quot;width:1120px;box-sizing:border-box;border-top:1px solid #555555;border-bottom:1px solid #555555;padding:4px 8px 5px 24px;text-align:left&quot;&gt;do / every 100 ms: read currentDistance, distanceRate and currentSpeed, take the latest VEHICLE_STATUS&lt;br&gt;safeDistance = minDistance + timeGap × currentSpeed&lt;br&gt;acceleration = ka × predecessorAcceleration + kv × (predecessorSpeed − currentSpeed) + kp × (currentDistance − safeDistance)&lt;br&gt;acceleration = min(max(acceleration, minAcceleration), maxAcceleration), then setAcceleration(acceleration)&lt;/div&gt;" vertex="1">
-          <mxGeometry x="360" y="120" width="1120" height="690" as="geometry" />
+          <mxGeometry x="360" y="230" width="1120" height="690" as="geometry" />
         </mxCell>
-        <mxCell id="rec" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fontSize=12;verticalAlign=top;spacing=0;" value="&lt;div style=&quot;width:340px;padding:4px 0 3px 0;text-align:center&quot;&gt;Recovery&lt;/div&gt;&lt;div style=&quot;width:340px;box-sizing:border-box;border-top:1px solid #555555;padding:3px 8px;text-align:left&quot;&gt;predecessorSpeed = currentSpeed + distanceRate&lt;br&gt;predecessorAcceleration = 0&lt;br&gt;timeGap = timeGapFallback&lt;br&gt;new valid VEHICLE_STATUS / validCount = validCount + 1&lt;/div&gt;" vertex="1">
-          <mxGeometry x="430" y="340" width="340" height="96" as="geometry" />
+        <mxCell id="rec" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fontSize=12;verticalAlign=top;spacing=0;" value="&lt;div style=&quot;width:340px;padding:4px 0 3px 0;text-align:center&quot;&gt;Recovery&lt;/div&gt;&lt;div style=&quot;width:340px;box-sizing:border-box;border-top:1px solid #555555;padding:3px 8px;text-align:left&quot;&gt;entry / timeGap = timeGapFallback&lt;br&gt;do / predecessorSpeed = currentSpeed + distanceRate,&lt;br&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;predecessorAcceleration = 0&lt;br&gt;new valid VEHICLE_STATUS / validCount = validCount + 1&lt;/div&gt;" vertex="1">
+          <mxGeometry x="430" y="450" width="340" height="96" as="geometry" />
         </mxCell>
-        <mxCell id="norm" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fontSize=12;verticalAlign=top;spacing=0;" value="&lt;div style=&quot;width:395px;padding:4px 0 3px 0;text-align:center&quot;&gt;NormalFollowing&lt;/div&gt;&lt;div style=&quot;width:395px;box-sizing:border-box;border-top:1px solid #555555;padding:3px 8px;text-align:left&quot;&gt;predecessorSpeed = VEHICLE_STATUS.speed_mps&lt;br&gt;predecessorAcceleration = VEHICLE_STATUS.acceleration_mps2&lt;br&gt;timeGap = timeGapNormal&lt;/div&gt;" vertex="1">
-          <mxGeometry x="1060" y="340" width="395" height="80" as="geometry" />
+        <mxCell id="norm" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fontSize=12;verticalAlign=top;spacing=0;" value="&lt;div style=&quot;width:410px;padding:4px 0 3px 0;text-align:center&quot;&gt;NormalFollowing&lt;/div&gt;&lt;div style=&quot;width:410px;box-sizing:border-box;border-top:1px solid #555555;padding:3px 8px;text-align:left&quot;&gt;entry / timeGap = timeGapNormal&lt;br&gt;do / predecessorSpeed = VEHICLE_STATUS.speed_mps,&lt;br&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;predecessorAcceleration = VEHICLE_STATUS.acceleration_mps2&lt;/div&gt;" vertex="1">
+          <mxGeometry x="1050" y="450" width="410" height="80" as="geometry" />
         </mxCell>
-        <mxCell id="fall" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fontSize=12;verticalAlign=top;spacing=0;" value="&lt;div style=&quot;width:310px;padding:4px 0 3px 0;text-align:center&quot;&gt;CommunicationFallback&lt;/div&gt;&lt;div style=&quot;width:310px;box-sizing:border-box;border-top:1px solid #555555;padding:3px 8px;text-align:left&quot;&gt;predecessorSpeed = currentSpeed + distanceRate&lt;br&gt;predecessorAcceleration = 0&lt;br&gt;timeGap = timeGapFallback&lt;/div&gt;" vertex="1">
-          <mxGeometry x="760" y="680" width="310" height="80" as="geometry" />
+        <mxCell id="fall" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fontSize=12;verticalAlign=top;spacing=0;" value="&lt;div style=&quot;width:340px;padding:4px 0 3px 0;text-align:center&quot;&gt;CommunicationFallback&lt;/div&gt;&lt;div style=&quot;width:340px;box-sizing:border-box;border-top:1px solid #555555;padding:3px 8px;text-align:left&quot;&gt;entry / timeGap = timeGapFallback&lt;br&gt;do / predecessorSpeed = currentSpeed + distanceRate,&lt;br&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;predecessorAcceleration = 0&lt;/div&gt;" vertex="1">
+          <mxGeometry x="745" y="790" width="340" height="80" as="geometry" />
         </mxCell>
-        <mxCell id="eb" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fontSize=12;verticalAlign=top;spacing=0;" value="&lt;div style=&quot;width:240px;padding:4px 0 3px 0;text-align:center&quot;&gt;EmergencyBraking&lt;/div&gt;&lt;div style=&quot;width:240px;box-sizing:border-box;border-top:1px solid #555555;padding:3px 8px;text-align:left&quot;&gt;override acceleration, throttle = 0&lt;br&gt;brake, monitor speed and risk&lt;/div&gt;" vertex="1">
-          <mxGeometry x="20" y="600" width="240" height="64" as="geometry" />
+        <mxCell id="eb" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fontSize=12;verticalAlign=top;spacing=0;" value="&lt;div style=&quot;width:240px;padding:4px 0 3px 0;text-align:center&quot;&gt;EmergencyBraking&lt;/div&gt;&lt;div style=&quot;width:240px;box-sizing:border-box;border-top:1px solid #555555;padding:3px 8px;text-align:left&quot;&gt;do / throttleDemand = 0,&lt;br&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;brakeDemand from brakeRequest&lt;/div&gt;" vertex="1">
+          <mxGeometry x="20" y="710" width="240" height="64" as="geometry" />
+        </mxCell>
+        <mxCell id="wait" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fontSize=12;verticalAlign=top;spacing=0;" value="&lt;div style=&quot;width:240px;padding:4px 0 3px 0;text-align:center&quot;&gt;WaitingForPlatoonUpdate&lt;/div&gt;&lt;div style=&quot;width:240px;box-sizing:border-box;border-top:1px solid #555555;padding:3px 8px;text-align:left&quot;&gt;do / no distance control&lt;/div&gt;" vertex="1">
+          <mxGeometry x="800" y="96" width="240" height="48" as="geometry" />
         </mxCell>
         <mxCell id="start" parent="1" style="ellipse;html=1;fillColor=#000000;strokeColor=#000000;" value="" vertex="1">
           <mxGeometry x="908" y="46" width="24" height="24" as="geometry" />
         </mxCell>
         <mxCell id="istart" parent="1" style="ellipse;html=1;fillColor=#000000;strokeColor=#000000;" value="" vertex="1">
-          <mxGeometry x="592" y="262" width="16" height="16" as="geometry" />
+          <mxGeometry x="592" y="372" width="16" height="16" as="geometry" />
         </mxCell>
         <mxCell id="end" parent="1" style="ellipse;html=1;shape=endState;fillColor=#000000;strokeColor=#000000;aspect=fixed;" value="" vertex="1">
-          <mxGeometry x="1417" y="46" width="26" height="26" as="geometry" />
+          <mxGeometry x="1417" y="156" width="26" height="26" as="geometry" />
         </mxCell>
-        <mxCell id="t0" parent="1" style="html=1;curved=1;endArrow=open;endSize=9;strokeColor=#333333;fontSize=11;labelBackgroundColor=#ffffff;rounded=0;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" value="PLATOON_UPDATE received / predecessorID = PLATOON_UPDATE.predecessorID, validCount = 0" edge="1" source="start" target="ctrl">
+        <mxCell id="t00" parent="1" style="html=1;curved=1;endArrow=open;endSize=9;strokeColor=#333333;fontSize=11;labelBackgroundColor=#ffffff;rounded=0;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" value="" edge="1" source="start" target="wait">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="t0" parent="1" style="html=1;curved=1;endArrow=open;endSize=9;strokeColor=#333333;fontSize=11;labelBackgroundColor=#ffffff;rounded=0;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" value="PLATOON_UPDATE received / predecessorID = PLATOON_UPDATE.predecessorID, validCount = 0" edge="1" source="wait" target="ctrl">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
         <mxCell id="t1" parent="1" style="html=1;curved=1;endArrow=open;endSize=9;strokeColor=#333333;fontSize=11;labelBackgroundColor=#ffffff;rounded=0;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" value="" edge="1" source="istart" target="rec">
@@ -58,7 +64,7 @@
         <mxCell id="t6" parent="1" style="html=1;curved=1;endArrow=open;endSize=9;strokeColor=#333333;fontSize=11;labelBackgroundColor=#ffffff;rounded=0;exitX=0;exitY=0.30434782608695654;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" value="brakeRequest active" edge="1" source="ctrl" target="eb">
           <mxGeometry relative="1" as="geometry">
             <Array as="points">
-              <mxPoint x="140" y="340" />
+              <mxPoint x="140" y="450" />
             </Array>
           </mxGeometry>
         </mxCell>
@@ -66,7 +72,7 @@
           <mxGeometry relative="1" as="geometry">
             <mxPoint x="-30" y="22" as="offset" />
             <Array as="points">
-              <mxPoint x="370" y="620" />
+              <mxPoint x="370" y="730" />
             </Array>
           </mxGeometry>
         </mxCell>
@@ -76,13 +82,13 @@
         <mxCell id="t9" parent="1" style="html=1;curved=1;endArrow=open;endSize=9;strokeColor=#333333;fontSize=11;labelBackgroundColor=#ffffff;rounded=0;exitX=1;exitY=0.45;exitDx=0;exitDy=0;entryX=1;entryY=0.7;entryDx=0;entryDy=0;" value="PLATOON_UPDATE&lt;br&gt;received&lt;br&gt;[predecessor changed]&lt;br&gt;/ new predecessorID,&lt;br&gt;validCount = 0" edge="1" source="ctrl" target="ctrl">
           <mxGeometry relative="1" as="geometry">
             <Array as="points">
-              <mxPoint x="1560" y="430.5" />
-              <mxPoint x="1560" y="603.0" />
+              <mxPoint x="1560" y="540.5" />
+              <mxPoint x="1560" y="713" />
             </Array>
           </mxGeometry>
         </mxCell>
         <mxCell id="note" parent="1" style="text;html=1;align=left;verticalAlign=top;fontSize=11;strokeColor=none;fillColor=none;whiteSpace=wrap;" value="valid: a VEHICLE_STATUS exists, senderID = predecessorID and getTimeMs() − timestampMs ≤ T_max (T_status_timeout). The check is done in every cycle.&lt;br&gt;timeGapNormal = 2 s, timeGapFallback = 3 s, N_recovery = 3.&lt;br&gt;Slowing down, stopping and accelerating again behind the predecessor are covered by the control law, so they need no states of their own.&lt;br&gt;brakeRequest has priority and acts immediately, not only in the next 100 ms cycle. An invalid VEHICLE_STATUS does not end EmergencyBraking.&lt;br&gt;Open: handling of invalid sensor readings while following. Open: interaction of EmergencyBraking with the other followers." vertex="1">
-          <mxGeometry x="400" y="830" width="1060" height="90" as="geometry" />
+          <mxGeometry x="400" y="940" width="1060" height="90" as="geometry" />
         </mxCell>
       </root>
     </mxGraphModel>

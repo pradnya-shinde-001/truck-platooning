@@ -73,7 +73,7 @@
         <mxCell id="cont" parent="1" style="rounded=1;arcSize=30;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;" value="Keep&lt;br&gt;brakeRequest&lt;br&gt;active" vertex="1">
           <mxGeometry x="689.0" y="953.0" width="106" height="60" as="geometry" />
         </mxCell>
-        <mxCell id="n1" parent="1" style="shape=note;size=14;fontSize=11;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;" value="Runs in parallel with UC-01, UC-02 and UC-03.&lt;br&gt;No V2V message and no approval of the lead truck is needed." vertex="1">
+        <mxCell id="n1" parent="1" style="shape=note;size=14;fontSize=11;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;" value="Available after PLATOON_UPDATE, runs in parallel with UC-02 and UC-03.&lt;br&gt;No V2V message and no approval of the lead truck is needed." vertex="1">
           <mxGeometry x="820.0" y="215" width="240" height="84" as="geometry" />
         </mxCell>
         <mxCell id="n2" parent="1" style="shape=note;size=14;fontSize=11;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;" value="Missing or invalid sensor data does not release the brakes." vertex="1">

@@ -23,7 +23,7 @@ The communication behaviour is represented by three state machines. A fourth one
 - Local sensors remain available when predecessor communication is delayed or lost.
 - The follower driving machine only receives, checks and stores VEHICLE_STATUS. The Follower Longitudinal Controller alone decides whether the stored status is valid, counts the valid messages and selects the fallback; speed and safe-distance control are in the controller state machine (stm_FollowerLongitudinalController).
 
-stm_FollowerLongitudinalController stays separate from communication monitoring. It starts with a received PLATOON_UPDATE and ends when LEAVE_COMPLETE is sent. In every control cycle it checks the age (T_status_timeout) and the sender of the stored VEHICLE_STATUS, and it returns from Recovery to NormalFollowing after N_recovery consecutive valid messages. How invalid or unavailable sensor readings are handled while following is not specified in the requirements and remains an open design assumption.
+stm_FollowerLongitudinalController stays separate from communication monitoring. Distance control starts with a received PLATOON_UPDATE and ends when LEAVE_COMPLETE is sent. In every control cycle it checks the age (T_status_timeout) and the sender of the stored VEHICLE_STATUS, and it returns from Recovery to NormalFollowing after N_recovery consecutive valid messages. How invalid or unavailable sensor readings are handled while following is not specified in the requirements and remains an open design assumption.
 
 No extra message reports MembershipUnresolved to the lead: the lead already records NOT_CONFIRMED for missing PLATOON_ACK, and the joining truck notifies its own driver.
 

@@ -28,7 +28,7 @@
         <mxCell id="ind" parent="1" style="html=1;whiteSpace=wrap;fontFamily=Arial;fontSize=15;strokeColor=#26374a;fontColor=#172536;shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;align=center;fillColor=#ffffff;strokeWidth=1.5;" value="Independent Truck" vertex="1">
           <mxGeometry height="80" width="50" x="115" y="178" as="geometry" />
         </mxCell>
-        <mxCell id="member" parent="1" style="html=1;whiteSpace=wrap;fontFamily=Arial;fontSize=15;strokeColor=#26374a;fontColor=#172536;shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;align=center;fillColor=#ffffff;strokeWidth=1.5;" value="Platoon Member Truck" vertex="1">
+        <mxCell id="member" parent="1" style="html=1;whiteSpace=wrap;fontFamily=Arial;fontSize=15;strokeColor=#26374a;fontColor=#172536;shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;align=center;fillColor=#ffffff;strokeWidth=1.5;" value="Follower Truck" vertex="1">
           <mxGeometry height="80" width="50" x="115" y="310" as="geometry" />
         </mxCell>
         <mxCell id="lead" parent="1" style="html=1;whiteSpace=wrap;fontFamily=Arial;fontSize=15;strokeColor=#26374a;fontColor=#172536;shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;align=center;fillColor=#ffffff;strokeWidth=1.5;" value="Lead Truck Driver" vertex="1">
