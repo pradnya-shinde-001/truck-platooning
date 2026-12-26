@@ -10,7 +10,8 @@ The platoon already exists: one manually driven lead truck (T0) and one or more 
 - Each follower receives VEHICLE_STATUS from its immediate predecessor.
 - Each follower uses its own sensors to maintain a safe distance. Communication is not the only source for local safety decisions.
 - Followers send DISTANCE reports to the lead for monitoring and departure supervision.
-- Emergency braking (UC04) is a local function of every truck. It uses local sensors only and needs no message and no approval from the lead.
+- The lead truck is braked and accelerated by its driver. It has no automatic emergency braking.
+- Emergency braking (UC04) is a local function of every follower. It uses local sensors only and needs no message and no approval from the lead.
 
 ## 2. Messages
 
@@ -89,8 +90,8 @@ Driving messages
 
 | Message | Payload field | Type | Description |
 |---|---|---|---|
-| VEHICLE_STATUS | speed_mps | Number ≥ 0, m/s | Current speed of the sender |
-| | acceleration_mps2 | Number, m/s² | Actual acceleration of the sender, negative when braking. During emergency braking it is the braking acceleration that is really reached, not the requested one |
+| VEHICLE_STATUS | speed_mps | Number ≥ 0, m/s | Actual speed of the sender, 0 when it stands still |
+| | acceleration_mps2 | Number, m/s² | Actual acceleration of the sender, not the requested one. Negative when the truck slows down |
 | | brake_status | Boolean | true when the brakes are active, for normal and for emergency braking |
 | DISTANCE | current_distance_m | Number ≥ 0, m | Distance to the predecessor measured by the follower's own sensors |
 | | safe_distance_m | Number ≥ 0, m | Configured safe distance: minDistance + timeGap × currentSpeed |
@@ -246,7 +247,7 @@ DISTANCE report from T3 to the lead (periodic, not acknowledged).
 8. Each recipient applies its new predecessor and successor and answers with PLATOON_ACK.
 9. The joining truck becomes an active member only after it has applied a valid PLATOON_UPDATE. Receiving JOIN_ACCEPT, or a MESSAGE_ACK for JOIN_COMPLETE, does not make it a member.
 
-If JOIN_COMPLETE is not acknowledged after MAX_RETRIES, or no valid PLATOON_UPDATE arrives within T_update_wait, the truck is physically joined but not confirmed (MembershipUnresolved). Its driver is notified and it keeps the gap with local sensors. A late valid PLATOON_UPDATE still makes it a member; otherwise the driver commands a separation. If no JOIN_COMPLETE arrives within T_join_manoeuvre, the lead closes the join and notifies its driver.
+If JOIN_COMPLETE is not acknowledged after MAX_RETRIES, or no valid PLATOON_UPDATE arrives within T_update_wait, the truck is physically joined but not confirmed (MembershipUnresolved). Its driver is notified. Distance control has not started yet, because it starts only after a valid PLATOON_UPDATE. A late valid PLATOON_UPDATE still makes it a member; otherwise the driver commands a separation. If no JOIN_COMPLETE arrives within T_join_manoeuvre, the lead closes the join and notifies its driver.
 
 ## 5. Leave procedure
 
@@ -265,8 +266,11 @@ A physically departed truck stays outside even if the lead has not yet received 
 - A truck sends VEHICLE_STATUS to its immediate follower every T_status_period, if it has a follower behind it.
 - Each follower sends DISTANCE to the lead every T_distance_period.
 - Periodic messages are not acknowledged. The next message replaces a lost one, and longer gaps are detected by the timeouts.
-- Each follower controls its distance with its own sensor measurements; predecessor status supports earlier reaction but never replaces the local measurement.
+- Each follower controls its distance with its own sensor measurements; predecessor status is an input to its longitudinal control and supports earlier reaction, but never replaces the local measurement.
+- Coordinated braking and acceleration need no message of their own. When the predecessor slows down, stops or accelerates again, the follower sees this in VEHICLE_STATUS and adapts its speed. The predecessor does not have to stop before it accelerates again.
+- The protocol defines no threshold for hard braking. If a simulation needs one, it is a configurable parameter that is still to be agreed.
 - There is no separate message for emergency braking. The braking truck continues to send VEHICLE_STATUS with brake_status true and its actual acceleration. For the follower this is additional information: it neither triggers emergency braking nor replaces the follower's own evaluation of the collision risk.
+- Open design decision: how coordinated braking interacts with the local emergency braking of a follower, and how the other followers react to it.
 
 ## 7. Acknowledgement rules
 
@@ -323,7 +327,7 @@ Retransmissions keep their original timestamp_ms, so T_membership_msg_max must b
 | Fault | Detected by | Reaction |
 |---|---|---|
 | Delayed VEHICLE_STATUS or DISTANCE | C8 | Discarded; the watchdog keeps running |
-| Missing VEHICLE_STATUS | No valid status within T_status_max / T_status_timeout | StatusDelayed, then CommunicationLost (timeout document) |
+| Missing VEHICLE_STATUS | No valid status within T_status_max / T_status_timeout | StatusDelayed, then CommunicationLost; the Follower Longitudinal Controller changes to CommunicationFallback (timeout document) |
 | Missing DISTANCE | No valid report within T_distance_timeout | Lead flags the follower and alerts its driver |
 | Missing membership message or acknowledgement | No MESSAGE_ACK or PLATOON_ACK within T_ack | Retransmission, at most MAX_RETRIES |
 | Duplicated message | Same message_id as an accepted message | Acknowledged again, never processed twice (section 8.4) |
@@ -340,5 +344,5 @@ Retransmissions keep their original timestamp_ms, so T_membership_msg_max must b
 - A receiver that gets a message it has already accepted sends the acknowledgement again (MESSAGE_ACK, or the previous PLATOON_ACK) and does not process it again. For a duplicate JOIN_REQUEST or LEAVE_REQUEST that is already decided, it resends its previous answer.
 - A periodic message with a sequence number equal to or lower than the last accepted one is discarded.
 - PLATOON_UPDATE: a valid newer version is applied (APPLIED); the same version is not applied again and the previous PLATOON_ACK is resent; an older version is rejected with OLDER_VERSION; invalid content is rejected with INVALID_CONFIGURATION.
-- A discarded VEHICLE_STATUS does not change the recovery count. Only a new timeout during recovery resets it.
+- A discarded VEHICLE_STATUS does not change the recovery count (validCount in the Follower Longitudinal Controller). During recovery, only a missing or too old stored status resets it. This rule is to be confirmed for UC-03.
 - After a new predecessor has been applied, sequence tracking for VEHICLE_STATUS restarts with the first valid message from the new predecessor.

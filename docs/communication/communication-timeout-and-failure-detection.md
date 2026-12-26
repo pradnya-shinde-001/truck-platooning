@@ -8,7 +8,7 @@ All values below are configurable simulation parameters. The initial values are 
 |---|---|---|
 | T_status_period | Period for sending VEHICLE_STATUS | to be agreed |
 | T_status_max | Maximum age of one accepted predecessor status | to be agreed |
-| T_status_timeout | Time without a valid predecessor status before communication is considered lost | to be agreed |
+| T_status_timeout | Maximum age of the last valid predecessor status before communication is considered lost. This is T_max in UC-03 | to be agreed |
 | T_distance_period | Period for sending DISTANCE | to be agreed |
 | T_distance_max | Maximum age of one accepted distance report | to be agreed |
 | T_distance_timeout | Time without a valid fresh distance report before the lead flags the follower | to be agreed |
@@ -17,7 +17,7 @@ All values below are configurable simulation parameters. The initial values are 
 | T_membership_msg_max | Maximum age of an accepted membership message or acknowledgement; longer than (1 + MAX_RETRIES) × T_ack | 3 s |
 | T_join_manoeuvre | Maximum time allowed for physical joining | to be agreed |
 | T_update_wait | Maximum time the joining truck waits for its first valid PLATOON_UPDATE | 5 s |
-| N_recovery | Consecutive valid messages needed to confirm recovery, for VEHICLE_STATUS and DISTANCE | 3 |
+| N_recovery | Consecutive valid messages needed to confirm recovery, for VEHICLE_STATUS (counted by the Follower Longitudinal Controller) and DISTANCE (counted by the lead) | 3 |
 
 ## 2. Acknowledgements and retries
 
@@ -33,9 +33,11 @@ All values below are configurable simulation parameters. The initial values are 
 
 ## 3. Status and distance monitoring
 
-- Discard an individual VEHICLE_STATUS older than T_status_max. The follower continues distance control using local sensors.
-- If the last valid predecessor status becomes older than T_status_max, the status is delayed. If no valid status arrives within T_status_timeout, indicate communication loss to the Follower Longitudinal Controller, which uses the local-sensor fallback behaviour defined by the control state machine.
-- After a loss, N_recovery consecutive valid VEHICLE_STATUS messages are needed before the controller is told that valid predecessor information is available again. Invalid, stale, duplicate or out-of-order messages are discarded and change neither the count nor the watchdog. A new timeout during recovery resets the count.
+- Discard an individual VEHICLE_STATUS older than T_status_max. Distance control continues with the last valid status as long as that status is not older than T_status_timeout.
+- If the last valid predecessor status becomes older than T_status_max, the status is delayed. If no valid status arrives within T_status_timeout, communication is lost.
+- The driving communication only receives, checks and stores VEHICLE_STATUS. The Follower Longitudinal Controller decides about fallback and recovery. In every control cycle it checks that a stored status exists, comes from the current predecessor and is not older than T_status_timeout. If not, it sets validCount = 0 and changes to CommunicationFallback, which uses local sensors only.
+- After a loss, the controller changes to Recovery with the first valid status and returns to NormalFollowing after N_recovery consecutive valid messages. Each new message counts once. If the stored status becomes too old during recovery, the count starts again.
+- Invalid, stale, duplicate or out-of-order messages are discarded on receipt and change neither the count nor the watchdog. This rule is to be confirmed for UC-03.
 - Discard an individual DISTANCE report older than T_distance_max.
 - If no valid fresh DISTANCE report arrives within T_distance_timeout, the lead flags that follower and alerts the driver.
 - N_recovery consecutive valid reports clear the distance-report flag.
@@ -53,7 +55,7 @@ All values below are configurable simulation parameters. The initial values are 
 
 - If the lead connection is lost, the follower continues local safe-distance control. Join/leave operations cannot be completed until communication is restored.
 - If the predecessor connection is lost, the follower uses local sensors while attempting to restore the connection.
-- After a predecessor change, the follower starts a new status session in WaitingForStatus and rejects status messages from the old predecessor.
+- After a predecessor change, the follower starts a new status session in WaitingForStatus and rejects status messages from the old predecessor. The controller restarts in Recovery with validCount = 0.
 - Invalid, stale, duplicate or out-of-order messages must not update accepted data, reset a watchdog or change the recovery count.
 
 ## 6. Emergency braking and communication failures
@@ -62,8 +64,8 @@ Emergency braking (UC04) uses only local sensors, so none of the timeouts above 
 
 - It works in the same way while V2V communication is available, delayed or lost. A missing or stale VEHICLE_STATUS never prevents it.
 - An active brakeRequest has priority over the local-sensor fallback and over normal distance control.
-- COMM_LOST and COMM_RESTORED do not end an active emergency. The driving communication keeps monitoring VEHICLE_STATUS and counting valid messages as usual.
-- Braking ends only when the release conditions are confirmed with valid local sensor data. After that the follower goes to Recovering. If the latest reported communication state is COMM_LOST, it continues with the local-sensor fallback.
+- A missing, invalid or newly valid VEHICLE_STATUS does not end an active emergency. The driving communication keeps receiving, checking and storing VEHICLE_STATUS as usual.
+- Braking ends only when the release conditions are confirmed with valid local sensor data. After that the follower goes to Recovery with validCount = 0 and uses timeGapFallback until N_recovery consecutive valid messages have been received. If there is no valid VEHICLE_STATUS, it changes to CommunicationFallback.
 - A truck that brakes in an emergency continues to send its periodic messages. Open join or leave operations keep their own timeouts.
 
 The time limit for emergency braking, Temergency, is a requirement on the local safety function (NFR-07) and not a communication timeout. Its value is to be agreed.
