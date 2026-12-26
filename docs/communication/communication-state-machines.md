@@ -27,4 +27,20 @@ stm_FollowerLongitudinalController stays separate from communication monitoring.
 
 No extra message reports MembershipUnresolved to the lead: the lead already records NOT_CONFIRMED for missing PLATOON_ACK. What the joining truck does if no valid PLATOON_UPDATE arrives is an open point of UC-01.
 
-The state machines refine the Join, Leave and Maintain Safe Distance interactions. The detailed message fields and timeout behaviour are specified in communication-protocol.md and communication-timeout-and-failure-detection.md.
+The existing graphical membership machines predate the UC-02 refinement below. The detailed message fields and timeout behaviour are specified in communication-protocol.md and communication-timeout-and-failure-detection.md.
+
+## UC-02 transition requirements for the next diagram revision
+
+| Role | Event and guard | Action and next state |
+|---|---|---|
+| Lead | LEAVE_REQUEST | Evaluate membership, ordered pairs, freshness, gaps and driver decision. Reject on failure or send LEAVE_ACCEPT |
+| Lead | Acceptance acknowledged | Prepare affected followers and await receipt acknowledgements |
+| Lead | Supervising departure | Defer on insufficient gap. Grant one eligible step and await SEPARATION_STATUS. On CLEAR verify remaining evidence and send FINISH |
+| Departing follower | LEAVE_ACCEPT | Acknowledge and wait for PROCEED. Report IN_PROGRESS or CLEAR after a step |
+| Departing follower | FINISH after CLEAR | Send LEAVE_COMPLETE, activate independent control and track receipt separately |
+| Lead | Valid LEAVE_COMPLETE | Remove once, increment version and update changed links |
+| Remaining follower | SEPARATION_PREPARE then PLATOON_UPDATE | Monitor continuously. Apply links only on a valid update, notify control and return PLATOON_ACK |
+| Lead | Missing or rejected application | Keep configuration pending until reconciled |
+| Lead | Required evidence lost during supervision | Suspend and retain membership pending reconciliation |
+
+See communication-protocol.md §5 for guards, message ordering and exceptions.
