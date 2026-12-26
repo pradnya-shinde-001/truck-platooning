@@ -1,0 +1,203 @@
+<mxfile host="app.diagrams.net">
+  <diagram name="UC04_Local_Emergency_Braking" id="act-uc04">
+    <mxGraphModel dx="1200" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1380" pageHeight="1310" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="frame" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=#000000;strokeWidth=2;" value="" vertex="1">
+          <mxGeometry x="20" y="15" width="1340" height="1275" as="geometry" />
+        </mxCell>
+        <mxCell id="ftitle" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;align=left;spacingLeft=10;fontSize=12;" value="&lt;b&gt;act&lt;/b&gt; Local Emergency Braking" vertex="1">
+          <mxGeometry x="20" y="15" width="210" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="lane1" parent="1" style="swimlane;startSize=34;fillColor=#ffffff;strokeColor=#000000;fontStyle=1;fontSize=12;" value="Lead Truck (Human Driver, T_0)" vertex="1">
+          <mxGeometry x="40" y="70" width="260" height="1200" as="geometry" />
+        </mxCell>
+        <mxCell id="lane2" parent="1" style="swimlane;startSize=34;fillColor=#ffffff;strokeColor=#000000;fontStyle=1;fontSize=12;" value="Local Sensors (Radar / LiDAR)" vertex="1">
+          <mxGeometry x="300" y="70" width="310" height="1200" as="geometry" />
+        </mxCell>
+        <mxCell id="lane3" parent="1" style="swimlane;startSize=34;fillColor=#ffffff;strokeColor=#000000;fontStyle=1;fontSize=12;" value="SafetyMonitor (every platoon member)" vertex="1">
+          <mxGeometry x="610" y="70" width="450" height="1200" as="geometry" />
+        </mxCell>
+        <mxCell id="lane4" parent="1" style="swimlane;startSize=34;fillColor=#ffffff;strokeColor=#000000;fontStyle=1;fontSize=12;" value="LongitudinalController (follower)" vertex="1">
+          <mxGeometry x="1060" y="70" width="280" height="1200" as="geometry" />
+        </mxCell>
+        <mxCell id="init" parent="1" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;fillColor=#000000;strokeColor=#000000;" value="" vertex="1">
+          <mxGeometry x="443" y="120" width="24" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="m1" parent="1" style="rhombus;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;" value="" vertex="1">
+          <mxGeometry x="441" y="170" width="28" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="read" parent="1" style="rounded=1;arcSize=30;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;" value="Read local sensor data" vertex="1">
+          <mxGeometry x="335" y="220" width="240" height="48" as="geometry" />
+        </mxCell>
+        <mxCell id="detect" parent="1" style="rounded=1;arcSize=30;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;" value="Detect obstacle ahead" vertex="1">
+          <mxGeometry x="335" y="292" width="240" height="48" as="geometry" />
+        </mxCell>
+        <mxCell id="dobs" parent="1" style="rhombus;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;" value="Obstacle&lt;br&gt;detected?" vertex="1">
+          <mxGeometry x="380" y="366" width="150" height="72" as="geometry" />
+        </mxCell>
+        <mxCell id="normal" parent="1" style="rounded=1;arcSize=30;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;" value="Continue normal operation,&lt;br&gt;keep monitoring" vertex="1">
+          <mxGeometry x="335" y="496" width="240" height="48" as="geometry" />
+        </mxCell>
+        <mxCell id="dop" parent="1" style="rhombus;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;" value="Truck still&lt;br&gt;operational?" vertex="1">
+          <mxGeometry x="380" y="570" width="150" height="68" as="geometry" />
+        </mxCell>
+        <mxCell id="end" parent="1" style="ellipse;html=1;shape=endState;fillColor=#000000;strokeColor=#000000;aspect=fixed;" value="" vertex="1">
+          <mxGeometry x="442" y="674" width="26" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="eval" parent="1" style="rounded=1;arcSize=30;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;" value="Evaluate collision risk&lt;br&gt;(CollisionRiskEvaluator)" vertex="1">
+          <mxGeometry x="665" y="378" width="240" height="48" as="geometry" />
+        </mxCell>
+        <mxCell id="drisk" parent="1" style="rhombus;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;" value="Imminent collision&lt;br&gt;risk?" vertex="1">
+          <mxGeometry x="690" y="475" width="190" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="req" parent="1" style="rounded=1;arcSize=30;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;" value="Generate brakeRequest&lt;br&gt;(EmergencyBrakeManager)" vertex="1">
+          <mxGeometry x="665" y="625" width="240" height="48" as="geometry" />
+        </mxCell>
+        <mxCell id="dkind" parent="1" style="rhombus;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;" value="Lead truck or&lt;br&gt;follower?" vertex="1">
+          <mxGeometry x="700" y="715" width="170" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="ovr" parent="1" style="rounded=1;arcSize=30;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;" value="Override normal control command&lt;br&gt;(ControlCommandArbiter)" vertex="1">
+          <mxGeometry x="1080" y="731" width="240" height="48" as="geometry" />
+        </mxCell>
+        <mxCell id="bai" parent="1" style="rounded=1;arcSize=30;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;" value="Activate braking&lt;br&gt;(BrakeActuatorInterface)" vertex="1">
+          <mxGeometry x="1080" y="805" width="240" height="48" as="geometry" />
+        </mxCell>
+        <mxCell id="leadb" parent="1" style="rounded=1;arcSize=30;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;" value="Activate brake system of the truck&lt;br&gt;(truck stays manually driven)" vertex="1">
+          <mxGeometry x="55" y="731" width="230" height="48" as="geometry" />
+        </mxCell>
+        <mxCell id="m2" parent="1" style="rhombus;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;" value="" vertex="1">
+          <mxGeometry x="771" y="872" width="28" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="m3" parent="1" style="rhombus;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;" value="" vertex="1">
+          <mxGeometry x="771" y="925" width="28" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="mon" parent="1" style="rounded=1;arcSize=30;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;" value="Monitor speed, braking state&lt;br&gt;and collision risk" vertex="1">
+          <mxGeometry x="665" y="978" width="240" height="48" as="geometry" />
+        </mxCell>
+        <mxCell id="dclr" parent="1" style="rhombus;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;" value="Emergency cleared and&lt;br&gt;release conditions&lt;br&gt;satisfied?" vertex="1">
+          <mxGeometry x="660" y="1044" width="250" height="98" as="geometry" />
+        </mxCell>
+        <mxCell id="rel" parent="1" style="rounded=1;arcSize=30;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;" value="Release brakeRequest and start&lt;br&gt;controlled recovery&lt;br&gt;(EmergencyBrakeManager)" vertex="1">
+          <mxGeometry x="665" y="1178" width="240" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="cont" parent="1" style="rounded=1;arcSize=30;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;" value="Keep&lt;br&gt;brakeRequest&lt;br&gt;active" vertex="1">
+          <mxGeometry x="949" y="1063" width="106" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="n1" parent="1" style="shape=note;size=14;fontSize=11;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;" value="Runs in parallel with UC-01, UC-02 and UC-03.&lt;br&gt;No V2V message and no approval of the lead truck is needed." vertex="1">
+          <mxGeometry x="1080" y="215" width="240" height="84" as="geometry" />
+        </mxCell>
+        <mxCell id="n2" parent="1" style="shape=note;size=14;fontSize=11;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;" value="Missing or invalid sensor data does not release the brakes." vertex="1">
+          <mxGeometry x="1085" y="1068" width="230" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="n3" parent="1" style="shape=note;size=14;fontSize=11;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;" value="Follower: state Recovering.&lt;br&gt;Lead truck: driver has normal control again." vertex="1">
+          <mxGeometry x="330" y="1120" width="250" height="46" as="geometry" />
+        </mxCell>
+        <mxCell id="a1" parent="1" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=open;endFill=0;strokeColor=#000000;rounded=0;fontSize=11;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" value="" edge="1" source="init" target="m1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="a2" parent="1" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=open;endFill=0;strokeColor=#000000;rounded=0;fontSize=11;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" value="" edge="1" source="m1" target="read">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="a3" parent="1" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=open;endFill=0;strokeColor=#000000;rounded=0;fontSize=11;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" value="" edge="1" source="read" target="detect">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="a4" parent="1" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=open;endFill=0;strokeColor=#000000;rounded=0;fontSize=11;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" value="" edge="1" source="detect" target="dobs">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="a5" parent="1" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=open;endFill=0;strokeColor=#000000;rounded=0;fontSize=11;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" value="[Yes]" edge="1" source="dobs" target="eval">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="a6" parent="1" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=open;endFill=0;strokeColor=#000000;rounded=0;fontSize=11;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" value="[No]" edge="1" source="dobs" target="normal">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="a7" parent="1" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=open;endFill=0;strokeColor=#000000;rounded=0;fontSize=11;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" value="" edge="1" source="eval" target="drisk">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="a8" parent="1" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=open;endFill=0;strokeColor=#000000;rounded=0;fontSize=11;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" value="[No]" edge="1" source="drisk" target="normal">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="a9" parent="1" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=open;endFill=0;strokeColor=#000000;rounded=0;fontSize=11;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" value="[Yes]" edge="1" source="drisk" target="req">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="a10" parent="1" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=open;endFill=0;strokeColor=#000000;rounded=0;fontSize=11;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" value="" edge="1" source="normal" target="dop">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="a11" parent="1" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=open;endFill=0;strokeColor=#000000;rounded=0;fontSize=11;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" value="[No]" edge="1" source="dop" target="end">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="a12" parent="1" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=open;endFill=0;strokeColor=#000000;rounded=0;fontSize=11;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" value="[Yes]" edge="1" source="dop" target="m1">
+          <mxGeometry relative="1" as="geometry" x="-0.75" y="0">
+            <Array as="points">
+              <mxPoint x="318" y="604" />
+              <mxPoint x="318" y="184" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="a13" parent="1" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=open;endFill=0;strokeColor=#000000;rounded=0;fontSize=11;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" value="" edge="1" source="req" target="dkind">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="a14" parent="1" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=open;endFill=0;strokeColor=#000000;rounded=0;fontSize=11;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" value="[follower]" edge="1" source="dkind" target="ovr">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="a15" parent="1" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=open;endFill=0;strokeColor=#000000;rounded=0;fontSize=11;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" value="[lead truck]" edge="1" source="dkind" target="leadb">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="a16" parent="1" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=open;endFill=0;strokeColor=#000000;rounded=0;fontSize=11;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" value="" edge="1" source="ovr" target="bai">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="a17" parent="1" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=open;endFill=0;strokeColor=#000000;rounded=0;fontSize=11;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" value="" edge="1" source="bai" target="m2">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1200" y="886" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="a18" parent="1" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=open;endFill=0;strokeColor=#000000;rounded=0;fontSize=11;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" value="" edge="1" source="leadb" target="m2">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="170" y="886" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="a19" parent="1" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=open;endFill=0;strokeColor=#000000;rounded=0;fontSize=11;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" value="" edge="1" source="m2" target="m3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="a20" parent="1" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=open;endFill=0;strokeColor=#000000;rounded=0;fontSize=11;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" value="" edge="1" source="m3" target="mon">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="a21" parent="1" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=open;endFill=0;strokeColor=#000000;rounded=0;fontSize=11;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" value="" edge="1" source="mon" target="dclr">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="a22" parent="1" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=open;endFill=0;strokeColor=#000000;rounded=0;fontSize=11;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" value="[No]" edge="1" source="dclr" target="cont">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="a23" parent="1" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=open;endFill=0;strokeColor=#000000;rounded=0;fontSize=11;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" value="" edge="1" source="cont" target="m3">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1002" y="939" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="a24" parent="1" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=open;endFill=0;strokeColor=#000000;rounded=0;fontSize=11;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" value="[Yes]" edge="1" source="dclr" target="rel">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="a25" parent="1" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=open;endFill=0;strokeColor=#000000;rounded=0;fontSize=11;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" value="" edge="1" source="rel" target="m1">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="48" y="1208" />
+              <mxPoint x="48" y="184" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="nl" parent="1" style="html=1;endArrow=none;dashed=1;strokeColor=#000000;exitX=1;exitY=0.5;entryX=0.1;entryY=0;" value="" edge="1" source="n3" target="rel">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="nl2" parent="1" style="html=1;endArrow=none;dashed=1;strokeColor=#000000;exitX=0;exitY=0.5;entryX=1;entryY=0.5;" value="" edge="1" source="n2" target="cont">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

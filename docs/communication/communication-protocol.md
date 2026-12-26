@@ -10,6 +10,7 @@ The platoon already exists: one manually driven lead truck (T0) and one or more 
 - Each follower receives VEHICLE_STATUS from its immediate predecessor.
 - Each follower uses its own sensors to maintain a safe distance. Communication is not the only source for local safety decisions.
 - Followers send DISTANCE reports to the lead for monitoring and departure supervision.
+- Emergency braking (UC04) is a local function of every truck. It uses local sensors only and needs no message and no approval from the lead.
 
 ## 2. Messages
 
@@ -89,8 +90,8 @@ Driving messages
 | Message | Payload field | Type | Description |
 |---|---|---|---|
 | VEHICLE_STATUS | speed_mps | Number ≥ 0, m/s | Current speed of the sender |
-| | acceleration_mps2 | Number, m/s² | Current acceleration, negative when braking |
-| | brake_status | Boolean | true when the brakes are active |
+| | acceleration_mps2 | Number, m/s² | Actual acceleration of the sender, negative when braking. During emergency braking it is the braking acceleration that is really reached, not the requested one |
+| | brake_status | Boolean | true when the brakes are active, for normal and for emergency braking |
 | DISTANCE | current_distance_m | Number ≥ 0, m | Distance to the predecessor measured by the follower's own sensors |
 | | safe_distance_m | Number ≥ 0, m | Configured safe distance: minDistance + timeGap × currentSpeed |
 
@@ -265,6 +266,7 @@ A physically departed truck stays outside even if the lead has not yet received 
 - Each follower sends DISTANCE to the lead every T_distance_period.
 - Periodic messages are not acknowledged. The next message replaces a lost one, and longer gaps are detected by the timeouts.
 - Each follower controls its distance with its own sensor measurements; predecessor status supports earlier reaction but never replaces the local measurement.
+- There is no separate message for emergency braking. The braking truck continues to send VEHICLE_STATUS with brake_status true and its actual acceleration. For the follower this is additional information: it neither triggers emergency braking nor replaces the follower's own evaluation of the collision risk.
 
 ## 7. Acknowledgement rules
 

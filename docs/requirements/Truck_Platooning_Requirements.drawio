@@ -1,0 +1,339 @@
+<mxfile host="app.diagrams.net" pages="3" scale="1" border="0">
+  <diagram name="01 Functional requirements" id="0">
+    <mxGraphModel dx="2251" dy="1066" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1970" pageHeight="1110" background="#ffffff" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="eFR-12" edge="1" parent="1" source="uc3" style="edgeStyle=none;rounded=0;html=1;strokeColor=#000000;strokeWidth=1;endArrow=none;startArrow=none;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="FR-12" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1485" y="237.5" />
+              <mxPoint x="1485" y="587.5" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="eFR-11" edge="1" parent="1" source="uc3" style="edgeStyle=none;rounded=0;html=1;strokeColor=#000000;strokeWidth=1;endArrow=none;startArrow=none;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="FR-11" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1485" y="237.5" />
+              <mxPoint x="1485" y="397.5" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rootuc3" edge="1" parent="1" source="root" style="edgeStyle=none;rounded=0;html=1;strokeColor=#000000;strokeWidth=1;endArrow=none;startArrow=none;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="uc3" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="745" y="175" />
+              <mxPoint x="1720" y="175" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rootuc0" edge="1" parent="1" source="root" style="edgeStyle=none;rounded=0;html=1;strokeColor=#000000;strokeWidth=1;endArrow=none;startArrow=none;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="uc0" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="745" y="175" />
+              <mxPoint x="280" y="175" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="eFR-01" edge="1" parent="1" source="uc0" style="edgeStyle=none;rounded=0;html=1;strokeColor=#000000;strokeWidth=1;endArrow=none;startArrow=none;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="FR-01" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="45" y="237.5" />
+              <mxPoint x="45" y="397.5" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="eFR-02" edge="1" parent="1" source="uc0" style="edgeStyle=none;rounded=0;html=1;strokeColor=#000000;strokeWidth=1;endArrow=none;startArrow=none;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="FR-02" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="45" y="237.5" />
+              <mxPoint x="45" y="587.5" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="eFR-03" edge="1" parent="1" source="uc0" style="edgeStyle=none;rounded=0;html=1;strokeColor=#000000;strokeWidth=1;endArrow=none;startArrow=none;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="FR-03" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="45" y="237.5" />
+              <mxPoint x="45" y="777.5" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rootuc1" edge="1" parent="1" source="root" style="edgeStyle=none;rounded=0;html=1;strokeColor=#000000;strokeWidth=1;endArrow=none;startArrow=none;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="uc1" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="745" y="175" />
+              <mxPoint x="760" y="175" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="eFR-04" edge="1" parent="1" source="uc1" style="edgeStyle=none;rounded=0;html=1;strokeColor=#000000;strokeWidth=1;endArrow=none;startArrow=none;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="FR-04" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="525" y="237.5" />
+              <mxPoint x="525" y="397.5" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="eFR-05" edge="1" parent="1" source="uc1" style="edgeStyle=none;rounded=0;html=1;strokeColor=#000000;strokeWidth=1;endArrow=none;startArrow=none;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="FR-05" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="525" y="237.5" />
+              <mxPoint x="525" y="587.5" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="eFR-06" edge="1" parent="1" source="uc1" style="edgeStyle=none;rounded=0;html=1;strokeColor=#000000;strokeWidth=1;endArrow=none;startArrow=none;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="FR-06" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="525" y="237.5" />
+              <mxPoint x="525" y="777.5" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rootuc2" edge="1" parent="1" source="root" style="edgeStyle=none;rounded=0;html=1;strokeColor=#000000;strokeWidth=1;endArrow=none;startArrow=none;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="uc2" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="745" y="175" />
+              <mxPoint x="1240" y="175" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="eFR-07" edge="1" parent="1" source="uc2" style="edgeStyle=none;rounded=0;html=1;strokeColor=#000000;strokeWidth=1;endArrow=none;startArrow=none;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="FR-07" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1005" y="237.5" />
+              <mxPoint x="1005" y="397.5" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="eFR-08" edge="1" parent="1" source="uc2" style="edgeStyle=none;rounded=0;html=1;strokeColor=#000000;strokeWidth=1;endArrow=none;startArrow=none;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="FR-08" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1005" y="237.5" />
+              <mxPoint x="1005" y="587.5" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="eFR-09" edge="1" parent="1" source="uc2" style="edgeStyle=none;rounded=0;html=1;strokeColor=#000000;strokeWidth=1;endArrow=none;startArrow=none;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="FR-09" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1005" y="237.5" />
+              <mxPoint x="1005" y="777.5" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="eFR-10" edge="1" parent="1" source="uc2" style="edgeStyle=none;rounded=0;html=1;strokeColor=#000000;strokeWidth=1;endArrow=none;startArrow=none;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="FR-10" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1005" y="237.5" />
+              <mxPoint x="1005" y="967.5" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="title" parent="1" style="text;html=1;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=19;fontStyle=1;fontColor=#000000;fillColor=none;strokeColor=none;" value="req [Package] Truck Platooning System — Functional requirements" vertex="1">
+          <mxGeometry height="40" width="1910" x="30" y="20" as="geometry" />
+        </mxCell>
+        <mxCell id="root" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=14;fontColor=#000000;strokeWidth=1;spacing=10;fillColor=none;strokeColor=#000000;shadow=0;" value="&lt;b&gt;Truck Platooning System&lt;/b&gt;&lt;br&gt;Requirements specification" vertex="1">
+          <mxGeometry height="65" width="400" x="545" y="80" as="geometry" />
+        </mxCell>
+        <mxCell id="uc0" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=14;fontColor=#000000;strokeWidth=1;spacing=10;fillColor=none;strokeColor=#000000;shadow=0;" value="«package»&lt;br&gt;UC-01 — Joining a Platoon" vertex="1">
+          <mxGeometry height="65" width="410" x="75" y="205" as="geometry" />
+        </mxCell>
+        <mxCell id="FR-01" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=14;fontColor=#000000;strokeWidth=1;spacing=10;fillColor=none;strokeColor=#000000;shadow=0;" value="«requirement»&lt;br&gt;&lt;b&gt;Platoon Join Request&lt;/b&gt;&lt;hr style=&quot;border:0;border-top:1px solid #000000;margin:8px 0;&quot;&gt;&lt;div style=&quot;text-align:left&quot;&gt;id = FR-01&lt;br&gt;text = The system shall allow an independent truck to request membership in an existing platoon.&lt;/div&gt;" vertex="1">
+          <mxGeometry height="165" width="410" x="75" y="315" as="geometry" />
+        </mxCell>
+        <mxCell id="FR-02" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=14;fontColor=#000000;strokeWidth=1;spacing=10;fillColor=none;strokeColor=#000000;shadow=0;" value="«requirement»&lt;br&gt;&lt;b&gt;Join Request Evaluation&lt;/b&gt;&lt;hr style=&quot;border:0;border-top:1px solid #000000;margin:8px 0;&quot;&gt;&lt;div style=&quot;text-align:left&quot;&gt;id = FR-02&lt;br&gt;text = The system shall accept a join request only when the requesting truck satisfies the defined admission and safety conditions.&lt;/div&gt;" vertex="1">
+          <mxGeometry height="165" width="410" x="75" y="505" as="geometry" />
+        </mxCell>
+        <mxCell id="FR-03" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=14;fontColor=#000000;strokeWidth=1;spacing=10;fillColor=none;strokeColor=#000000;shadow=0;" value="«requirement»&lt;br&gt;&lt;b&gt;Platoon Integration&lt;/b&gt;&lt;hr style=&quot;border:0;border-top:1px solid #000000;margin:8px 0;&quot;&gt;&lt;div style=&quot;text-align:left&quot;&gt;id = FR-03&lt;br&gt;text = The system shall coordinate the integration of an accepted truck into the platoon and update the platoon membership upon successful completion.&lt;/div&gt;" vertex="1">
+          <mxGeometry height="165" width="410" x="75" y="695" as="geometry" />
+        </mxCell>
+        <mxCell id="uc1" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=14;fontColor=#000000;strokeWidth=1;spacing=10;fillColor=none;strokeColor=#000000;shadow=0;" value="«package»&lt;br&gt;UC-02 — Leaving a Platoon" vertex="1">
+          <mxGeometry height="65" width="410" x="555" y="205" as="geometry" />
+        </mxCell>
+        <mxCell id="FR-04" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=14;fontColor=#000000;strokeWidth=1;spacing=10;fillColor=none;strokeColor=#000000;shadow=0;" value="«requirement»&lt;br&gt;&lt;b&gt;Platoon Leave Request&lt;/b&gt;&lt;hr style=&quot;border:0;border-top:1px solid #000000;margin:8px 0;&quot;&gt;&lt;div style=&quot;text-align:left&quot;&gt;id = FR-04&lt;br&gt;text = The system shall allow a platoon member to request departure from the platoon.&lt;/div&gt;" vertex="1">
+          <mxGeometry height="165" width="410" x="555" y="315" as="geometry" />
+        </mxCell>
+        <mxCell id="FR-05" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=14;fontColor=#000000;strokeWidth=1;spacing=10;fillColor=none;strokeColor=#000000;shadow=0;" value="«requirement»&lt;br&gt;&lt;b&gt;Safe Separation&lt;/b&gt;&lt;hr style=&quot;border:0;border-top:1px solid #000000;margin:8px 0;&quot;&gt;&lt;div style=&quot;text-align:left&quot;&gt;id = FR-05&lt;br&gt;text = The system shall coordinate the separation of the departing truck while maintaining the required safety distance between affected vehicles.&lt;/div&gt;" vertex="1">
+          <mxGeometry height="165" width="410" x="555" y="505" as="geometry" />
+        </mxCell>
+        <mxCell id="FR-06" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=14;fontColor=#000000;strokeWidth=1;spacing=10;fillColor=none;strokeColor=#000000;shadow=0;" value="«requirement»&lt;br&gt;&lt;b&gt;Platoon Reconfiguration&lt;/b&gt;&lt;hr style=&quot;border:0;border-top:1px solid #000000;margin:8px 0;&quot;&gt;&lt;div style=&quot;text-align:left&quot;&gt;id = FR-06&lt;br&gt;text = The system shall update the platoon membership and vehicle-following relationships after a truck successfully leaves the platoon.&lt;/div&gt;" vertex="1">
+          <mxGeometry height="165" width="410" x="555" y="695" as="geometry" />
+        </mxCell>
+        <mxCell id="uc2" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=14;fontColor=#000000;strokeWidth=1;spacing=10;fillColor=none;strokeColor=#000000;shadow=0;" value="«package»&lt;br&gt;UC-03 — Maintaining a Safe Distance" vertex="1">
+          <mxGeometry height="65" width="410" x="1035" y="205" as="geometry" />
+        </mxCell>
+        <mxCell id="FR-07" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=14;fontColor=#000000;strokeWidth=1;spacing=10;fillColor=none;strokeColor=#000000;shadow=0;" value="«requirement»&lt;br&gt;&lt;b&gt;Distance Measurement&lt;/b&gt;&lt;hr style=&quot;border:0;border-top:1px solid #000000;margin:8px 0;&quot;&gt;&lt;div style=&quot;text-align:left&quot;&gt;id = FR-07&lt;br&gt;text = The system shall periodically measure the distance to the preceding truck, the distance rate and the truck’s own speed using sensors, and report the measured distance and the required safe distance to the lead truck.&lt;/div&gt;" vertex="1">
+          <mxGeometry height="165" width="410" x="1035" y="315" as="geometry" />
+        </mxCell>
+        <mxCell id="FR-08" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=14;fontColor=#000000;strokeWidth=1;spacing=10;fillColor=none;strokeColor=#000000;shadow=0;" value="«requirement»&lt;br&gt;&lt;b&gt;Adaptive Distance Control&lt;/b&gt;&lt;hr style=&quot;border:0;border-top:1px solid #000000;margin:8px 0;&quot;&gt;&lt;div style=&quot;text-align:left&quot;&gt;id = FR-08&lt;br&gt;text = The system shall determine a speed-dependent safe distance and regulate the acceleration and deceleration of the truck to maintain it.&lt;/div&gt;" vertex="1">
+          <mxGeometry height="165" width="410" x="1035" y="505" as="geometry" />
+        </mxCell>
+        <mxCell id="FR-09" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=14;fontColor=#000000;strokeWidth=1;spacing=10;fillColor=none;strokeColor=#000000;shadow=0;" value="«requirement»&lt;br&gt;&lt;b&gt;Distance Rate Feedback&lt;/b&gt;&lt;hr style=&quot;border:0;border-top:1px solid #000000;margin:8px 0;&quot;&gt;&lt;div style=&quot;text-align:left&quot;&gt;id = FR-09&lt;br&gt;text = The system shall use the distance rate as feedback to damp the control response and keep the distance stable at the safe distance.&lt;/div&gt;" vertex="1">
+          <mxGeometry height="165" width="410" x="1035" y="695" as="geometry" />
+        </mxCell>
+        <mxCell id="FR-10" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=14;fontColor=#000000;strokeWidth=1;spacing=10;fillColor=none;strokeColor=#000000;shadow=0;" value="«requirement»&lt;br&gt;&lt;b&gt;Activation and Deactivation&lt;/b&gt;&lt;hr style=&quot;border:0;border-top:1px solid #000000;margin:8px 0;&quot;&gt;&lt;div style=&quot;text-align:left&quot;&gt;id = FR-10&lt;br&gt;text = The system shall start distance control when the truck is accepted into the platoon and stop it when the truck leaves the platoon.&lt;/div&gt;" vertex="1">
+          <mxGeometry height="165" width="410" x="1035" y="885" as="geometry" />
+        </mxCell>
+        <mxCell id="uc3" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=14;fontColor=#000000;strokeWidth=1;spacing=10;fillColor=none;strokeColor=#000000;shadow=0;" value="«package»&lt;br&gt;UC-04 — Local Emergency Braking" vertex="1">
+          <mxGeometry height="65" width="410" x="1515" y="205" as="geometry" />
+        </mxCell>
+        <mxCell id="FR-11" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=14;fontColor=#000000;strokeWidth=1;spacing=10;fillColor=none;strokeColor=#000000;shadow=0;" value="«requirement»&lt;br&gt;&lt;b&gt;Local Emergency Braking&lt;/b&gt;&lt;hr style=&quot;border:0;border-top:1px solid #000000;margin:8px 0;&quot;&gt;&lt;div style=&quot;text-align:left&quot;&gt;id = FR-11&lt;br&gt;text = The system shall evaluate the collision risk of each platoon member using local sensor data and, when an imminent collision risk is detected, initiate emergency braking by overriding normal longitudinal control commands.&lt;/div&gt;" vertex="1">
+          <mxGeometry height="165" width="410" x="1515" y="315" as="geometry" />
+        </mxCell>
+        <mxCell id="FR-12" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=14;fontColor=#000000;strokeWidth=1;spacing=10;fillColor=none;strokeColor=#000000;shadow=0;" value="«requirement»&lt;br&gt;&lt;b&gt;Emergency Braking Release&lt;/b&gt;&lt;hr style=&quot;border:0;border-top:1px solid #000000;margin:8px 0;&quot;&gt;&lt;div style=&quot;text-align:left&quot;&gt;id = FR-12&lt;br&gt;text = The system shall keep emergency braking active until valid local sensor data show that the emergency condition has cleared and the release conditions are satisfied, and shall then return to normal longitudinal control in a controlled manner.&lt;/div&gt;" vertex="1">
+          <mxGeometry height="165" width="410" x="1515" y="505" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram name="02 Non-functional requirements" id="1">
+    <mxGraphModel dx="1711" dy="810" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1120" pageHeight="1055" background="#ffffff" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="eNFR-07" edge="1" parent="1" source="root" style="edgeStyle=none;rounded=0;html=1;strokeColor=#000000;strokeWidth=1;endArrow=none;startArrow=none;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" target="NFR-07" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1075" y="112.5" />
+              <mxPoint x="1075" y="910" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="eNFR-06" edge="1" parent="1" source="root" style="edgeStyle=none;rounded=0;html=1;strokeColor=#000000;strokeWidth=1;endArrow=none;startArrow=none;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" target="NFR-06" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1075" y="112.5" />
+              <mxPoint x="1075" y="705" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="eNFR-01" edge="1" parent="1" source="root" style="edgeStyle=none;rounded=0;html=1;strokeColor=#000000;strokeWidth=1;endArrow=none;startArrow=none;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="NFR-01" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="45" y="112.5" />
+              <mxPoint x="45" y="295" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="eNFR-02" edge="1" parent="1" source="root" style="edgeStyle=none;rounded=0;html=1;strokeColor=#000000;strokeWidth=1;endArrow=none;startArrow=none;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="NFR-02" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="45" y="112.5" />
+              <mxPoint x="45" y="500" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="eNFR-03" edge="1" parent="1" source="root" style="edgeStyle=none;rounded=0;html=1;strokeColor=#000000;strokeWidth=1;endArrow=none;startArrow=none;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="NFR-03" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="45" y="112.5" />
+              <mxPoint x="45" y="705" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="eNFR-04" edge="1" parent="1" source="root" style="edgeStyle=none;rounded=0;html=1;strokeColor=#000000;strokeWidth=1;endArrow=none;startArrow=none;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" target="NFR-04" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1075" y="112.5" />
+              <mxPoint x="1075" y="295" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="eNFR-05" edge="1" parent="1" source="root" style="edgeStyle=none;rounded=0;html=1;strokeColor=#000000;strokeWidth=1;endArrow=none;startArrow=none;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" target="NFR-05" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1075" y="112.5" />
+              <mxPoint x="1075" y="500" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="title" parent="1" style="text;html=1;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=19;fontStyle=1;fontColor=#000000;fillColor=none;strokeColor=none;" value="req [Package] Truck Platooning System — Non-functional requirements" vertex="1">
+          <mxGeometry height="40" width="1060" x="30" y="20" as="geometry" />
+        </mxCell>
+        <mxCell id="root" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=14;fontColor=#000000;strokeWidth=1;spacing=10;fillColor=none;strokeColor=#000000;shadow=0;" value="«package»&lt;br&gt;Non-functional requirements" vertex="1">
+          <mxGeometry height="65" width="400" x="360" y="80" as="geometry" />
+        </mxCell>
+        <mxCell id="NFR-01" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=14;fontColor=#000000;strokeWidth=1;spacing=10;fillColor=none;strokeColor=#000000;shadow=0;" value="«requirement»&lt;br&gt;&lt;b&gt;Minimum Safety Distance&lt;/b&gt;&lt;hr style=&quot;border:0;border-top:1px solid #000000;margin:8px 0;&quot;&gt;&lt;div style=&quot;text-align:left&quot;&gt;id = NFR-01&lt;br&gt;text = The distance to the preceding truck shall be kept at the calculated speed-dependent safe distance and shall never fall below the minimum standstill distance.&lt;/div&gt;" vertex="1">
+          <mxGeometry height="170" width="430" x="85" y="210" as="geometry" />
+        </mxCell>
+        <mxCell id="NFR-02" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=14;fontColor=#000000;strokeWidth=1;spacing=10;fillColor=none;strokeColor=#000000;shadow=0;" value="«requirement»&lt;br&gt;&lt;b&gt;Maximum Operating Speed&lt;/b&gt;&lt;hr style=&quot;border:0;border-top:1px solid #000000;margin:8px 0;&quot;&gt;&lt;div style=&quot;text-align:left&quot;&gt;id = NFR-02&lt;br&gt;text = The speed of each platoon member shall not exceed the maximum permissible speed determined by the road speed limit and environmental conditions.&lt;/div&gt;" vertex="1">
+          <mxGeometry height="170" width="430" x="85" y="415" as="geometry" />
+        </mxCell>
+        <mxCell id="NFR-03" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=14;fontColor=#000000;strokeWidth=1;spacing=10;fillColor=none;strokeColor=#000000;shadow=0;" value="«requirement»&lt;br&gt;&lt;b&gt;Acceleration Limits&lt;/b&gt;&lt;hr style=&quot;border:0;border-top:1px solid #000000;margin:8px 0;&quot;&gt;&lt;div style=&quot;text-align:left&quot;&gt;id = NFR-03&lt;br&gt;text = During normal longitudinal control, the commanded acceleration and deceleration shall remain within the physical capability of the truck and the limits defined for adaptive cruise control systems. During emergency braking, the commanded deceleration shall be limited only by the physical capability of the truck.&lt;/div&gt;" vertex="1">
+          <mxGeometry height="196" width="430" x="85" y="607" as="geometry" />
+        </mxCell>
+        <mxCell id="NFR-04" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=14;fontColor=#000000;strokeWidth=1;spacing=10;fillColor=none;strokeColor=#000000;shadow=0;" value="«requirement»&lt;br&gt;&lt;b&gt;Control Response Time&lt;/b&gt;&lt;hr style=&quot;border:0;border-top:1px solid #000000;margin:8px 0;&quot;&gt;&lt;div style=&quot;text-align:left&quot;&gt;id = NFR-04&lt;br&gt;text = The system shall issue a new acceleration command within a maximum response time of Tresponse  ms after each distance measurement.&lt;/div&gt;" vertex="1">
+          <mxGeometry height="170" width="430" x="605" y="210" as="geometry" />
+        </mxCell>
+        <mxCell id="NFR-05" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=14;fontColor=#000000;strokeWidth=1;spacing=10;fillColor=none;strokeColor=#000000;shadow=0;" value="«requirement»&lt;br&gt;&lt;b&gt;Communication Timeout&lt;/b&gt;&lt;hr style=&quot;border:0;border-top:1px solid #000000;margin:8px 0;&quot;&gt;&lt;div style=&quot;text-align:left&quot;&gt;id = NFR-05&lt;br&gt;text = The lead truck shall detect the absence of valid distance reports from a follower within Ttimeout  ms of the last valid message.&lt;/div&gt;" vertex="1">
+          <mxGeometry height="170" width="430" x="605" y="415" as="geometry" />
+        </mxCell>
+        <mxCell id="NFR-06" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=14;fontColor=#000000;strokeWidth=1;spacing=10;fillColor=none;strokeColor=#000000;shadow=0;" value="«requirement»&lt;br&gt;&lt;b&gt;Independence from Communication&lt;/b&gt;&lt;hr style=&quot;border:0;border-top:1px solid #000000;margin:8px 0;&quot;&gt;&lt;div style=&quot;text-align:left&quot;&gt;id = NFR-06&lt;br&gt;text = Emergency braking shall remain available regardless of the state of V2V communication and shall not require approval from the lead truck.&lt;/div&gt;" vertex="1">
+          <mxGeometry height="170" width="430" x="605" y="620" as="geometry" />
+        </mxCell>
+        <mxCell id="NFR-07" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=14;fontColor=#000000;strokeWidth=1;spacing=10;fillColor=none;strokeColor=#000000;shadow=0;" value="«requirement»&lt;br&gt;&lt;b&gt;Emergency Response Time&lt;/b&gt;&lt;hr style=&quot;border:0;border-top:1px solid #000000;margin:8px 0;&quot;&gt;&lt;div style=&quot;text-align:left&quot;&gt;id = NFR-07&lt;br&gt;text = The system shall issue the brake request within a maximum response time of Temergency ms after the local sensor measurement that shows an imminent collision risk.&lt;/div&gt;" vertex="1">
+          <mxGeometry height="170" width="430" x="605" y="825" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram name="03 Constraint traceability" id="2">
+    <mxGraphModel dx="1200" dy="800" grid="0" gridSize="10" page="1" pageScale="1" pageWidth="1260" pageHeight="1130" background="#ffffff">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="tracePC-01" value="«trace»" style="edgeStyle=none;rounded=0;html=1;strokeColor=#000000;strokeWidth=1;endArrow=none;startArrow=none;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;dashed=1;endArrow=open;endFill=0;fontColor=#000000;labelBackgroundColor=none;verticalAlign=bottom;fontSize=13;" edge="1" parent="1" source="PC-01" target="NFR-01">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="tracePC-02" value="«trace»" style="edgeStyle=none;rounded=0;html=1;strokeColor=#000000;strokeWidth=1;endArrow=none;startArrow=none;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;dashed=1;endArrow=open;endFill=0;fontColor=#000000;labelBackgroundColor=none;verticalAlign=bottom;fontSize=13;" edge="1" parent="1" source="PC-02" target="NFR-02">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="tracePC-03" value="«trace»" style="edgeStyle=none;rounded=0;html=1;strokeColor=#000000;strokeWidth=1;endArrow=none;startArrow=none;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;dashed=1;endArrow=open;endFill=0;fontColor=#000000;labelBackgroundColor=none;verticalAlign=bottom;fontSize=13;" edge="1" parent="1" source="PC-03" target="NFR-03">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="tracePC-04" value="«trace»" style="edgeStyle=none;rounded=0;html=1;strokeColor=#000000;strokeWidth=1;endArrow=none;startArrow=none;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;dashed=1;endArrow=open;endFill=0;fontColor=#000000;labelBackgroundColor=none;verticalAlign=bottom;fontSize=13;" edge="1" parent="1" source="PC-04" target="NFR-04">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="tracePC-05" value="«trace»" style="edgeStyle=none;rounded=0;html=1;strokeColor=#000000;strokeWidth=1;endArrow=none;startArrow=none;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;dashed=1;endArrow=open;endFill=0;fontColor=#000000;labelBackgroundColor=none;verticalAlign=bottom;fontSize=13;" edge="1" parent="1" source="PC-05" target="NFR-05">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="title" value="req [Package] Truck Platooning System — Parametric constraint traceability" style="text;html=1;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=19;fontStyle=1;fontColor=#000000;fillColor=none;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="30" y="20" width="1200" height="40" />
+        </mxCell>
+        <mxCell id="NFR-01" value="«requirement»&lt;br&gt;&lt;b&gt;Minimum Safety Distance&lt;/b&gt;&lt;hr style=&quot;border:0;border-top:1px solid #000000;margin:8px 0;&quot;&gt;&lt;div style=&quot;text-align:left&quot;&gt;id = NFR-01&lt;br&gt;text = The distance to the preceding truck shall be kept at the calculated speed-dependent safe distance and shall never fall below the minimum standstill distance.&lt;/div&gt;" style="rounded=0;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=14;fontColor=#000000;strokeWidth=1;spacing=10;fillColor=none;strokeColor=#000000;shadow=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="40" y="80" width="490" height="170" />
+        </mxCell>
+        <mxCell id="PC-01" value="«constraintBlock»&lt;br&gt;&lt;b&gt;PC-01&lt;/b&gt;&lt;hr style=&quot;border:0;border-top:1px solid #000000;margin:8px 0;&quot;&gt;Actual following distance ≥ calculated safe distance." style="rounded=0;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=14;fontColor=#000000;strokeWidth=1;spacing=10;fillColor=none;strokeColor=#000000;shadow=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="750" y="100" width="470" height="130" />
+        </mxCell>
+        <mxCell id="NFR-02" value="«requirement»&lt;br&gt;&lt;b&gt;Maximum Operating Speed&lt;/b&gt;&lt;hr style=&quot;border:0;border-top:1px solid #000000;margin:8px 0;&quot;&gt;&lt;div style=&quot;text-align:left&quot;&gt;id = NFR-02&lt;br&gt;text = The speed of each platoon member shall not exceed the maximum permissible speed determined by the road speed limit and environmental conditions.&lt;/div&gt;" style="rounded=0;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=14;fontColor=#000000;strokeWidth=1;spacing=10;fillColor=none;strokeColor=#000000;shadow=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="40" y="285" width="490" height="170" />
+        </mxCell>
+        <mxCell id="PC-02" value="«constraintBlock»&lt;br&gt;&lt;b&gt;PC-02&lt;/b&gt;&lt;hr style=&quot;border:0;border-top:1px solid #000000;margin:8px 0;&quot;&gt;Vehicle speed ≤ minimum of road speed limit and environmental speed limit." style="rounded=0;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=14;fontColor=#000000;strokeWidth=1;spacing=10;fillColor=none;strokeColor=#000000;shadow=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="750" y="305" width="470" height="130" />
+        </mxCell>
+        <mxCell id="NFR-03" value="«requirement»&lt;br&gt;&lt;b&gt;Acceleration Limits&lt;/b&gt;&lt;hr style=&quot;border:0;border-top:1px solid #000000;margin:8px 0;&quot;&gt;&lt;div style=&quot;text-align:left&quot;&gt;id = NFR-03&lt;br&gt;text = During normal longitudinal control, the commanded acceleration and deceleration shall remain within the physical capability of the truck and the limits defined for adaptive cruise control systems. During emergency braking, the commanded deceleration shall be limited only by the physical capability of the truck.&lt;/div&gt;" style="rounded=0;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=14;fontColor=#000000;strokeWidth=1;spacing=10;fillColor=none;strokeColor=#000000;shadow=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="40" y="477" width="490" height="196" />
+        </mxCell>
+        <mxCell id="PC-03" value="«constraintBlock»&lt;br&gt;&lt;b&gt;PC-03&lt;/b&gt;&lt;hr style=&quot;border:0;border-top:1px solid #000000;margin:8px 0;&quot;&gt;Commanded braking magnitude ≤ available braking capability." style="rounded=0;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=14;fontColor=#000000;strokeWidth=1;spacing=10;fillColor=none;strokeColor=#000000;shadow=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="750" y="510" width="470" height="130" />
+        </mxCell>
+        <mxCell id="NFR-04" value="«requirement»&lt;br&gt;&lt;b&gt;Control Response Time&lt;/b&gt;&lt;hr style=&quot;border:0;border-top:1px solid #000000;margin:8px 0;&quot;&gt;&lt;div style=&quot;text-align:left&quot;&gt;id = NFR-04&lt;br&gt;text = The system shall issue a new acceleration command within a maximum response time of Tresponse  ms after each distance measurement.&lt;/div&gt;" style="rounded=0;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=14;fontColor=#000000;strokeWidth=1;spacing=10;fillColor=none;strokeColor=#000000;shadow=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="40" y="695" width="490" height="170" />
+        </mxCell>
+        <mxCell id="PC-04" value="«constraintBlock»&lt;br&gt;&lt;b&gt;PC-04&lt;/b&gt;&lt;hr style=&quot;border:0;border-top:1px solid #000000;margin:8px 0;&quot;&gt;Time from unsafe-distance detection to protective command ≤ Tresponse ." style="rounded=0;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=14;fontColor=#000000;strokeWidth=1;spacing=10;fillColor=none;strokeColor=#000000;shadow=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="750" y="715" width="470" height="130" />
+        </mxCell>
+        <mxCell id="NFR-05" value="«requirement»&lt;br&gt;&lt;b&gt;Communication Timeout&lt;/b&gt;&lt;hr style=&quot;border:0;border-top:1px solid #000000;margin:8px 0;&quot;&gt;&lt;div style=&quot;text-align:left&quot;&gt;id = NFR-05&lt;br&gt;text = The lead truck shall detect the absence of valid distance reports from a follower within Ttimeout  ms of the last valid message.&lt;/div&gt;" style="rounded=0;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=14;fontColor=#000000;strokeWidth=1;spacing=10;fillColor=none;strokeColor=#000000;shadow=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="40" y="900" width="490" height="170" />
+        </mxCell>
+        <mxCell id="PC-05" value="«constraintBlock»&lt;br&gt;&lt;b&gt;PC-05&lt;/b&gt;&lt;hr style=&quot;border:0;border-top:1px solid #000000;margin:8px 0;&quot;&gt;Time from last valid message to failure detection ≤ Ttimeout  ." style="rounded=0;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=14;fontColor=#000000;strokeWidth=1;spacing=10;fillColor=none;strokeColor=#000000;shadow=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="750" y="920" width="470" height="130" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

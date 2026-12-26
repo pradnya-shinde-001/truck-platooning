@@ -55,3 +55,15 @@ All values below are configurable simulation parameters. The initial values are 
 - If the predecessor connection is lost, the follower uses local sensors while attempting to restore the connection.
 - After a predecessor change, the follower starts a new status session in WaitingForStatus and rejects status messages from the old predecessor.
 - Invalid, stale, duplicate or out-of-order messages must not update accepted data, reset a watchdog or change the recovery count.
+
+## 6. Emergency braking and communication failures
+
+Emergency braking (UC04) uses only local sensors, so none of the timeouts above starts, delays or ends it.
+
+- It works in the same way while V2V communication is available, delayed or lost. A missing or stale VEHICLE_STATUS never prevents it.
+- An active brakeRequest has priority over the local-sensor fallback and over normal distance control.
+- COMM_LOST and COMM_RESTORED do not end an active emergency. The driving communication keeps monitoring VEHICLE_STATUS and counting valid messages as usual.
+- Braking ends only when the release conditions are confirmed with valid local sensor data. After that the follower goes to Recovering. If the latest reported communication state is COMM_LOST, it continues with the local-sensor fallback.
+- A truck that brakes in an emergency continues to send its periodic messages. Open join or leave operations keep their own timeouts.
+
+The time limit for emergency braking, Temergency, is a requirement on the local safety function (NFR-07) and not a communication timeout. Its value is to be agreed.
