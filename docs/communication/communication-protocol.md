@@ -10,7 +10,6 @@ The platoon already exists: one manually driven lead truck (T0) and one or more 
 - Each follower receives VEHICLE_STATUS from its immediate predecessor.
 - Each follower uses its own sensors to maintain a safe distance. Communication is not the only source for local safety decisions.
 - Followers send DISTANCE reports to the lead for monitoring and departure supervision.
-- The lead truck is braked and accelerated by its driver. It has no automatic emergency braking.
 - Emergency braking (UC04) is a local function of every follower. It uses local sensors only and needs no message and no approval from the lead.
 
 ## 2. Messages
@@ -267,10 +266,8 @@ A physically departed truck stays outside even if the lead has not yet received 
 - Each follower sends DISTANCE to the lead every T_distance_period.
 - Periodic messages are not acknowledged. The next message replaces a lost one, and longer gaps are detected by the timeouts.
 - Each follower controls its distance with its own sensor measurements; predecessor status is an input to its longitudinal control and supports earlier reaction, but never replaces the local measurement.
-- Coordinated braking and acceleration need no message of their own. When the predecessor slows down, stops or accelerates again, the follower sees this in VEHICLE_STATUS and adapts its speed. The predecessor does not have to stop before it accelerates again.
-- The protocol defines no threshold for hard braking. If a simulation needs one, it is a configurable parameter that is still to be agreed.
 - There is no separate message for emergency braking. The braking truck continues to send VEHICLE_STATUS with brake_status true and its actual acceleration. For the follower this is additional information: it neither triggers emergency braking nor replaces the follower's own evaluation of the collision risk.
-- Open design decision: how coordinated braking interacts with the local emergency braking of a follower, and how the other followers react to it.
+- Open design decision: how the local emergency braking of one follower interacts with the other followers.
 
 ## 7. Acknowledgement rules
 
