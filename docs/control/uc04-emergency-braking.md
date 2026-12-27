@@ -4,7 +4,7 @@
 
 A follower truck brakes by itself when its own sensors show that a collision is about to happen. It does not need a V2V message or an approval from the lead truck.
 
-UC-04 starts after PLATOON_UPDATE and runs in parallel with UC-02 and UC-03. Normal braking behind the predecessor belongs to UC-03. The lead truck is braked by its driver and is not part of UC-04.
+UC-04 starts after PLATOON_UPDATE and ends when LEAVE_COMPLETE was sent. It runs in parallel with UC-02 and UC-03. Normal braking behind the predecessor belongs to UC-03. The lead truck is braked by its driver and is not part of UC-04.
 
 Requirements: FR-11, FR-12, NFR-01, NFR-03, NFR-06 and NFR-07 in the [requirements diagram](../requirements/Truck_Platooning_Requirements.drawio).
 
