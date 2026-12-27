@@ -15,13 +15,15 @@ All values below are configurable simulation parameters. The initial values are 
 | T_ack | Wait time for an acknowledgement before retry | 500 ms |
 | MAX_RETRIES | Maximum number of retransmissions after the first transmission; a message is sent at most 1 + MAX_RETRIES times | 3 |
 | T_membership_msg_max | Maximum age of an accepted membership message or acknowledgement; longer than (1 + MAX_RETRIES) × T_ack | 3 s |
+| T_step | Upper bound on one movement permission, shortened by evidence expiry | to be agreed |
+| T_leave_manoeuvre | Maximum interval from first LEAVE_ACCEPT transmission to valid LEAVE_COMPLETE, never restarted by retries | to be agreed |
 | T_join_manoeuvre | Maximum time allowed for physical joining | to be agreed |
 | T_update_wait | Maximum time the joining truck waits for its first valid PLATOON_UPDATE | 5 s |
 | N_recovery | Consecutive valid messages needed to confirm recovery, for VEHICLE_STATUS (counted by the Follower Longitudinal Controller) and DISTANCE (counted by the lead) | 3 |
 
 ## 2. Acknowledgements and retries
 
-- JOIN_REQUEST, JOIN_ACCEPT, JOIN_REJECT, JOIN_COMPLETE, LEAVE_REQUEST, LEAVE_ACCEPT, LEAVE_REJECT and LEAVE_COMPLETE expect MESSAGE_ACK.
+- SEPARATION_PREPARE, SEPARATION_STATUS, SEPARATION_CONTROL(FINISH), JOIN_REQUEST, JOIN_ACCEPT, JOIN_REJECT, JOIN_COMPLETE, LEAVE_REQUEST, LEAVE_ACCEPT, LEAVE_REJECT and LEAVE_COMPLETE expect MESSAGE_ACK.
 - PLATOON_UPDATE expects a separate PLATOON_ACK from each affected follower.
 - If an acknowledgement is not received within T_ack, retransmit the same message, up to MAX_RETRIES. This also applies to JOIN_REJECT and LEAVE_REJECT sent by the lead.
 - MESSAGE_ACK for JOIN_ACCEPT or LEAVE_ACCEPT only stops the retransmission. The join or leave is completed only by JOIN_COMPLETE or LEAVE_COMPLETE.
@@ -53,12 +55,19 @@ All values below are configurable simulation parameters. The initial values are 
 
 ## 5. Connection failures
 
-- If the lead connection is lost, the follower continues local safe-distance control. Join/leave operations cannot be completed until communication is restored.
+- If the lead connection is lost, the follower continues local safe-distance control. An unresolved operation requires reconciliation after communication returns. A physically departed truck remains outside.
 - If the predecessor connection is lost, the follower uses local sensors while attempting to restore the connection.
 - After a predecessor change, the follower starts a new status session in WaitingForStatus and rejects status messages from the old predecessor. The controller restarts in Recovery with validCount = 0.
 - Invalid, stale, duplicate or out-of-order messages must not update accepted data, reset a watchdog or change the recovery count.
 
-## 6. Emergency braking and communication failures
+## 6. UC-02 timing and outcomes
+
+- Measure report age from timestamp_ms at each decision. Use T_distance_max for age and T_distance_timeout for silence (NFR-05). Start the silence watchdog on the last valid receipt or the start of monitoring if no report exists. Flag at the deadline. Recovery requires N_recovery consecutive valid reports. It does not restart a suspended departure.
+- PROCEED and HOLD are never retried. A permission expires at valid_until_ms even if HOLD is lost. No further grant without a matching result. A missing step result is bounded by T_leave_manoeuvre. After CLEAR stop expecting D to measure P and supervise the remaining pair instead.
+- Before approval reject missing evidence. After approval suspend an unresolved departure under protocol §5.5. After removal keep missing or rejected configuration confirmations pending. NOT_CONFIRMED ends automatic retries, preserving the operation for reconciliation.
+- Select T_distance_period and communication delay so valid samples can arrive before both limits and leave enough time to use a step grant. Validate these bounds in simulation before assigning numerical values.
+
+## 7. Emergency braking and communication failures
 
 Emergency braking (UC04) uses only local sensors, so none of the timeouts above starts, delays or ends it.
 
