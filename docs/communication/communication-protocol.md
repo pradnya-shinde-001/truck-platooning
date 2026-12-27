@@ -59,7 +59,7 @@ Membership messages
 
 | Message | Payload field | Type | Description |
 |---|---|---|---|
-| JOIN_REQUEST | speed_mps | Number ≥ 0, m/s | Current speed of the joining truck |
+| JOIN_REQUEST | speed_mps | Number ≥ 0, m/s | Current speed of the joining truck, 0 because trucks join at standstill |
 | JOIN_ACCEPT | truck_id | String | Accepted truck (equal to receiver_id) |
 | | assigned_position | Integer ≥ 1 | Rear position N + 1 assigned to the joining truck |
 | | predecessor_id | String | Current last follower that the joining truck approaches. It becomes the confirmed predecessor with the PLATOON_UPDATE |
@@ -124,7 +124,7 @@ JOIN_REQUEST from T4 to the lead. T4 is not a member yet, so it has no platoon v
   "correlation_id": "OP-JOIN-T4-001",
   "platoon_version": null,
   "payload": {
-    "speed_mps": 21.5
+    "speed_mps": 0
   }
 }
 ```
@@ -236,6 +236,8 @@ DISTANCE report from T3 to the lead (periodic, not acknowledged).
 
 ## 4. Join procedure
 
+Trucks join at standstill.
+
 1. The joining truck sends JOIN_REQUEST; the lead acknowledges receipt with MESSAGE_ACK.
 2. The lead checks the request (space in the platoon, valid DISTANCE reports, no other operation open) and obtains its driver's decision.
 3. The lead sends JOIN_ACCEPT or JOIN_REJECT; the joining truck acknowledges the decision with MESSAGE_ACK.
@@ -246,7 +248,7 @@ DISTANCE report from T3 to the lead (periodic, not acknowledged).
 8. Each recipient applies its new predecessor and successor and answers with PLATOON_ACK.
 9. The joining truck becomes an active member only after it has applied a valid PLATOON_UPDATE. Receiving JOIN_ACCEPT, or a MESSAGE_ACK for JOIN_COMPLETE, does not make it a member.
 
-If JOIN_COMPLETE is not acknowledged after MAX_RETRIES, or no valid PLATOON_UPDATE arrives within T_update_wait, the truck is physically joined but not confirmed (MembershipUnresolved). Its driver is notified. Distance control has not started yet, because it starts only after a valid PLATOON_UPDATE. A late valid PLATOON_UPDATE still makes it a member; otherwise the driver commands a separation. If no JOIN_COMPLETE arrives within T_join_manoeuvre, the lead closes the join and notifies its driver.
+If JOIN_COMPLETE is not acknowledged after MAX_RETRIES, or no valid PLATOON_UPDATE arrives within T_update_wait, the truck is physically joined but not confirmed (MembershipUnresolved). Distance control has not started yet, because it starts only after a valid PLATOON_UPDATE. A late valid PLATOON_UPDATE still makes it a member. What happens if no valid PLATOON_UPDATE arrives is an open point of UC-01. If no JOIN_COMPLETE arrives within T_join_manoeuvre, the lead closes the join and notifies its driver.
 
 ## 5. Leave procedure
 

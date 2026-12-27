@@ -1,0 +1,54 @@
+<mxfile host="app.diagrams.net">
+  <diagram name="stm_EmergencyBrakeManager" id="stm_EmergencyBrakeManager">
+    <mxGraphModel dx="1200" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1000" pageHeight="600" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="n1" parent="1" style="text;html=1;align=center;verticalAlign=middle;fontSize=14;fontStyle=1;strokeColor=none;fillColor=none;" value="Emergency brake manager - state machine" vertex="1">
+          <mxGeometry x="250" y="14" width="500" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="n2" parent="1" style="ellipse;html=1;fillColor=#000000;strokeColor=#000000;" value="" vertex="1">
+          <mxGeometry x="488" y="50" width="24" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="n3" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fontSize=12;verticalAlign=top;spacing=0;" value="&lt;div style=&quot;width:290px;padding:4px 0 3px 0;text-align:center&quot;&gt;Released&lt;/div&gt;&lt;div style=&quot;width:290px;box-sizing:border-box;border-top:1px solid #555555;padding:3px 8px;text-align:left&quot;&gt;entry / brakeRequest = released&lt;br&gt;do / watch collision risk&lt;/div&gt;" vertex="1">
+          <mxGeometry x="355" y="115" width="290" height="68" as="geometry" />
+        </mxCell>
+        <mxCell id="n4" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fontSize=12;verticalAlign=top;spacing=0;" value="&lt;div style=&quot;width:290px;padding:4px 0 3px 0;text-align:center&quot;&gt;Requested&lt;/div&gt;&lt;div style=&quot;width:290px;box-sizing:border-box;border-top:1px solid #555555;padding:3px 8px;text-align:left&quot;&gt;entry / brakeRequest = active&lt;br&gt;do / keep evaluating collision risk&lt;/div&gt;" vertex="1">
+          <mxGeometry x="355" y="300" width="290" height="68" as="geometry" />
+        </mxCell>
+        <mxCell id="n5" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fontSize=12;verticalAlign=top;spacing=0;" value="&lt;div style=&quot;width:290px;padding:4px 0 3px 0;text-align:center&quot;&gt;CheckingRelease&lt;/div&gt;&lt;div style=&quot;width:290px;box-sizing:border-box;border-top:1px solid #555555;padding:3px 8px;text-align:left&quot;&gt;do / brakeRequest stays active&lt;br&gt;risk cleared / clearedCount = clearedCount + 1&lt;/div&gt;" vertex="1">
+          <mxGeometry x="355" y="485" width="290" height="68" as="geometry" />
+        </mxCell>
+        <mxCell id="n6" parent="1" source="n2" target="n3" style="html=1;curved=1;endArrow=open;endSize=9;strokeColor=#333333;fontSize=11;labelBackgroundColor=#ffffff;rounded=0;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" value="" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="n7" parent="1" source="n3" target="n4" style="html=1;curved=1;endArrow=open;endSize=9;strokeColor=#333333;fontSize=11;labelBackgroundColor=#ffffff;rounded=0;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" value="risk imminent" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="n8" parent="1" source="n4" target="n5" style="html=1;curved=1;endArrow=open;endSize=9;strokeColor=#333333;fontSize=11;labelBackgroundColor=#ffffff;rounded=0;exitX=0.15;exitY=1;entryX=0.15;entryY=0;" value="risk cleared&lt;br&gt;/ clearedCount = 1" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="n9" parent="1" source="n5" target="n4" style="html=1;curved=1;endArrow=open;endSize=9;strokeColor=#333333;fontSize=11;labelBackgroundColor=#ffffff;rounded=0;exitX=0.7;exitY=0;entryX=0.7;entryY=1;" value="risk present, imminent or unknown" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="n10" parent="1" source="n5" target="n3" style="html=1;curved=1;endArrow=open;endSize=9;strokeColor=#333333;fontSize=11;labelBackgroundColor=#ffffff;rounded=0;exitX=0;exitY=0.5;entryX=0;entryY=0.5;" value="[clearedCount ≥ N_release]" edge="1">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="150" y="470" />
+              <mxPoint x="150" y="190" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="n11" parent="1" style="text;html=1;align=left;verticalAlign=top;fontSize=11;strokeColor=none;fillColor=none;whiteSpace=wrap;" value="Runs in the SafetyMonitor of every follower after PLATOON_UPDATE.&lt;br&gt;Risk unknown means missing or invalid sensor data. It never releases the brakes.&lt;br&gt;V2V messages are not used.&lt;br&gt;N_release = 3 measurements (proposal)." vertex="1">
+          <mxGeometry x="700" y="185" width="280" height="130" as="geometry" />
+        </mxCell>
+        <mxCell id="n12" parent="1" style="ellipse;html=1;shape=endState;fillColor=#000000;strokeColor=#000000;aspect=fixed;" value="" vertex="1">
+          <mxGeometry x="868" y="119" width="26" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="n13" parent="1" style="html=1;curved=1;endArrow=open;endSize=9;strokeColor=#333333;fontSize=11;labelBackgroundColor=#ffffff;rounded=0;exitX=1;exitY=0.25;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" value="LEAVE_COMPLETE sent" edge="1" source="n3" target="n12">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

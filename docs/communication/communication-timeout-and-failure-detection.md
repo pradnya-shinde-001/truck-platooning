@@ -49,7 +49,7 @@ All values below are configurable simulation parameters. The initial values are 
 - An invalid or older update is not applied and receives PLATOON_ACK(REJECTED) with a reason.
 - A duplicate update is not applied again; resend the previous acknowledgement.
 - If a follower does not acknowledge, the lead retries the update to that follower only. Missing acknowledgement does not undo a physical join or departure.
-- If the joining truck gets no MESSAGE_ACK for JOIN_COMPLETE after MAX_RETRIES, or no valid PLATOON_UPDATE within T_update_wait, it goes to MembershipUnresolved: the driver is notified and the truck does not return to outside on its own.
+- If the joining truck gets no MESSAGE_ACK for JOIN_COMPLETE after MAX_RETRIES, or no valid PLATOON_UPDATE within T_update_wait, it goes to MembershipUnresolved: the truck does not return to outside on its own. What happens if no valid PLATOON_UPDATE arrives is an open point of UC-01.
 
 ## 5. Connection failures
 
