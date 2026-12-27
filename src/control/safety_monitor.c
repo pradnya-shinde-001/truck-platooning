@@ -51,7 +51,7 @@ bool updateBrakeRequest(EmergencyBrakeManager *manager, CollisionRisk risk)
         if (risk == RISK_CLEARED)
             manager->clearedCount++;
         else
-            manager->state = REQUESTED;  /* the count starts again */
+            manager->state = REQUESTED;
         break;
     }
 

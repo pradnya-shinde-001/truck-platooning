@@ -4,7 +4,7 @@
 void handleBrakeRequest(LongitudinalController *controller, bool brakeRequest)
 {
     if (controller->state == WAITING_FOR_PLATOON_UPDATE)
-        return;  /* UC-04 has not started yet */
+        return;
 
     if (brakeRequest) {
         controller->state = EMERGENCY_BRAKING;
@@ -16,14 +16,9 @@ void handleBrakeRequest(LongitudinalController *controller, bool brakeRequest)
 
 ActuatorDemand calculateDemand(bool brakeRequest, double acceleration)
 {
-    ActuatorDemand demand = {0, 0};
-
     if (brakeRequest)
-        demand.brakeDemand = A_EMERGENCY;
-    else if (acceleration < 0)
-        demand.brakeDemand = -acceleration;
-    else
-        demand.throttleDemand = acceleration;
-
-    return demand;
+        return (ActuatorDemand){0, A_EMERGENCY};
+    if (acceleration < 0)
+        return (ActuatorDemand){0, -acceleration};
+    return (ActuatorDemand){acceleration, 0};
 }
